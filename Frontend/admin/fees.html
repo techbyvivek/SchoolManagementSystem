@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Fees Management</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link active"
+            >
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Principal
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Fees Management
+                    </h1>
+
+                    <span>
+                        Manage student fee records and payments
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Principal
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="fees-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        FINANCIAL MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Fees
+                    </h2>
+
+                    <p>
+                        Monitor and manage student fee payments.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="recordPaymentButton"
+                >
+                    + Record Payment
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="fee-stats">
+
+
+                <div class="fee-stat-card">
+
+                    <div class="fee-stat-icon total">
+                        ₹
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Fees
+                        </span>
+
+                        <strong id="totalFees">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="fee-stat-card">
+
+                    <div class="fee-stat-icon collected">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Collected
+                        </span>
+
+                        <strong id="collectedFees">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="fee-stat-card">
+
+                    <div class="fee-stat-icon pending">
+                        ◷
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Pending
+                        </span>
+
+                        <strong id="pendingFees">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="fee-stat-card">
+
+                    <div class="fee-stat-icon overdue">
+                        !
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Overdue
+                        </span>
+
+                        <strong id="overdueFees">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FILTER CARD
+            ================================================== -->
+
+            <div class="filter-card">
+
+                <div class="filter-heading">
+
+                    <div class="filter-icon">
+                        ⚙
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Fee Records
+                        </h3>
+
+                        <p>
+                            Search and filter student fee records.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-grid">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="filter-field search-field">
+
+                        <label for="searchInput">
+                            Search Student
+                        </label>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search by name or ID..."
+                        >
+
+                    </div>
+
+
+                    <!-- CLASS -->
+
+                    <div class="filter-field">
+
+                        <label for="classFilter">
+                            Class
+                        </label>
+
+                        <select id="classFilter">
+
+                            <option value="">
+                                All Classes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="filter-field">
+
+                        <label for="statusFilter">
+                            Payment Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="Paid">
+                                Paid
+                            </option>
+
+                            <option value="Partial">
+                                Partial
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Overdue">
+                                Overdue
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SESSION -->
+
+                    <div class="filter-field">
+
+                        <label for="sessionFilter">
+                            Academic Session
+                        </label>
+
+                        <select id="sessionFilter">
+
+                            <option value="2026-27">
+                                2026-27
+                            </option>
+
+                            <option value="2025-26">
+                                2025-26
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <div class="fees-table-card">
+
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>
+                            Student Fee Records
+                        </h3>
+
+                        <p id="recordCount">
+                            Showing all records
+                        </p>
+
+                    </div>
+
+
+                    <span class="admin-control-badge">
+                        Admin Controlled
+                    </span>
+
+                </div>
+
+
+
+                <div class="table-wrapper">
+
+                    <table class="fees-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Student
+                                </th>
+
+                                <th>
+                                    Class
+                                </th>
+
+                                <th>
+                                    Total Fee
+                                </th>
+
+                                <th>
+                                    Paid
+                                </th>
+
+                                <th>
+                                    Balance
+                                </th>
+
+                                <th>
+                                    Due Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="feesTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    style="display:none;"
+                >
+
+                    <div class="empty-icon">
+                        ₹
+                    </div>
+
+                    <h3>
+                        No fee records found
+                    </h3>
+
+                    <p>
+                        Try changing your search or filters.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="page-message"
+                id="pageMessage"
+            ></div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     RECORD PAYMENT MODAL
+====================================================== -->
+
+<div
+    class="modal-overlay"
+    id="paymentModal"
+>
+
+    <div class="payment-modal">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <p class="page-eyebrow">
+                    FEE MANAGEMENT
+                </p>
+
+                <h3>
+                    Record Payment
+                </h3>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <div class="modal-body">
+
+
+            <div class="selected-student">
+
+                <div
+                    class="student-modal-avatar"
+                    id="modalAvatar"
+                >
+                    ?
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Student
+                    </span>
+
+                    <strong id="modalStudentName">
+                        -
+                    </strong>
+
+                    <small id="modalStudentClass">
+                        -
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <input
+                type="hidden"
+                id="paymentStudentId"
+            >
+
+
+            <div class="payment-summary">
+
+                <div>
+
+                    <span>
+                        Total Fee
+                    </span>
+
+                    <strong id="modalTotalFee">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Already Paid
+                    </span>
+
+                    <strong id="modalPaidFee">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Balance
+                    </span>
+
+                    <strong id="modalBalanceFee">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="paymentAmount">
+                    Payment Amount <span>*</span>
+                </label>
+
+                <input
+                    type="number"
+                    id="paymentAmount"
+                    min="1"
+                    placeholder="Enter amount"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="paymentMethod">
+                    Payment Method
+                </label>
+
+                <select id="paymentMethod">
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                    <option value="UPI">
+                        UPI
+                    </option>
+
+                    <option value="Card">
+                        Card
+                    </option>
+
+                    <option value="Bank Transfer">
+                        Bank Transfer
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="paymentNote">
+                    Note
+                </label>
+
+                <textarea
+                    id="paymentNote"
+                    rows="3"
+                    placeholder="Optional note..."
+                ></textarea>
+
+            </div>
+
+
+            <div
+                class="modal-message"
+                id="modalMessage"
+            ></div>
+
+        </div>
+
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelModal"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                type="button"
+                class="primary-button"
+                id="savePaymentButton"
+            >
+                Save Payment
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+====================================================== -->
+
+<style>
+
+    .fees-page {
+
+        max-width: 1500px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    /* =====================================================
+       PAGE HEADER
+    ====================================================== */
+
+    .page-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-end;
+
+        gap: 20px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .page-header h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .page-header p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 5px;
+
+    }
+
+
+    /* =====================================================
+       BUTTON
+    ====================================================== */
+
+    .primary-button {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        padding: 10px 15px;
+
+        border: 0;
+
+        border-radius: 8px;
+
+        background: var(--primary);
+
+        color: white;
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .primary-button:hover {
+
+        opacity: .9;
+
+    }
+
+
+
+    /* =====================================================
+       STATS
+    ====================================================== */
+
+    .fee-stats {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 12px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .fee-stat-card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 11px;
+
+        padding: 16px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+    }
+
+
+    .fee-stat-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+        border-radius: 10px;
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .fee-stat-icon.total {
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+    }
+
+
+    .fee-stat-icon.collected {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .fee-stat-icon.pending {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .fee-stat-icon.overdue {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .fee-stat-card span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .fee-stat-card strong {
+
+        display: block;
+
+        font-size: 18px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    .filter-card {
+
+        padding: 17px;
+
+        margin-bottom: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+    }
+
+
+    .filter-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .filter-icon {
+
+        width: 37px;
+
+        height: 37px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 12px;
+
+    }
+
+
+    .filter-heading h3 {
+
+        font-size: 12px;
+
+    }
+
+
+    .filter-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .filter-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            2fr 1fr 1fr 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    .filter-field label {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .filter-field input,
+
+    .filter-field select {
+
+        width: 100%;
+
+        padding: 10px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        outline: none;
+
+    }
+
+
+    .filter-field input:focus,
+
+    .filter-field select:focus {
+
+        border-color: var(--primary);
+
+    }
+
+
+
+    /* =====================================================
+       TABLE
+    ====================================================== */
+
+    .fees-table-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        overflow: hidden;
+
+    }
+
+
+    .table-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding: 17px 18px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .table-heading h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .table-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .admin-control-badge {
+
+        padding: 6px 9px;
+
+        border-radius: 6px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+    }
+
+
+    .table-wrapper {
+
+        overflow-x: auto;
+
+    }
+
+
+    .fees-table {
+
+        width: 100%;
+
+        min-width: 1050px;
+
+        border-collapse: collapse;
+
+    }
+
+
+    .fees-table th {
+
+        padding: 11px 14px;
+
+        background: #fafbfc;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        text-align: left;
+
+        text-transform: uppercase;
+
+        letter-spacing: .4px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .fees-table td {
+
+        padding: 12px 14px;
+
+        border-bottom: 1px solid #eef0f4;
+
+        font-size: 9px;
+
+    }
+
+
+    .fees-table tbody tr:hover {
+
+        background: #fafcff;
+
+    }
+
+
+    .fees-table tr:last-child td {
+
+        border-bottom: 0;
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT
+    ====================================================== */
+
+    .student-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        min-width: 170px;
+
+    }
+
+
+    .student-avatar {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .student-cell strong {
+
+        display: block;
+
+        font-size: 9px;
+
+    }
+
+
+    .student-cell span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+        margin-top: 2px;
+
+    }
+
+
+
+    /* =====================================================
+       STATUS
+    ====================================================== */
+
+    .fee-status {
+
+        display: inline-block;
+
+        padding: 5px 8px;
+
+        border-radius: 5px;
+
+        font-size: 7px;
+
+        font-weight: 800;
+
+    }
+
+
+    .fee-status.paid {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .fee-status.partial {
+
+        background: #eff6ff;
+
+        color: #1d4ed8;
+
+    }
+
+
+    .fee-status.pending {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .fee-status.overdue {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+
+    /* =====================================================
+       ACTION BUTTON
+    ====================================================== */
+
+    .action-buttons {
+
+        display: flex;
+
+        gap: 5px;
+
+    }
+
+
+    .table-action {
+
+        padding: 6px 9px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 6px;
+
+        background: white;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 7px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .table-action:hover {
+
+        color: var(--primary);
+
+        border-color: var(--primary);
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY
+    ====================================================== */
+
+    .empty-state {
+
+        text-align: center;
+
+        padding: 55px 20px;
+
+    }
+
+
+    .empty-icon {
+
+        width: 50px;
+
+        height: 50px;
+
+        margin: auto;
+
+        border-radius: 13px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 17px;
+
+        font-weight: 800;
+
+    }
+
+
+    .empty-state h3 {
+
+        margin-top: 12px;
+
+        font-size: 14px;
+
+    }
+
+
+    .empty-state p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 4px;
+
+    }
+
+
+    .page-message {
+
+        min-height: 20px;
+
+        margin-top: 8px;
+
+        text-align: right;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+    }
+
+
+    .page-message.success {
+
+        color: #15803d;
+
+    }
+
+
+    .page-message.error {
+
+        color: #dc2626;
+
+    }
+
+
+
+    /* =====================================================
+       MODAL
+    ====================================================== */
+
+    .modal-overlay {
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 1000;
+
+        display: none;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 20px;
+
+        background: rgba(15,23,42,.45);
+
+    }
+
+
+    .modal-overlay.show {
+
+        display: flex;
+
+    }
+
+
+    .payment-modal {
+
+        width: 100%;
+
+        max-width: 520px;
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+
+        background: white;
+
+        border-radius: 14px;
+
+        box-shadow: 0 20px 50px rgba(0,0,0,.18);
+
+    }
+
+
+    .modal-header {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding: 18px 20px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .modal-header h3 {
+
+        font-size: 16px;
+
+    }
+
+
+    .close-modal {
+
+        width: 30px;
+
+        height: 30px;
+
+        border: 0;
+
+        border-radius: 7px;
+
+        background: #f1f5f9;
+
+        color: var(--text-secondary);
+
+        font-size: 18px;
+
+        cursor: pointer;
+
+    }
+
+
+    .modal-body {
+
+        padding: 20px;
+
+    }
+
+
+    .selected-student {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 12px;
+
+        margin-bottom: 15px;
+
+        border-radius: 9px;
+
+        background: #f8fafc;
+
+    }
+
+
+    .student-modal-avatar {
+
+        width: 42px;
+
+        height: 42px;
+
+        border-radius: 10px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+    }
+
+
+    .selected-student span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+    .selected-student strong {
+
+        display: block;
+
+        font-size: 11px;
+
+        margin-top: 2px;
+
+    }
+
+
+    .selected-student small {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+        margin-top: 2px;
+
+    }
+
+
+    .payment-summary {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 7px;
+
+        margin-bottom: 16px;
+
+    }
+
+
+    .payment-summary > div {
+
+        padding: 11px;
+
+        border-radius: 8px;
+
+        background: #f8fafc;
+
+    }
+
+
+    .payment-summary span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+    .payment-summary strong {
+
+        display: block;
+
+        font-size: 11px;
+
+        margin-top: 4px;
+
+    }
+
+
+    .form-group {
+
+        margin-bottom: 13px;
+
+    }
+
+
+    .form-group label {
+
+        display: block;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .form-group label span {
+
+        color: #dc2626;
+
+    }
+
+
+    .form-group input,
+
+    .form-group select,
+
+    .form-group textarea {
+
+        width: 100%;
+
+        padding: 10px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        outline: none;
+
+        resize: vertical;
+
+    }
+
+
+    .form-group input:focus,
+
+    .form-group select:focus,
+
+    .form-group textarea:focus {
+
+        border-color: var(--primary);
+
+    }
+
+
+    .modal-message {
+
+        min-height: 18px;
+
+        color: #dc2626;
+
+        font-size: 8px;
+
+        font-weight: 600;
+
+    }
+
+
+    .modal-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 8px;
+
+        padding: 14px 20px;
+
+        border-top: 1px solid var(--border);
+
+    }
+
+
+    .cancel-button {
+
+        padding: 10px 15px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 1000px) {
+
+        .fee-stats {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .filter-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+        .fees-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .page-header {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+        }
+
+
+        .page-header .primary-button {
+
+            width: 100%;
+
+            justify-content: center;
+
+        }
+
+
+        .fee-stats {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .filter-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .payment-summary {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       DEMO FEE DATA
+    ====================================================== */
+
+    const demoFees = [
+
+        {
+            id: "fee001",
+
+            studentId: "STU001",
+
+            name: "Sample Student One",
+
+            className: "10-A",
+
+            totalFee: 65000,
+
+            paid: 65000,
+
+            dueDate: "15 Aug 2026",
+
+            status: "Paid",
+
+            session: "2026-27"
+
+        },
+
+
+        {
+            id: "fee002",
+
+            studentId: "STU002",
+
+            name: "Sample Student Two",
+
+            className: "10-A",
+
+            totalFee: 65000,
+
+            paid: 40000,
+
+            dueDate: "15 Aug 2026",
+
+            status: "Partial",
+
+            session: "2026-27"
+
+        },
+
+
+        {
+            id: "fee003",
+
+            studentId: "STU003",
+
+            name: "Sample Student Three",
+
+            className: "10-B",
+
+            totalFee: 62000,
+
+            paid: 0,
+
+            dueDate: "15 Aug 2026",
+
+            status: "Overdue",
+
+            session: "2026-27"
+
+        },
+
+
+        {
+            id: "fee004",
+
+            studentId: "STU004",
+
+            name: "Sample Student Four",
+
+            className: "9-A",
+
+            totalFee: 58000,
+
+            paid: 30000,
+
+            dueDate: "30 Sep 2026",
+
+            status: "Partial",
+
+            session: "2026-27"
+
+        },
+
+
+        {
+            id: "fee005",
+
+            studentId: "STU005",
+
+            name: "Sample Student Five",
+
+            className: "9-B",
+
+            totalFee: 58000,
+
+            paid: 58000,
+
+            dueDate: "15 Aug 2026",
+
+            status: "Paid",
+
+            session: "2026-27"
+
+        },
+
+
+        {
+            id: "fee006",
+
+            studentId: "STU006",
+
+            name: "Sample Student Six",
+
+            className: "11-A",
+
+            totalFee: 72000,
+
+            paid: 20000,
+
+            dueDate: "15 Sep 2026",
+
+            status: "Pending",
+
+            session: "2026-27"
+
+        },
+
+
+        {
+            id: "fee007",
+
+            studentId: "STU007",
+
+            name: "Sample Student Seven",
+
+            className: "12-A",
+
+            totalFee: 75000,
+
+            paid: 75000,
+
+            dueDate: "15 Aug 2026",
+
+            status: "Paid",
+
+            session: "2026-27"
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD SAVED RECORDS
+    ====================================================== */
+
+    const savedFees =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolFees"
+            ) || "[]"
+        );
+
+
+    let fees = [
+
+        ...demoFees,
+
+        ...savedFees
+
+    ];
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const tableBody =
+        document.getElementById(
+            "feesTableBody"
+        );
+
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const classFilter =
+        document.getElementById(
+            "classFilter"
+        );
+
+
+    const statusFilter =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const sessionFilter =
+        document.getElementById(
+            "sessionFilter"
+        );
+
+
+    const paymentModal =
+        document.getElementById(
+            "paymentModal"
+        );
+
+
+    const modalMessage =
+        document.getElementById(
+            "modalMessage"
+        );
+
+
+
+    /* =====================================================
+       CURRENCY
+    ====================================================== */
+
+    function formatCurrency(
+        amount
+    ) {
+
+        return "₹" +
+            Number(amount)
+                .toLocaleString(
+                    "en-IN"
+                );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALS
+    ====================================================== */
+
+    function getInitials(
+        name
+    ) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+
+    /* =====================================================
+       LOAD FILTER OPTIONS
+    ====================================================== */
+
+    function loadClassFilters() {
+
+        const classes =
+            [
+                ...new Set(
+                    fees.map(
+                        item =>
+                            item.className
+                    )
+                )
+            ];
+
+
+        classes.forEach(
+            className => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+                option.value =
+                    className;
+
+                option.textContent =
+                    className;
+
+                classFilter.appendChild(
+                    option
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       FILTER RECORDS
+    ====================================================== */
+
+    function getFilteredFees() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        return fees.filter(
+            item => {
+
+
+                if (
+                    search &&
+                    !(
+                        item.name
+                            .toLowerCase()
+                            .includes(search)
+
+                        ||
+
+                        item.studentId
+                            .toLowerCase()
+                            .includes(search)
+                    )
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    classFilter.value &&
+                    item.className !==
+                    classFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    statusFilter.value &&
+                    item.status !==
+                    statusFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    sessionFilter.value &&
+                    item.session !==
+                    sessionFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                return true;
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER TABLE
+    ====================================================== */
+
+    function renderFees() {
+
+        const filtered =
+            getFilteredFees();
+
+
+        tableBody.innerHTML =
+            "";
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        if (
+            filtered.length === 0
+        ) {
+
+            emptyState.style.display =
+                "block";
+
+        } else {
+
+            emptyState.style.display =
+                "none";
+
+        }
+
+
+        filtered.forEach(
+            item => {
+
+                const balance =
+                    Math.max(
+                        0,
+                        item.totalFee -
+                        item.paid
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="student-cell">
+
+                            <div class="student-avatar">
+
+                                ${getInitials(item.name)}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    ${item.name}
+                                </strong>
+
+                                <span>
+                                    ${item.studentId}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        ${item.className}
+                    </td>
+
+
+                    <td>
+                        ${formatCurrency(item.totalFee)}
+                    </td>
+
+
+                    <td>
+                        ${formatCurrency(item.paid)}
+                    </td>
+
+
+                    <td>
+                        ${formatCurrency(balance)}
+                    </td>
+
+
+                    <td>
+                        ${item.dueDate}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="fee-status
+                            ${item.status.toLowerCase()}"
+                        >
+
+                            ${item.status}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <button
+                                type="button"
+                                class="table-action view-button"
+                                data-id="${item.id}"
+                            >
+                                View
+                            </button>
+
+
+                            ${
+                                balance > 0
+                                    ? `
+                                        <button
+                                            type="button"
+                                            class="table-action payment-button"
+                                            data-id="${item.id}"
+                                        >
+                                            Pay
+                                        </button>
+                                    `
+                                    : ""
+                            }
+
+                        </div>
+
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "recordCount"
+        ).textContent =
+
+            `${filtered.length} record${filtered.length === 1 ? "" : "s"} found`;
+
+
+        addTableEvents();
+
+        updateStatistics();
+
+    }
+
+
+
+    /* =====================================================
+       STATISTICS
+    ====================================================== */
+
+    function updateStatistics() {
+
+        let total = 0;
+
+        let collected = 0;
+
+        let pending = 0;
+
+        let overdue = 0;
+
+
+        fees.forEach(
+            item => {
+
+                total +=
+                    Number(
+                        item.totalFee
+                    );
+
+
+                collected +=
+                    Number(
+                        item.paid
+                    );
+
+
+                const balance =
+                    Math.max(
+                        0,
+                        item.totalFee -
+                        item.paid
+                    );
+
+
+                if (
+                    item.status ===
+                    "Overdue"
+                ) {
+
+                    overdue +=
+                        balance;
+
+                }
+
+
+                if (
+                    item.status ===
+                    "Pending" ||
+                    item.status ===
+                    "Partial"
+                ) {
+
+                    pending +=
+                        balance;
+
+                }
+
+            }
+        );
+
+
+        document.getElementById(
+            "totalFees"
+        ).textContent =
+            formatCurrency(total);
+
+
+        document.getElementById(
+            "collectedFees"
+        ).textContent =
+            formatCurrency(collected);
+
+
+        document.getElementById(
+            "pendingFees"
+        ).textContent =
+            formatCurrency(pending);
+
+
+        document.getElementById(
+            "overdueFees"
+        ).textContent =
+            formatCurrency(overdue);
+
+    }
+
+
+
+    /* =====================================================
+       TABLE EVENTS
+    ====================================================== */
+
+    function addTableEvents() {
+
+
+        document
+            .querySelectorAll(
+                ".view-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const id =
+                                this.dataset.id;
+
+
+                            sessionStorage.setItem(
+                                "selectedFeeId",
+                                id
+                            );
+
+
+                            window.location.href =
+                                "fees-details.html";
+
+                        }
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelectorAll(
+                ".payment-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            openPaymentModal(
+                                this.dataset.id
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+    }
+
+
+
+    /* =====================================================
+       OPEN PAYMENT MODAL
+    ====================================================== */
+
+    function openPaymentModal(
+        id
+    ) {
+
+        const student =
+            fees.find(
+                item =>
+                    item.id === id
+            );
+
+
+        if (!student) {
+
+            return;
+
+        }
+
+
+        const balance =
+            Math.max(
+                0,
+                student.totalFee -
+                student.paid
+            );
+
+
+        document.getElementById(
+            "paymentStudentId"
+        ).value =
+            student.id;
+
+
+        document.getElementById(
+            "modalAvatar"
+        ).textContent =
+            getInitials(
+                student.name
+            );
+
+
+        document.getElementById(
+            "modalStudentName"
+        ).textContent =
+            student.name;
+
+
+        document.getElementById(
+            "modalStudentClass"
+        ).textContent =
+            `${student.studentId} • Class ${student.className}`;
+
+
+        document.getElementById(
+            "modalTotalFee"
+        ).textContent =
+            formatCurrency(
+                student.totalFee
+            );
+
+
+        document.getElementById(
+            "modalPaidFee"
+        ).textContent =
+            formatCurrency(
+                student.paid
+            );
+
+
+        document.getElementById(
+            "modalBalanceFee"
+        ).textContent =
+            formatCurrency(
+                balance
+            );
+
+
+        document.getElementById(
+            "paymentAmount"
+        ).value =
+            "";
+
+
+        document.getElementById(
+            "paymentAmount"
+        ).max =
+            balance;
+
+
+        document.getElementById(
+            "paymentNote"
+        ).value =
+            "";
+
+
+        document.getElementById(
+            "paymentMethod"
+        ).value =
+            "Cash";
+
+
+        modalMessage.textContent =
+            "";
+
+
+        paymentModal.classList.add(
+            "show"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RECORD PAYMENT BUTTON
+    ====================================================== */
+
+    document
+        .getElementById(
+            "recordPaymentButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                /*
+                 * In the real backend version,
+                 * this will open a student selector.
+                 *
+                 * For now, we open the first
+                 * student having pending balance.
+                 */
+
+                const student =
+                    fees.find(
+                        item =>
+                            item.totalFee >
+                            item.paid
+                    );
+
+
+                if (!student) {
+
+                    showPageMessage(
+                        "All student fees are fully paid.",
+                        true
+                    );
+
+                    return;
+
+                }
+
+
+                openPaymentModal(
+                    student.id
+                );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       SAVE PAYMENT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "savePaymentButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                modalMessage.textContent =
+                    "";
+
+
+                const id =
+                    document.getElementById(
+                        "paymentStudentId"
+                    ).value;
+
+
+                const amount =
+                    Number(
+                        document.getElementById(
+                            "paymentAmount"
+                        ).value
+                    );
+
+
+                const method =
+                    document.getElementById(
+                        "paymentMethod"
+                    ).value;
+
+
+                const note =
+                    document.getElementById(
+                        "paymentNote"
+                    ).value.trim();
+
+
+                const student =
+                    fees.find(
+                        item =>
+                            item.id === id
+                    );
+
+
+                if (!student) {
+
+                    modalMessage.textContent =
+                        "Student record not found.";
+
+                    return;
+
+                }
+
+
+                const balance =
+                    student.totalFee -
+                    student.paid;
+
+
+                if (
+                    !amount ||
+                    amount <= 0
+                ) {
+
+                    modalMessage.textContent =
+                        "Please enter a valid payment amount.";
+
+                    return;
+
+                }
+
+
+                if (
+                    amount >
+                    balance
+                ) {
+
+                    modalMessage.textContent =
+                        `Payment cannot exceed the balance of ${formatCurrency(balance)}.`;
+
+                    return;
+
+                }
+
+
+                student.paid +=
+                    amount;
+
+
+                const newBalance =
+                    student.totalFee -
+                    student.paid;
+
+
+                if (
+                    newBalance <= 0
+                ) {
+
+                    student.status =
+                        "Paid";
+
+                } else {
+
+                    student.status =
+                        "Partial";
+
+                }
+
+
+                const paymentHistory =
+                    JSON.parse(
+
+                        localStorage.getItem(
+                            "feePayments"
+                        ) || "[]"
+
+                    );
+
+
+                paymentHistory.push({
+
+                    id:
+                        "payment_" +
+                        Date.now(),
+
+                    studentId:
+                        student.studentId,
+
+                    studentName:
+                        student.name,
+
+                    amount:
+                        amount,
+
+                    method:
+                        method,
+
+                    note:
+                        note,
+
+                    date:
+                        new Date()
+                            .toLocaleDateString(
+                                "en-IN"
+                            )
+
+                });
+
+
+                localStorage.setItem(
+
+                    "feePayments",
+
+                    JSON.stringify(
+                        paymentHistory
+                    )
+
+                );
+
+
+                saveFees();
+
+
+                renderFees();
+
+
+                closePaymentModal();
+
+
+                showPageMessage(
+                    `${formatCurrency(amount)} payment recorded for ${student.name}.`
+                );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       SAVE FEES
+    ====================================================== */
+
+    function saveFees() {
+
+        /*
+         * Keep only records that were changed/created
+         * by the current frontend session.
+         */
+
+        const demoIds =
+            demoFees.map(
+                item =>
+                    item.id
+            );
+
+
+        const changedRecords =
+            fees.filter(
+                item =>
+                    !demoIds.includes(
+                        item.id
+                    ) ||
+                    JSON.stringify(
+                        item
+                    ) !==
+                    JSON.stringify(
+                        demoFees.find(
+                            demo =>
+                                demo.id ===
+                                item.id
+                        )
+                    )
+            );
+
+
+        localStorage.setItem(
+
+            "schoolFees",
+
+            JSON.stringify(
+                changedRecords
+            )
+
+        );
+
+    }
+
+
+
+    /* =====================================================
+       CLOSE PAYMENT MODAL
+    ====================================================== */
+
+    function closePaymentModal() {
+
+        paymentModal.classList.remove(
+            "show"
+        );
+
+    }
+
+
+    document
+        .getElementById(
+            "closeModal"
+        )
+        .addEventListener(
+            "click",
+            closePaymentModal
+        );
+
+
+    document
+        .getElementById(
+            "cancelModal"
+        )
+        .addEventListener(
+            "click",
+            closePaymentModal
+        );
+
+
+
+    /* =====================================================
+       FILTER EVENTS
+    ====================================================== */
+
+    searchInput.addEventListener(
+        "input",
+        renderFees
+    );
+
+
+    classFilter.addEventListener(
+        "change",
+        renderFees
+    );
+
+
+    statusFilter.addEventListener(
+        "change",
+        renderFees
+    );
+
+
+    sessionFilter.addEventListener(
+        "change",
+        renderFees
+    );
+
+
+
+    /* =====================================================
+       PAGE MESSAGE
+    ====================================================== */
+
+    function showPageMessage(
+        text,
+        error = false
+    ) {
+
+        const message =
+            document.getElementById(
+                "pageMessage"
+            );
+
+
+        message.textContent =
+            text;
+
+
+        message.className =
+            error
+                ? "page-message error"
+                : "page-message success";
+
+
+        setTimeout(
+            function () {
+
+                message.textContent =
+                    "";
+
+                message.className =
+                    "page-message";
+
+            },
+            3500
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    loadClassFilters();
+
+    renderFees();
+
+</script>
+
+
+</body>
+
+</html>

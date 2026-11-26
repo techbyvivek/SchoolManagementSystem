@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | My Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           STUDENT PROFILE
+        ====================================================== */
+
+        .student-page {
+
+            padding: 28px 30px 45px;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           PROFILE HEADER
+        ====================================================== */
+
+        .profile-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            padding: 22px 24px;
+
+            margin-bottom: 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            background: white;
+
+        }
+
+
+        .profile-main-avatar {
+
+            width: 78px;
+
+            height: 78px;
+
+            min-width: 78px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+        }
+
+
+        .profile-header h2 {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+        }
+
+
+        .profile-header p {
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 9px;
+
+        }
+
+
+        .student-status {
+
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+
+        /* =====================================================
+           PROFILE GRID
+        ====================================================== */
+
+        .profile-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .profile-card {
+
+            padding: 20px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .profile-card.full-width {
+
+            grid-column: 1 / -1;
+
+        }
+
+
+        .profile-card h3 {
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+        }
+
+
+        .profile-card-description {
+
+            margin-top: 4px;
+
+            margin-bottom: 17px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           INFORMATION GRID
+        ====================================================== */
+
+        .information-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px 20px;
+
+        }
+
+
+        .information-item {
+
+            min-width: 0;
+
+        }
+
+
+        .information-item label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            letter-spacing: .5px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .information-value {
+
+            display: block;
+
+            min-height: 17px;
+
+            color: var(--text);
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            word-break: break-word;
+
+        }
+
+
+
+        /* =====================================================
+           SECURITY / READ ONLY MESSAGE
+        ====================================================== */
+
+        .readonly-message {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            padding: 11px 12px;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .readonly-icon {
+
+            font-size: 13px;
+
+            line-height: 1;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY PROFILE
+        ====================================================== */
+
+        .profile-empty {
+
+            padding: 50px 20px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 9px;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 800px) {
+
+            .profile-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .profile-card.full-width {
+
+                grid-column: auto;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .profile-header {
+
+                padding: 18px;
+
+            }
+
+
+            .profile-main-avatar {
+
+                width: 62px;
+
+                height: 62px;
+
+                min-width: 62px;
+
+                font-size: 17px;
+
+            }
+
+
+            .information-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+
+        <!-- =================================================
+             SIDEBAR STUDENT
+        ================================================== -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        My Profile
+                    </h1>
+
+                    <span>
+                        View your personal and academic information
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                    onclick="window.location.href='notices.html'"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <div id="profileContainer">
+
+
+                <!-- =================================================
+                     PROFILE HEADER
+                ================================================== -->
+
+                <div class="profile-header">
+
+
+                    <div
+                        class="profile-main-avatar"
+                        id="profileAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div>
+
+                        <h2 id="profileName">
+                            Student
+                        </h2>
+
+
+                        <p id="profileClass">
+                            Class —
+                        </p>
+
+
+                        <span class="student-status">
+                            ● Active Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROFILE CARDS
+                ================================================== -->
+
+                <div class="profile-grid">
+
+
+                    <!-- BASIC INFORMATION -->
+
+                    <div class="profile-card">
+
+
+                        <h3>
+                            Basic Information
+                        </h3>
+
+
+                        <p class="profile-card-description">
+                            Your registered student information.
+                        </p>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Student ID
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="studentId"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Roll Number
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="rollNumber"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Full Name
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="fullName"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Gender
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="gender"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Date of Birth
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="dateOfBirth"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Admission Date
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="admissionDate"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACADEMIC INFORMATION -->
+
+                    <div class="profile-card">
+
+
+                        <h3>
+                            Academic Information
+                        </h3>
+
+
+                        <p class="profile-card-description">
+                            Your current academic details.
+                        </p>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Class
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="className"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Section
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="section"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Academic Year
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="academicYear"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    House
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="house"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CONTACT INFORMATION -->
+
+                    <div class="profile-card">
+
+
+                        <h3>
+                            Contact Information
+                        </h3>
+
+
+                        <p class="profile-card-description">
+                            Contact information registered with school.
+                        </p>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Email
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="email"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Phone
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="phone"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Address
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="address"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PARENT INFORMATION -->
+
+                    <div class="profile-card">
+
+
+                        <h3>
+                            Parent / Guardian
+                        </h3>
+
+
+                        <p class="profile-card-description">
+                            Parent and guardian information.
+                        </p>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Father's Name
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="fatherName"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Mother's Name
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="motherName"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <label>
+                                    Guardian Phone
+                                </label>
+
+                                <span
+                                    class="information-value"
+                                    id="guardianPhone"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- READ ONLY INFORMATION -->
+
+                    <div class="profile-card full-width">
+
+
+                        <h3>
+                            Profile Access
+                        </h3>
+
+
+                        <p class="profile-card-description">
+                            Information permissions for your account.
+                        </p>
+
+
+                        <div class="readonly-message">
+
+                            <span class="readonly-icon">
+                                🔒
+                            </span>
+
+
+                            <span>
+                                This profile is view-only.
+                                Student ID, class, section, roll number,
+                                admission details, parent information and
+                                academic records are managed by the school.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     GLOBAL JAVASCRIPT
+========================================================== -->
+
+<script src="../app.js"></script>
+
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    /*
+     * Only STUDENT users can open this page.
+     */
+
+    if (
+        !currentUser ||
+        String(
+            currentUser.role || ""
+        ).toUpperCase() !== "STUDENT"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE HELPERS
+    ====================================================== */
+
+    function readStorage(
+        key,
+        fallback
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                value === null
+            ) {
+
+                return fallback;
+
+            }
+
+
+            return JSON.parse(
+                value
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key,
+                error
+            );
+
+            return fallback;
+
+        }
+
+    }
+
+
+    function getStudents() {
+
+        const keys = [
+
+            "schoolStudents",
+
+            "students",
+
+            "studentData"
+
+        ];
+
+
+        for (
+            const key of keys
+        ) {
+
+            const data =
+                readStorage(
+                    key,
+                    null
+                );
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        }
+
+
+        return [];
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (!element) {
+
+            return;
+
+        }
+
+
+        const finalValue =
+            value === undefined ||
+            value === null ||
+            String(value).trim() === ""
+                ? "—"
+                : value;
+
+
+        element.textContent =
+            finalValue;
+
+    }
+
+
+
+    /* =====================================================
+       FIND LOGGED-IN STUDENT
+    ====================================================== */
+
+    function findLoggedInStudent() {
+
+        const students =
+            getStudents();
+
+
+        if (
+            !students.length
+        ) {
+
+            return null;
+
+        }
+
+
+        /*
+         * First try Student ID.
+         */
+
+        const currentStudentId =
+            currentUser.studentId ||
+            currentUser.id ||
+            currentUser.userId;
+
+
+        if (
+            currentStudentId
+        ) {
+
+            const student =
+                students.find(
+                    function(item) {
+
+                        return String(
+                            item.studentId ??
+                            item.id ??
+                            ""
+                        ) === String(
+                            currentStudentId
+                        );
+
+                    }
+                );
+
+
+            if (student) {
+
+                return student;
+
+            }
+
+        }
+
+
+        /*
+         * Then try email.
+         */
+
+        if (
+            currentUser.email
+        ) {
+
+            const student =
+                students.find(
+                    function(item) {
+
+                        return String(
+                            item.email ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase();
+
+                    }
+                );
+
+
+            if (student) {
+
+                return student;
+
+            }
+
+        }
+
+
+        /*
+         * Finally try username.
+         */
+
+        if (
+            currentUser.username
+        ) {
+
+            const student =
+                students.find(
+                    function(item) {
+
+                        return String(
+                            item.username ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.username
+                        ).toLowerCase();
+
+                    }
+                );
+
+
+            if (student) {
+
+                return student;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+
+    /* =====================================================
+       NAME
+    ====================================================== */
+
+    function getStudentName(
+        student
+    ) {
+
+        if (!student) {
+
+            return (
+                currentUser.name ||
+                currentUser.fullName ||
+                "Student"
+            );
+
+        }
+
+
+        const firstName =
+            student.firstName ||
+            "";
+
+
+        const lastName =
+            student.lastName ||
+            "";
+
+
+        return (
+            student.name ||
+            student.fullName ||
+            `${firstName} ${lastName}`.trim() ||
+            currentUser.name ||
+            "Student"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALS
+    ====================================================== */
+
+    function getInitials(
+        name
+    ) {
+
+        return String(
+            name
+        )
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(
+                word =>
+                    word
+                        .charAt(0)
+                        .toUpperCase()
+            )
+            .join("") || "ST";
+
+    }
+
+
+
+    /* =====================================================
+       DATE FORMAT
+    ====================================================== */
+
+    function formatDate(
+        value
+    ) {
+
+        if (!value) {
+
+            return "—";
+
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return String(value);
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       LOAD PROFILE
+    ====================================================== */
+
+    function loadProfile() {
+
+        const student =
+            findLoggedInStudent();
+
+
+        /*
+         * If there is no matching student record,
+         * do not show another student's information.
+         */
+
+        if (!student) {
+
+            setText(
+                "profileName",
+                currentUser.name ||
+                "Student"
+            );
+
+
+            setText(
+                "profileClass",
+                "Student record not found"
+            );
+
+
+            setText(
+                "sidebarStudentName",
+                currentUser.name ||
+                "Student"
+            );
+
+
+            setText(
+                "topbarStudentName",
+                currentUser.name ||
+                "Student"
+            );
+
+
+            setText(
+                "topbarStudentClass",
+                "Student"
+            );
+
+
+            const initials =
+                getInitials(
+                    currentUser.name ||
+                    "Student"
+                );
+
+
+            setText(
+                "profileAvatar",
+                initials
+            );
+
+
+            setText(
+                "sidebarAvatar",
+                initials
+            );
+
+
+            setText(
+                "topbarAvatar",
+                initials
+            );
+
+
+            return;
+
+        }
+
+
+        const name =
+            getStudentName(
+                student
+            );
+
+
+        const className =
+            student.className ||
+            student.class ||
+            student.standard ||
+            student.grade ||
+            "—";
+
+
+        const section =
+            student.section ||
+            "—";
+
+
+        const classDisplay =
+            section !== "—"
+                ? `Class ${className}-${section}`
+                : `Class ${className}`;
+
+
+        const initials =
+            getInitials(
+                name
+            );
+
+
+
+        /* =================================================
+           HEADER
+        ================================================== */
+
+        setText(
+            "profileName",
+            name
+        );
+
+
+        setText(
+            "profileClass",
+            classDisplay
+        );
+
+
+        setText(
+            "sidebarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentClass",
+            classDisplay
+        );
+
+
+        setText(
+            "profileAvatar",
+            initials
+        );
+
+
+        setText(
+            "sidebarAvatar",
+            initials
+        );
+
+
+        setText(
+            "topbarAvatar",
+            initials
+        );
+
+
+
+        /* =================================================
+           BASIC INFORMATION
+        ================================================== */
+
+        setText(
+            "studentId",
+            student.studentId ||
+            student.id
+        );
+
+
+        setText(
+            "rollNumber",
+            student.rollNo ||
+            student.rollNumber ||
+            student.roll
+        );
+
+
+        setText(
+            "fullName",
+            name
+        );
+
+
+        setText(
+            "gender",
+            student.gender
+        );
+
+
+        setText(
+            "dateOfBirth",
+            formatDate(
+                student.dateOfBirth ||
+                student.dob
+            )
+        );
+
+
+        setText(
+            "admissionDate",
+            formatDate(
+                student.admissionDate ||
+                student.admission_date
+            )
+        );
+
+
+
+        /* =================================================
+           ACADEMIC INFORMATION
+        ================================================== */
+
+        setText(
+            "className",
+            className
+        );
+
+
+        setText(
+            "section",
+            section
+        );
+
+
+        setText(
+            "academicYear",
+            student.academicYear ||
+            student.session ||
+            student.year
+        );
+
+
+        setText(
+            "house",
+            student.house
+        );
+
+
+
+        /* =================================================
+           CONTACT INFORMATION
+        ================================================== */
+
+        setText(
+            "email",
+            student.email
+        );
+
+
+        setText(
+            "phone",
+            student.phone ||
+            student.mobile ||
+            student.contact
+        );
+
+
+        setText(
+            "address",
+            student.address
+        );
+
+
+
+        /* =================================================
+           PARENT / GUARDIAN
+        ================================================== */
+
+        setText(
+            "fatherName",
+            student.fatherName ||
+            student.father ||
+            student.parentName
+        );
+
+
+        setText(
+            "motherName",
+            student.motherName ||
+            student.mother
+        );
+
+
+        setText(
+            "guardianPhone",
+            student.guardianPhone ||
+            student.parentPhone ||
+            student.fatherPhone ||
+            student.motherPhone
+        );
+
+    }
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    const logoutButton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener(
+            "click",
+            logoutUser
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const menuButton =
+        document.getElementById(
+            "menuButton"
+        );
+
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+
+    if (
+        menuButton &&
+        sidebar
+    ) {
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+                sidebar.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    loadProfile();
+
+</script>
+
+
+</body>
+
+</html>

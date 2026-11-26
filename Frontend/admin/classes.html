@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Classes</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                Teachers
+
+            </a>
+
+
+            <a href="classes.html" class="nav-link active">
+
+                <span class="nav-icon">▦</span>
+
+                Classes
+
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+
+                <span class="nav-icon">▤</span>
+
+                Subjects
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link">
+
+                <span class="nav-icon">✓</span>
+
+                Attendance
+
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+
+                <span class="nav-icon">▥</span>
+
+                Results
+
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+
+                <span class="nav-icon">▱</span>
+
+                Homework
+
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+
+                <span class="nav-icon">◷</span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+
+                <span class="nav-icon">₹</span>
+
+                Fees
+
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+
+                <span class="nav-icon">♢</span>
+
+                Notices
+
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Classes
+                    </h1>
+
+                    <span>
+                        Manage classes and sections
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="classes-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="classes-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        ACADEMIC MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Classes & Sections
+                    </h2>
+
+                    <p>
+                        Manage classes, sections, class teachers and students.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="addClassButton"
+                >
+
+                    <span>+</span>
+
+                    Add Class
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="class-stats">
+
+
+                <div class="class-stat-card">
+
+                    <div class="class-stat-icon">
+                        ▦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Classes
+                        </span>
+
+                        <strong id="totalClasses">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="class-stat-card">
+
+                    <div class="class-stat-icon">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Students
+                        </span>
+
+                        <strong id="totalStudents">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="class-stat-card">
+
+                    <div class="class-stat-icon">
+                        👨‍🏫
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Class Teachers
+                        </span>
+
+                        <strong id="totalClassTeachers">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="class-stat-card">
+
+                    <div class="class-stat-icon">
+                        ◉
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Sections
+                        </span>
+
+                        <strong id="totalSections">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SEARCH / FILTER
+            ================================================== -->
+
+            <div class="class-toolbar">
+
+                <div class="class-search">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="search"
+                        id="classSearch"
+                        placeholder="Search class, teacher or section..."
+                    >
+
+                </div>
+
+
+                <select
+                    class="class-filter"
+                    id="classGradeFilter"
+                >
+
+                    <option value="">
+                        All Classes
+                    </option>
+
+                    <option value="9">
+                        Class 9
+                    </option>
+
+                    <option value="10">
+                        Class 10
+                    </option>
+
+                    <option value="11">
+                        Class 11
+                    </option>
+
+                    <option value="12">
+                        Class 12
+                    </option>
+
+                </select>
+
+
+                <select
+                    class="class-filter"
+                    id="streamFilter"
+                >
+
+                    <option value="">
+                        All Streams
+                    </option>
+
+                    <option value="Science">
+                        Science
+                    </option>
+
+                    <option value="Commerce">
+                        Commerce
+                    </option>
+
+                    <option value="Arts">
+                        Arts
+                    </option>
+
+                    <option value="General">
+                        General
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CLASS CARDS
+            ================================================== -->
+
+            <div
+                class="class-card-grid"
+                id="classCardGrid"
+            >
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="emptyClassState"
+                class="empty-class-state"
+                style="display:none;"
+            >
+
+                <div>
+                    ▦
+                </div>
+
+                <h3>
+                    No classes found
+                </h3>
+
+                <p>
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    /* =====================================================
+       PAGE
+    ====================================================== */
+
+    .classes-page {
+
+        max-width: 1500px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    .classes-heading {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-end;
+
+        gap: 20px;
+
+        margin-bottom: 22px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .classes-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .classes-heading p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       STATISTICS
+    ====================================================== */
+
+    .class-stats {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 15px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    .class-stat-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 17px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+    }
+
+
+    .class-stat-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+        border-radius: 11px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 16px;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .class-stat-card span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .class-stat-card strong {
+
+        display: block;
+
+        font-size: 22px;
+
+    }
+
+
+
+    /* =====================================================
+       TOOLBAR
+    ====================================================== */
+
+    .class-toolbar {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+        padding: 12px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 16px;
+
+    }
+
+
+    .class-search {
+
+        flex: 1;
+
+        min-width: 200px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        padding: 0 11px;
+
+        background: #fcfcfd;
+
+    }
+
+
+    .class-search span {
+
+        color: var(--text-secondary);
+
+    }
+
+
+    .class-search input {
+
+        width: 100%;
+
+        border: 0;
+
+        outline: 0;
+
+        background: transparent;
+
+        padding: 10px 0;
+
+        font-size: 11px;
+
+        color: var(--text);
+
+    }
+
+
+    .class-filter {
+
+        border: 1px solid var(--border);
+
+        background: white;
+
+        color: var(--text);
+
+        border-radius: 8px;
+
+        padding: 10px 12px;
+
+        font-size: 10px;
+
+        outline: none;
+
+        min-width: 130px;
+
+    }
+
+
+
+    /* =====================================================
+       CLASS CARDS
+    ====================================================== */
+
+    .class-card-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 15px;
+
+    }
+
+
+    .class-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 14px;
+
+        padding: 18px;
+
+        transition: .2s ease;
+
+    }
+
+
+    .class-card:hover {
+
+        transform: translateY(-2px);
+
+        border-color:
+            rgba(37, 99, 235, .35);
+
+        box-shadow:
+            0 8px 25px
+            rgba(0,0,0,.05);
+
+    }
+
+
+    .class-card-top {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+    }
+
+
+    .class-number {
+
+        width: 48px;
+
+        height: 48px;
+
+        border-radius: 12px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 16px;
+
+        font-weight: 800;
+
+    }
+
+
+    .class-stream {
+
+        padding: 5px 8px;
+
+        border-radius: 6px;
+
+        background: #f3f4f6;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+    }
+
+
+    .class-card h3 {
+
+        font-size: 17px;
+
+        margin-top: 14px;
+
+    }
+
+
+    .class-card-subtitle {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+    /* CLASS TEACHER */
+
+    .class-teacher {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        padding: 12px 0;
+
+        margin-top: 12px;
+
+        border-top: 1px solid #eef0f4;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .class-teacher-avatar {
+
+        width: 32px;
+
+        height: 32px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+    }
+
+
+    .class-teacher-info span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .class-teacher-info strong {
+
+        display: block;
+
+        font-size: 10px;
+
+        margin-top: 2px;
+
+    }
+
+
+    /* CARD FOOTER */
+
+    .class-card-footer {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-top: 14px;
+
+    }
+
+
+    .class-student-count {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+    }
+
+
+    .class-student-count strong {
+
+        color: var(--text);
+
+        font-size: 11px;
+
+    }
+
+
+    .view-class-button {
+
+        border: 1px solid var(--border);
+
+        background: white;
+
+        color: var(--text);
+
+        border-radius: 7px;
+
+        padding: 7px 10px;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .view-class-button:hover {
+
+        color: var(--primary);
+
+        border-color: var(--primary);
+
+        background: var(--primary-light);
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY
+    ====================================================== */
+
+    .empty-class-state {
+
+        text-align: center;
+
+        padding: 60px 20px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+    }
+
+
+    .empty-class-state > div {
+
+        width: 52px;
+
+        height: 52px;
+
+        border-radius: 14px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        margin: auto;
+
+        font-size: 20px;
+
+    }
+
+
+    .empty-class-state h3 {
+
+        font-size: 14px;
+
+        margin-top: 12px;
+
+    }
+
+
+    .empty-class-state p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 4px;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 1050px) {
+
+        .class-card-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .class-stats {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .classes-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .classes-heading {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+        }
+
+
+        .classes-heading .primary-button {
+
+            width: 100%;
+
+            justify-content: center;
+
+        }
+
+
+        .class-toolbar {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+
+        .class-search {
+
+            min-width: 0;
+
+        }
+
+
+        .class-filter {
+
+            width: 100%;
+
+        }
+
+
+        .class-card-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+
+    @media (max-width: 500px) {
+
+        .class-stats {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =====================================================
+     GLOBAL JS
+===================================================== -->
+
+<script src="../app.js"></script>
+
+
+<!-- =====================================================
+     PAGE JS
+===================================================== -->
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       DEFAULT CLASSES
+    ====================================================== */
+
+    const defaultClasses = [
+
+        {
+            id: 1,
+
+            name: "9-A",
+
+            grade: "9",
+
+            section: "A",
+
+            stream: "General",
+
+            classTeacher:
+                "Sample Teacher Two",
+
+            teacherId: 2,
+
+            capacity: 40,
+
+            students: 32
+
+        },
+
+
+        {
+            id: 2,
+
+            name: "9-B",
+
+            grade: "9",
+
+            section: "B",
+
+            stream: "General",
+
+            classTeacher:
+                "Sample Teacher Three",
+
+            teacherId: 3,
+
+            capacity: 40,
+
+            students: 30
+
+        },
+
+
+        {
+            id: 3,
+
+            name: "10-A",
+
+            grade: "10",
+
+            section: "A",
+
+            stream: "General",
+
+            classTeacher:
+                "Sample Teacher One",
+
+            teacherId: 1,
+
+            capacity: 40,
+
+            students: 35
+
+        },
+
+
+        {
+            id: 4,
+
+            name: "10-B",
+
+            grade: "10",
+
+            section: "B",
+
+            stream: "General",
+
+            classTeacher:
+                "Sample Teacher Four",
+
+            teacherId: 4,
+
+            capacity: 40,
+
+            students: 33
+
+        },
+
+
+        {
+            id: 5,
+
+            name: "11-A",
+
+            grade: "11",
+
+            section: "A",
+
+            stream: "Science",
+
+            classTeacher:
+                "Sample Teacher Five",
+
+            teacherId: 5,
+
+            capacity: 40,
+
+            students: 28
+
+        },
+
+
+        {
+            id: 6,
+
+            name: "11-B",
+
+            grade: "11",
+
+            section: "B",
+
+            stream: "Commerce",
+
+            classTeacher:
+                "Sample Teacher Four",
+
+            teacherId: 4,
+
+            capacity: 40,
+
+            students: 26
+
+        },
+
+
+        {
+            id: 7,
+
+            name: "12-A",
+
+            grade: "12",
+
+            section: "A",
+
+            stream: "Science",
+
+            classTeacher:
+                "Sample Teacher Five",
+
+            teacherId: 5,
+
+            capacity: 40,
+
+            students: 30
+
+        },
+
+
+        {
+            id: 8,
+
+            name: "12-B",
+
+            grade: "12",
+
+            section: "B",
+
+            stream: "Arts",
+
+            classTeacher:
+                "Sample Teacher Three",
+
+            teacherId: 3,
+
+            capacity: 40,
+
+            students: 27
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD CUSTOM CLASSES
+    ====================================================== */
+
+    const savedClasses =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolClasses"
+            ) || "[]"
+        );
+
+
+    const classes = [
+
+        ...defaultClasses,
+
+        ...savedClasses
+
+    ];
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const grid =
+        document.getElementById(
+            "classCardGrid"
+        );
+
+
+    const emptyState =
+        document.getElementById(
+            "emptyClassState"
+        );
+
+
+    const searchInput =
+        document.getElementById(
+            "classSearch"
+        );
+
+
+    const gradeFilter =
+        document.getElementById(
+            "classGradeFilter"
+        );
+
+
+    const streamFilter =
+        document.getElementById(
+            "streamFilter"
+        );
+
+
+
+    /* =====================================================
+       INITIALS
+    ====================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+
+    /* =====================================================
+       STATISTICS
+    ====================================================== */
+
+    function updateStatistics() {
+
+        const totalStudents =
+            classes.reduce(
+                (
+                    total,
+                    item
+                ) =>
+                    total +
+                    Number(
+                        item.students || 0
+                    ),
+                0
+            );
+
+
+        const classTeachers =
+            new Set(
+                classes.map(
+                    item =>
+                        item.teacherId
+                )
+            );
+
+
+        const sections =
+            new Set(
+                classes.map(
+                    item =>
+                        item.section
+                )
+            );
+
+
+        document.getElementById(
+            "totalClasses"
+        ).textContent =
+            classes.length;
+
+
+        document.getElementById(
+            "totalStudents"
+        ).textContent =
+            totalStudents;
+
+
+        document.getElementById(
+            "totalClassTeachers"
+        ).textContent =
+            classTeachers.size;
+
+
+        document.getElementById(
+            "totalSections"
+        ).textContent =
+            sections.size;
+
+    }
+
+
+
+    /* =====================================================
+       RENDER CLASSES
+    ====================================================== */
+
+    function renderClasses() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        const grade =
+            gradeFilter.value;
+
+
+        const stream =
+            streamFilter.value;
+
+
+        const filteredClasses =
+            classes.filter(
+                item => {
+
+                    const searchMatch =
+
+                        !search ||
+
+                        item.name
+                            .toLowerCase()
+                            .includes(search) ||
+
+                        item.classTeacher
+                            .toLowerCase()
+                            .includes(search) ||
+
+                        item.section
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    const gradeMatch =
+
+                        !grade ||
+
+                        item.grade ===
+                        grade;
+
+
+                    const streamMatch =
+
+                        !stream ||
+
+                        item.stream ===
+                        stream;
+
+
+                    return (
+                        searchMatch &&
+                        gradeMatch &&
+                        streamMatch
+                    );
+
+                }
+            );
+
+
+        grid.innerHTML = "";
+
+
+
+        /* EMPTY */
+
+        if (
+            filteredClasses.length === 0
+        ) {
+
+            emptyState.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+
+        /* CARDS */
+
+        filteredClasses.forEach(
+            item => {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "class-card";
+
+
+                card.innerHTML = `
+
+                    <div class="class-card-top">
+
+                        <div class="class-number">
+
+                            ${item.name}
+
+                        </div>
+
+
+                        <span class="class-stream">
+
+                            ${item.stream}
+
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        Class ${item.grade}
+                        - Section ${item.section}
+                    </h3>
+
+
+                    <p class="class-card-subtitle">
+
+                        Academic Year
+                        2026-27
+
+                    </p>
+
+
+                    <div class="class-teacher">
+
+                        <div class="class-teacher-avatar">
+
+                            ${getInitials(
+                                item.classTeacher
+                            )}
+
+                        </div>
+
+
+                        <div class="class-teacher-info">
+
+                            <span>
+                                Class Teacher
+                            </span>
+
+                            <strong>
+                                ${item.classTeacher}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="class-card-footer">
+
+                        <div class="class-student-count">
+
+                            <span>
+                                ♙
+                            </span>
+
+                            <strong>
+                                ${item.students}
+                            </strong>
+
+                            Students
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="view-class-button"
+                            data-class-id="${item.id}"
+                        >
+                            View Class
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                grid.appendChild(card);
+
+            }
+        );
+
+
+
+        /* VIEW BUTTONS */
+
+        document
+            .querySelectorAll(
+                ".view-class-button"
+            )
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const id =
+                            this.dataset.classId;
+
+
+                        window.location.href =
+                            `class-profile.html?id=${id}`;
+
+                    }
+                );
+
+            });
+
+    }
+
+
+
+    /* =====================================================
+       SEARCH / FILTER
+    ====================================================== */
+
+    searchInput.addEventListener(
+        "input",
+        renderClasses
+    );
+
+
+    gradeFilter.addEventListener(
+        "change",
+        renderClasses
+    );
+
+
+    streamFilter.addEventListener(
+        "change",
+        renderClasses
+    );
+
+
+
+    /* =====================================================
+       ADD CLASS
+    ====================================================== */
+
+    document
+        .getElementById(
+            "addClassButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "add-class.html";
+
+            }
+        );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    updateStatistics();
+
+    renderClasses();
+
+</script>
+
+
+</body>
+
+</html>

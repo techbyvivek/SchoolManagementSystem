@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Teacher Salaries</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .admin-page {
+            max-width: 1350px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .summary-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .summary-card {
+            padding: 17px;
+
+            background: white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+        }
+
+
+        .summary-label {
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .summary-number {
+            display: block;
+
+            margin-top: 7px;
+
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           MAIN GRID
+        ====================================================== */
+
+        .salary-layout {
+            display: grid;
+
+            grid-template-columns:
+                360px 1fr;
+
+            gap: 16px;
+
+            align-items: start;
+        }
+
+
+        .card {
+            padding: 20px;
+
+            background: white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 13px;
+        }
+
+
+        .card-header {
+            padding-bottom: 15px;
+
+            margin-bottom: 16px;
+
+            border-bottom:
+                1px solid #eef0f4;
+        }
+
+
+        .card-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+
+        .card-header p {
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 7px;
+
+            font-weight: 800;
+        }
+
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 10px 11px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+
+            color: var(--text);
+
+            font-size: 8px;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color:
+                var(--primary);
+        }
+
+
+        .form-row {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 9px;
+        }
+
+
+        /* =====================================================
+           NET SALARY
+        ====================================================== */
+
+        .net-box {
+            padding: 13px;
+
+            margin: 5px 0 15px;
+
+            border-radius: 9px;
+
+            background:
+                var(--primary-light);
+        }
+
+
+        .net-box span {
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .net-box strong {
+            display: block;
+
+            margin-top: 5px;
+
+            color: var(--primary);
+
+            font-size: 20px;
+
+            font-weight: 900;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ====================================================== */
+
+        .form-actions {
+            display: flex;
+
+            gap: 8px;
+
+            padding-top: 14px;
+
+            border-top:
+                1px solid #eef0f4;
+        }
+
+
+        .btn {
+            padding: 10px 14px;
+
+            border-radius: 8px;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+
+        .btn-primary {
+            border:
+                1px solid var(--primary);
+
+            background:
+                var(--primary);
+
+            color: white;
+        }
+
+
+        .btn-secondary {
+            border:
+                1px solid var(--border);
+
+            background: white;
+
+            color: var(--text);
+        }
+
+
+        .btn-danger {
+            border:
+                1px solid #fecaca;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+
+        /* =====================================================
+           FILTERS
+        ====================================================== */
+
+        .filters {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap: 9px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .filter-input,
+        .filter-select {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 10px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 7px;
+
+            background: white;
+        }
+
+
+        .filter-input:focus,
+        .filter-select:focus {
+            border-color:
+                var(--primary);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+
+        .salary-table {
+            width: 100%;
+
+            min-width: 950px;
+
+            border-collapse: collapse;
+        }
+
+
+        .salary-table th {
+            padding: 11px 9px;
+
+            background: #f8fafc;
+
+            text-align: left;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .salary-table td {
+            padding: 11px 9px;
+
+            border-bottom:
+                1px solid #eef0f4;
+
+            font-size: 7px;
+        }
+
+
+        .salary-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+
+        .teacher-name {
+            font-size: 8px;
+
+            font-weight: 800;
+        }
+
+
+        .teacher-id {
+            display: block;
+
+            margin-top: 3px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+        }
+
+
+        .amount {
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-badge {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 6px;
+
+            font-weight: 800;
+        }
+
+
+        .status-paid {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+
+        .status-pending {
+            background: #fffbeb;
+            color: #b45309;
+        }
+
+
+        .status-processing {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ====================================================== */
+
+        .table-actions {
+            display: flex;
+
+            gap: 5px;
+        }
+
+
+        .action-btn {
+            padding: 6px 8px;
+
+            border-radius: 6px;
+
+            border:
+                1px solid var(--border);
+
+            background: white;
+
+            cursor: pointer;
+
+            font-size: 6px;
+
+            font-weight: 800;
+        }
+
+
+        .action-btn.edit {
+            color: var(--primary);
+        }
+
+
+        .action-btn.delete {
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ====================================================== */
+
+        .message {
+            display: none;
+
+            padding: 10px 12px;
+
+            margin-bottom: 15px;
+
+            border-radius: 8px;
+
+            font-size: 7px;
+
+            font-weight: 700;
+        }
+
+
+        .message.show {
+            display: block;
+        }
+
+
+        .message.success {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+            padding: 40px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1100px) {
+
+            .salary-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .summary-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .filters {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .admin-page {
+                padding:
+                    18px 14px 30px;
+            }
+
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Admin Panel
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Students
+
+            </a>
+
+
+            <a
+                href="teachers.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Teachers
+
+            </a>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="salaries.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Teacher Salary
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                >
+                    AD
+                </div>
+
+
+                <div
+                    class="student-mini-info"
+                >
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Teacher Salary
+                    </h1>
+
+                    <span>
+                        Manage teacher salary records
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <span>
+                            Admin
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="admin-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    Teacher Salary Management
+                </h2>
+
+
+                <p>
+                    Add, update and manage salary records for teachers.
+                </p>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="message"
+                class="message"
+            ></div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Total Records
+                    </span>
+
+
+                    <strong
+                        class="summary-number"
+                        id="totalRecords"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Paid Amount
+                    </span>
+
+
+                    <strong
+                        class="summary-number"
+                        id="paidAmount"
+                    >
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Pending Amount
+                    </span>
+
+
+                    <strong
+                        class="summary-number"
+                        id="pendingAmount"
+                    >
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Paid Records
+                    </span>
+
+
+                    <strong
+                        class="summary-number"
+                        id="paidRecords"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 LAYOUT
+            ================================================== -->
+
+            <div class="salary-layout">
+
+
+                <!-- =============================================
+                     ADD / EDIT FORM
+                ============================================== -->
+
+                <div class="card">
+
+
+                    <div class="card-header">
+
+                        <h3 id="formTitle">
+                            Add Salary
+                        </h3>
+
+
+                        <p>
+                            Create a salary record for a teacher.
+                        </p>
+
+                    </div>
+
+
+
+                    <form
+                        id="salaryForm"
+                    >
+
+
+                        <!-- TEACHER -->
+
+                        <div class="form-group">
+
+                            <label
+                                for="teacherSelect"
+                            >
+                                Teacher
+                            </label>
+
+
+                            <select
+                                id="teacherSelect"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Teacher
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- MONTH / YEAR -->
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="salaryMonth"
+                                >
+                                    Month
+                                </label>
+
+
+                                <select
+                                    id="salaryMonth"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select Month
+                                    </option>
+
+                                    <option value="January">
+                                        January
+                                    </option>
+
+                                    <option value="February">
+                                        February
+                                    </option>
+
+                                    <option value="March">
+                                        March
+                                    </option>
+
+                                    <option value="April">
+                                        April
+                                    </option>
+
+                                    <option value="May">
+                                        May
+                                    </option>
+
+                                    <option value="June">
+                                        June
+                                    </option>
+
+                                    <option value="July">
+                                        July
+                                    </option>
+
+                                    <option value="August">
+                                        August
+                                    </option>
+
+                                    <option value="September">
+                                        September
+                                    </option>
+
+                                    <option value="October">
+                                        October
+                                    </option>
+
+                                    <option value="November">
+                                        November
+                                    </option>
+
+                                    <option value="December">
+                                        December
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="salaryYear"
+                                >
+                                    Year
+                                </label>
+
+
+                                <input
+                                    type="number"
+                                    id="salaryYear"
+                                    min="2020"
+                                    max="2100"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- BASIC -->
+
+                        <div class="form-group">
+
+                            <label
+                                for="basicSalary"
+                            >
+                                Basic Salary
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="basicSalary"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter basic salary"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- ALLOWANCES -->
+
+                        <div class="form-group">
+
+                            <label
+                                for="allowances"
+                            >
+                                Allowances
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="allowances"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                placeholder="Enter allowances"
+                            >
+
+                        </div>
+
+
+
+                        <!-- DEDUCTIONS -->
+
+                        <div class="form-group">
+
+                            <label
+                                for="deductions"
+                            >
+                                Deductions
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="deductions"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                placeholder="Enter deductions"
+                            >
+
+                        </div>
+
+
+
+                        <!-- NET -->
+
+                        <div class="net-box">
+
+                            <span>
+                                Net Salary
+                            </span>
+
+
+                            <strong
+                                id="netSalary"
+                            >
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="salaryStatus"
+                                >
+                                    Payment Status
+                                </label>
+
+
+                                <select
+                                    id="salaryStatus"
+                                    required
+                                >
+
+                                    <option value="Pending">
+                                        Pending
+                                    </option>
+
+                                    <option value="Paid">
+                                        Paid
+                                    </option>
+
+                                    <option value="Processing">
+                                        Processing
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="paymentDate"
+                                >
+                                    Payment Date
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    id="paymentDate"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ACTIONS -->
+
+                        <div class="form-actions">
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                id="saveButton"
+                            >
+                                Add Salary
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="cancelButton"
+                                style="display:none;"
+                            >
+                                Cancel
+                            </button>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+
+                <!-- =============================================
+                     SALARY RECORDS
+                ============================================== -->
+
+                <div class="card">
+
+
+                    <div class="card-header">
+
+                        <h3>
+                            Salary Records
+                        </h3>
+
+
+                        <p>
+                            View and manage all teacher salary records.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- FILTERS -->
+
+                    <div class="filters">
+
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            class="filter-input"
+                            placeholder="Search teacher..."
+                        >
+
+
+                        <select
+                            id="statusFilter"
+                            class="filter-select"
+                        >
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="Paid">
+                                Paid
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Processing">
+                                Processing
+                            </option>
+
+                        </select>
+
+
+                        <select
+                            id="yearFilter"
+                            class="filter-select"
+                        >
+
+                            <option value="">
+                                All Years
+                            </option>
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <!-- TABLE -->
+
+                    <div class="table-wrapper">
+
+                        <table class="salary-table">
+
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Teacher
+                                    </th>
+
+                                    <th>
+                                        Month
+                                    </th>
+
+                                    <th>
+                                        Basic
+                                    </th>
+
+                                    <th>
+                                        Allowances
+                                    </th>
+
+                                    <th>
+                                        Deductions
+                                    </th>
+
+                                    <th>
+                                        Net Salary
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Payment Date
+                                    </th>
+
+                                    <th>
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="salaryTableBody"
+                            >
+
+                            </tbody>
+
+
+                        </table>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   ADMIN → TEACHER SALARY
+========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "ADMIN"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STORAGE HELPERS
+========================================================= */
+
+function readArray(keys) {
+
+    for (
+        const key of keys
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                !value
+            ) {
+
+                continue;
+
+            }
+
+
+            const data =
+                JSON.parse(
+                    value
+                );
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        }
+        catch (
+            error
+        ) {
+
+            console.warn(
+                "Storage error:",
+                key
+            );
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+
+/* =========================================================
+   3. STORAGE KEYS
+========================================================= */
+
+const TEACHER_KEYS = [
+
+    "schoolTeachers",
+    "teachers",
+    "teacherData"
+
+];
+
+
+const SALARY_KEY =
+    "teacherSalary";
+
+
+
+/* =========================================================
+   4. DATA
+========================================================= */
+
+let teachers =
+    readArray(
+        TEACHER_KEYS
+    );
+
+
+let salaryRecords =
+    readArray([
+        SALARY_KEY,
+        "teacherSalaries",
+        "salaryRecords",
+        "salaries"
+    ]);
+
+
+
+/* =========================================================
+   5. ELEMENTS
+========================================================= */
+
+const salaryForm =
+    document.getElementById(
+        "salaryForm"
+    );
+
+
+const teacherSelect =
+    document.getElementById(
+        "teacherSelect"
+    );
+
+
+const salaryMonth =
+    document.getElementById(
+        "salaryMonth"
+    );
+
+
+const salaryYear =
+    document.getElementById(
+        "salaryYear"
+    );
+
+
+const basicSalary =
+    document.getElementById(
+        "basicSalary"
+    );
+
+
+const allowances =
+    document.getElementById(
+        "allowances"
+    );
+
+
+const deductions =
+    document.getElementById(
+        "deductions"
+    );
+
+
+const salaryStatus =
+    document.getElementById(
+        "salaryStatus"
+    );
+
+
+const paymentDate =
+    document.getElementById(
+        "paymentDate"
+    );
+
+
+const netSalary =
+    document.getElementById(
+        "netSalary"
+    );
+
+
+const salaryTableBody =
+    document.getElementById(
+        "salaryTableBody"
+    );
+
+
+const searchInput =
+    document.getElementById(
+        "searchInput"
+    );
+
+
+const statusFilter =
+    document.getElementById(
+        "statusFilter"
+    );
+
+
+const yearFilter =
+    document.getElementById(
+        "yearFilter"
+    );
+
+
+const saveButton =
+    document.getElementById(
+        "saveButton"
+    );
+
+
+const cancelButton =
+    document.getElementById(
+        "cancelButton"
+    );
+
+
+const formTitle =
+    document.getElementById(
+        "formTitle"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+
+/* =========================================================
+   6. EDITING
+========================================================= */
+
+let editingId =
+    null;
+
+
+
+/* =========================================================
+   7. TEACHER ID
+========================================================= */
+
+function getTeacherId(
+    teacher
+) {
+
+    return (
+        teacher.teacherId ||
+        teacher.teacher_id ||
+        teacher.id ||
+        teacher.userId
+    );
+
+}
+
+
+
+/* =========================================================
+   8. TEACHER NAME
+========================================================= */
+
+function getTeacherName(
+    teacher
+) {
+
+    return (
+        teacher.name ||
+        teacher.fullName ||
+        `${teacher.firstName || ""} ${teacher.lastName || ""}`.trim() ||
+        "Teacher"
+    );
+
+}
+
+
+
+/* =========================================================
+   9. LOAD TEACHERS
+========================================================= */
+
+function renderTeacherOptions() {
+
+    teacherSelect.innerHTML = `
+
+        <option value="">
+            Select Teacher
+        </option>
+
+    `;
+
+
+    teachers.forEach(
+        teacher => {
+
+            const id =
+                getTeacherId(
+                    teacher
+                );
+
+
+            if (
+                id === undefined ||
+                id === null
+            ) {
+
+                return;
+
+            }
+
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                id;
+
+
+            option.textContent =
+                `${getTeacherName(
+                    teacher
+                )} (${id})`;
+
+
+            teacherSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+renderTeacherOptions();
+
+
+
+/* =========================================================
+   10. YEAR
+========================================================= */
+
+function setDefaultYear() {
+
+    salaryYear.value =
+        new Date()
+            .getFullYear();
+
+}
+
+
+setDefaultYear();
+
+
+
+/* =========================================================
+   11. NET SALARY
+========================================================= */
+
+function calculateNetSalary() {
+
+    const basic =
+        Number(
+            basicSalary.value
+        ) || 0;
+
+
+    const allowance =
+        Number(
+            allowances.value
+        ) || 0;
+
+
+    const deduction =
+        Number(
+            deductions.value
+        ) || 0;
+
+
+    const net =
+        basic +
+        allowance -
+        deduction;
+
+
+    netSalary.textContent =
+        formatCurrency(
+            Math.max(
+                net,
+                0
+            )
+        );
+
+
+    return Math.max(
+        net,
+        0
+    );
+
+}
+
+
+basicSalary.addEventListener(
+    "input",
+    calculateNetSalary
+);
+
+
+allowances.addEventListener(
+    "input",
+    calculateNetSalary
+);
+
+
+deductions.addEventListener(
+    "input",
+    calculateNetSalary
+);
+
+
+
+/* =========================================================
+   12. CURRENCY
+========================================================= */
+
+function formatCurrency(
+    amount
+) {
+
+    return (
+        "₹" +
+        (
+            Number(
+                amount
+            ) || 0
+        ).toLocaleString(
+            "en-IN",
+            {
+                maximumFractionDigits:
+                    2
+            }
+        )
+    );
+
+}
+
+
+
+/* =========================================================
+   13. MESSAGE
+========================================================= */
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    message.className =
+        `message show ${type}`;
+
+
+    setTimeout(
+        () => {
+
+            message.className =
+                "message";
+
+        },
+        3000
+    );
+
+}
+
+
+
+/* =========================================================
+   14. SAVE DATA
+========================================================= */
+
+function saveSalaryRecords() {
+
+    localStorage.setItem(
+        SALARY_KEY,
+        JSON.stringify(
+            salaryRecords
+        )
+    );
+
+}
+
+
+
+/* =========================================================
+   15. CREATE SALARY RECORD
+========================================================= */
+
+function createSalaryRecord() {
+
+    const teacher =
+        teachers.find(
+            item =>
+                String(
+                    getTeacherId(
+                        item
+                    )
+                ) ===
+                String(
+                    teacherSelect.value
+                )
+        );
+
+
+    if (
+        !teacher
+    ) {
+
+        return null;
+
+    }
+
+
+    const basic =
+        Number(
+            basicSalary.value
+        ) || 0;
+
+
+    const allowance =
+        Number(
+            allowances.value
+        ) || 0;
+
+
+    const deduction =
+        Number(
+            deductions.value
+        ) || 0;
+
+
+    const net =
+        Math.max(
+            basic +
+            allowance -
+            deduction,
+            0
+        );
+
+
+    return {
+
+        id:
+            editingId ||
+            `SAL-${Date.now()}`,
+
+        teacherId:
+            getTeacherId(
+                teacher
+            ),
+
+        teacherName:
+            getTeacherName(
+                teacher
+            ),
+
+        month:
+            salaryMonth.value,
+
+        year:
+            Number(
+                salaryYear.value
+            ),
+
+        basicSalary:
+            basic,
+
+        allowances:
+            allowance,
+
+        deductions:
+            deduction,
+
+        netSalary:
+            net,
+
+        status:
+            salaryStatus.value,
+
+        paymentDate:
+            paymentDate.value || "",
+
+        createdAt:
+            new Date().toISOString()
+
+    };
+
+}
+
+
+
+/* =========================================================
+   16. FORM SUBMIT
+========================================================= */
+
+salaryForm.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+
+        const record =
+            createSalaryRecord();
+
+
+        if (
+            !record
+        ) {
+
+            showMessage(
+                "Please select a teacher.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+        if (
+            Number(
+                record.deductions
+            ) >
+            Number(
+                record.basicSalary +
+                record.allowances
+            )
+        ) {
+
+            showMessage(
+                "Deductions cannot be greater than total salary.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+        if (
+            editingId
+        ) {
+
+            const index =
+                salaryRecords.findIndex(
+                    item =>
+                        String(
+                            item.id
+                        ) ===
+                        String(
+                            editingId
+                        )
+                );
+
+
+            if (
+                index !== -1
+            ) {
+
+                salaryRecords[index] =
+                    record;
+
+            }
+
+
+            showMessage(
+                "Salary record updated successfully.",
+                "success"
+            );
+
+        }
+        else {
+
+            /*
+             * Prevent duplicate salary for
+             * same teacher + month + year.
+             */
+
+            const duplicate =
+                salaryRecords.some(
+                    item => {
+
+                        return (
+                            String(
+                                item.teacherId
+                            ) ===
+                            String(
+                                record.teacherId
+                            ) &&
+
+                            String(
+                                item.month
+                            ) ===
+                            String(
+                                record.month
+                            ) &&
+
+                            Number(
+                                item.year
+                            ) ===
+                            Number(
+                                record.year
+                            )
+                        );
+
+                    }
+                );
+
+
+            if (
+                duplicate
+            ) {
+
+                showMessage(
+                    "Salary for this teacher and month already exists.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            salaryRecords.push(
+                record
+            );
+
+
+            showMessage(
+                "Salary added successfully.",
+                "success"
+            );
+
+        }
+
+
+        saveSalaryRecords();
+
+        resetForm();
+
+        updateSummary();
+
+        loadYearFilter();
+
+        renderSalaryTable();
+
+    }
+);
+
+
+
+/* =========================================================
+   17. RESET FORM
+========================================================= */
+
+function resetForm() {
+
+    salaryForm.reset();
+
+
+    editingId =
+        null;
+
+
+    formTitle.textContent =
+        "Add Salary";
+
+
+    saveButton.textContent =
+        "Add Salary";
+
+
+    cancelButton.style.display =
+        "none";
+
+
+    setDefaultYear();
+
+
+    allowances.value =
+        "0";
+
+
+    deductions.value =
+        "0";
+
+
+    netSalary.textContent =
+        "₹0";
+
+}
+
+
+
+/* =========================================================
+   18. CANCEL EDIT
+========================================================= */
+
+cancelButton.addEventListener(
+    "click",
+    resetForm
+);
+
+
+
+/* =========================================================
+   19. EDIT
+========================================================= */
+
+function editSalary(
+    id
+) {
+
+    const record =
+        salaryRecords.find(
+            item =>
+                String(
+                    item.id
+                ) ===
+                String(
+                    id
+                )
+        );
+
+
+    if (
+        !record
+    ) {
+
+        return;
+
+    }
+
+
+    editingId =
+        record.id;
+
+
+    teacherSelect.value =
+        record.teacherId;
+
+
+    salaryMonth.value =
+        record.month;
+
+
+    salaryYear.value =
+        record.year;
+
+
+    basicSalary.value =
+        record.basicSalary ??
+        record.basic ??
+        0;
+
+
+    allowances.value =
+        record.allowances ??
+        0;
+
+
+    deductions.value =
+        record.deductions ??
+        0;
+
+
+    salaryStatus.value =
+        record.status ||
+        "Pending";
+
+
+    paymentDate.value =
+        record.paymentDate ||
+        "";
+
+
+    formTitle.textContent =
+        "Edit Salary";
+
+
+    saveButton.textContent =
+        "Update Salary";
+
+
+    cancelButton.style.display =
+        "inline-block";
+
+
+    calculateNetSalary();
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+
+/* =========================================================
+   20. DELETE
+========================================================= */
+
+function deleteSalary(
+    id
+) {
+
+    const record =
+        salaryRecords.find(
+            item =>
+                String(
+                    item.id
+                ) ===
+                String(
+                    id
+                )
+        );
+
+
+    if (
+        !record
+    ) {
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            `Delete salary record for ${record.teacherName}?`
+        );
+
+
+    if (
+        !confirmed
+    ) {
+
+        return;
+
+    }
+
+
+    salaryRecords =
+        salaryRecords.filter(
+            item =>
+                String(
+                    item.id
+                ) !==
+                String(
+                    id
+                )
+        );
+
+
+    saveSalaryRecords();
+
+
+    if (
+        String(
+            editingId
+        ) ===
+        String(
+            id
+        )
+    ) {
+
+        resetForm();
+
+    }
+
+
+    updateSummary();
+
+    loadYearFilter();
+
+    renderSalaryTable();
+
+
+    showMessage(
+        "Salary record deleted successfully.",
+        "success"
+    );
+
+}
+
+
+
+/* =========================================================
+   21. STATUS CLASS
+========================================================= */
+
+function statusClass(
+    status
+) {
+
+    const value =
+        String(
+            status ||
+            ""
+        ).toLowerCase();
+
+
+    if (
+        value === "paid"
+    ) {
+
+        return "status-paid";
+
+    }
+
+
+    if (
+        value === "processing"
+    ) {
+
+        return "status-processing";
+
+    }
+
+
+    return "status-pending";
+
+}
+
+
+
+/* =========================================================
+   22. FILTER YEARS
+========================================================= */
+
+function loadYearFilter() {
+
+    const currentValue =
+        yearFilter.value;
+
+
+    const years =
+        [
+            ...new Set(
+                salaryRecords
+                    .map(
+                        record =>
+                            Number(
+                                record.year
+                            )
+                    )
+                    .filter(
+                        year =>
+                            year
+                    )
+            )
+        ]
+        .sort(
+            (
+                a,
+                b
+            ) =>
+                b - a
+        );
+
+
+    yearFilter.innerHTML = `
+
+        <option value="">
+            All Years
+        </option>
+
+    `;
+
+
+    years.forEach(
+        year => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                year;
+
+
+            option.textContent =
+                year;
+
+
+            yearFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    if (
+        years.includes(
+            Number(
+                currentValue
+            )
+        )
+    ) {
+
+        yearFilter.value =
+            currentValue;
+
+    }
+
+}
+
+
+loadYearFilter();
+
+
+
+/* =========================================================
+   23. RENDER TABLE
+========================================================= */
+
+function renderSalaryTable() {
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    const status =
+        statusFilter.value;
+
+
+    const year =
+        yearFilter.value;
+
+
+    const filtered =
+        salaryRecords
+            .filter(
+                record => {
+
+                    const teacherName =
+                        String(
+                            record.teacherName ||
+                            getTeacherNameById(
+                                record.teacherId
+                            )
+                        )
+                        .toLowerCase();
+
+
+                    const searchMatch =
+                        !search ||
+                        teacherName.includes(
+                            search
+                        );
+
+
+                    const statusMatch =
+                        !status ||
+                        String(
+                            record.status
+                        ) ===
+                        status;
+
+
+                    const yearMatch =
+                        !year ||
+                        String(
+                            record.year
+                        ) ===
+                        String(
+                            year
+                        );
+
+
+                    return (
+                        searchMatch &&
+                        statusMatch &&
+                        yearMatch
+                    );
+
+                }
+            )
+            .sort(
+                (
+                    a,
+                    b
+                ) =>
+                    Number(
+                        b.year
+                    ) -
+                    Number(
+                        a.year
+                    )
+            );
+
+
+    salaryTableBody.innerHTML =
+        "";
+
+
+    if (
+        !filtered.length
+    ) {
+
+        salaryTableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="9">
+
+                    <div class="empty-state">
+
+                        No salary records found.
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    filtered.forEach(
+        record => {
+
+            const teacherName =
+                record.teacherName ||
+                getTeacherNameById(
+                    record.teacherId
+                );
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <span class="teacher-name">
+
+                        ${escapeHtml(
+                            teacherName
+                        )}
+
+                    </span>
+
+
+                    <span class="teacher-id">
+
+                        ID:
+                        ${escapeHtml(
+                            record.teacherId
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        record.month
+                    )}
+
+                    <br>
+
+                    ${escapeHtml(
+                        record.year
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <span class="amount">
+
+                        ${escapeHtml(
+                            formatCurrency(
+                                record.basicSalary ??
+                                record.basic ??
+                                0
+                            )
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        formatCurrency(
+                            record.allowances ||
+                            0
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        formatCurrency(
+                            record.deductions ||
+                            0
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <span class="amount">
+
+                        ${escapeHtml(
+                            formatCurrency(
+                                record.netSalary ??
+                                record.net ??
+                                0
+                            )
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="status-badge
+                        ${statusClass(
+                            record.status
+                        )}"
+                    >
+
+                        ${escapeHtml(
+                            record.status ||
+                            "Pending"
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        formatDate(
+                            record.paymentDate
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <div class="table-actions">
+
+                        <button
+                            type="button"
+                            class="action-btn edit"
+                            onclick="editSalary('${escapeJs(
+                                record.id
+                            )}')"
+                        >
+                            Edit
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="action-btn delete"
+                            onclick="deleteSalary('${escapeJs(
+                                record.id
+                            )}')"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            salaryTableBody.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   24. TEACHER NAME BY ID
+========================================================= */
+
+function getTeacherNameById(
+    id
+) {
+
+    const teacher =
+        teachers.find(
+            item =>
+                String(
+                    getTeacherId(
+                        item
+                    )
+                ) ===
+                String(
+                    id
+                )
+        );
+
+
+    return teacher
+        ? getTeacherName(
+            teacher
+        )
+        : "Unknown Teacher";
+
+}
+
+
+
+/* =========================================================
+   25. DATE
+========================================================= */
+
+function formatDate(
+    value
+) {
+
+    if (
+        !value
+    ) {
+
+        return "—";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return "—";
+
+    }
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   26. SUMMARY
+========================================================= */
+
+function updateSummary() {
+
+    const paidRecords =
+        salaryRecords.filter(
+            record =>
+                String(
+                    record.status
+                ).toLowerCase() ===
+                "paid"
+        );
+
+
+    const pendingRecords =
+        salaryRecords.filter(
+            record =>
+                String(
+                    record.status
+                ).toLowerCase() ===
+                "pending"
+        );
+
+
+    const paid =
+        paidRecords.reduce(
+            (
+                total,
+                record
+            ) => {
+
+                return (
+                    total +
+                    Number(
+                        record.netSalary ??
+                        record.net ??
+                        0
+                    )
+                );
+
+            },
+            0
+        );
+
+
+    const pending =
+        pendingRecords.reduce(
+            (
+                total,
+                record
+            ) => {
+
+                return (
+                    total +
+                    Number(
+                        record.netSalary ??
+                        record.net ??
+                        0
+                    )
+                );
+
+            },
+            0
+        );
+
+
+    document
+        .getElementById(
+            "totalRecords"
+        )
+        .textContent =
+        salaryRecords.length;
+
+
+    document
+        .getElementById(
+            "paidAmount"
+        )
+        .textContent =
+        formatCurrency(
+            paid
+        );
+
+
+    document
+        .getElementById(
+            "pendingAmount"
+        )
+        .textContent =
+        formatCurrency(
+            pending
+        );
+
+
+    document
+        .getElementById(
+            "paidRecords"
+        )
+        .textContent =
+        paidRecords.length;
+
+}
+
+
+updateSummary();
+
+
+
+/* =========================================================
+   27. FILTER EVENTS
+========================================================= */
+
+searchInput.addEventListener(
+    "input",
+    renderSalaryTable
+);
+
+
+statusFilter.addEventListener(
+    "change",
+    renderSalaryTable
+);
+
+
+yearFilter.addEventListener(
+    "change",
+    renderSalaryTable
+);
+
+
+
+/* =========================================================
+   28. ESCAPE HTML
+========================================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+function escapeJs(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "\\",
+            "\\\\"
+        )
+        .replaceAll(
+            "'",
+            "\\'"
+        )
+        .replaceAll(
+            '"',
+            '\\"'
+        );
+
+}
+
+
+
+/* =========================================================
+   29. LOGOUT
+========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   30. MOBILE MENU
+========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   31. INITIAL RENDER
+========================================================= */
+
+calculateNetSalary();
+
+renderSalaryTable();
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,3 @@
+-- Spring Boot schema copy
+-- Hibernate will auto-create or update tables based on spring.jpa.hibernate.ddl-auto=update
+-- See database.sql in project root for full manual setup

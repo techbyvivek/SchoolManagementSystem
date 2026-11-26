@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | My Library</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .teacher-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ====================================================== */
+
+        .message {
+            display: none;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           READ ONLY NOTICE
+        ====================================================== */
+
+        .readonly-note {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 10px 12px;
+            margin-bottom: 16px;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+            color: var(--text-secondary);
+
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+
+        .summary-card {
+            padding: 16px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .summary-label {
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .summary-number {
+            display: block;
+
+            margin-top: 7px;
+
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           LIBRARY CARD
+        ====================================================== */
+
+        .library-card {
+            padding: 20px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 17px;
+        }
+
+        .card-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           FILTERS
+        ====================================================== */
+
+        .filters {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr;
+
+            gap: 10px;
+
+            margin-bottom: 17px;
+        }
+
+        .search-box,
+        .status-filter {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 10px 11px;
+
+            border: 1px solid var(--border);
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+            color: var(--text);
+
+            font-size: 8px;
+        }
+
+        .search-box:focus,
+        .status-filter:focus {
+            border-color: var(--primary);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .library-table {
+            width: 100%;
+            min-width: 900px;
+
+            border-collapse: collapse;
+        }
+
+        .library-table th {
+            padding: 11px 10px;
+
+            background: #f8fafc;
+
+            text-align: left;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .library-table td {
+            padding: 12px 10px;
+
+            border-bottom:
+                1px solid #eef0f4;
+
+            font-size: 7px;
+
+            vertical-align: middle;
+        }
+
+        .library-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+
+        /* =====================================================
+           BOOK
+        ====================================================== */
+
+        .book-info {
+            display: flex;
+            align-items: center;
+
+            gap: 9px;
+        }
+
+        .book-icon {
+            width: 35px;
+            height: 35px;
+
+            display: grid;
+            place-items: center;
+
+            flex-shrink: 0;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            font-size: 15px;
+        }
+
+        .book-title {
+            display: block;
+
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .book-author {
+            display: block;
+
+            margin-top: 3px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+        }
+
+
+        /* =====================================================
+           BOOK ID
+        ====================================================== */
+
+        .book-id {
+            font-family: monospace;
+
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-badge {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 6px;
+            font-weight: 800;
+        }
+
+        .status-issued {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .status-returned {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .status-overdue {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           DAYS
+        ====================================================== */
+
+        .days-normal {
+            font-weight: 700;
+        }
+
+        .days-overdue {
+            color: #b91c1c;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+            padding: 40px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .summary-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .teacher-page {
+                padding:
+                    18px 14px 30px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    Teacher Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Students
+
+            </a>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="library.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                My Library
+
+            </a>
+
+
+            <a
+                href="salary.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                My Salary
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    TC
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarTeacherName">
+                        Teacher
+                    </strong>
+
+                    <span>
+                        Teacher
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        My Library
+                    </h1>
+
+                    <span>
+                        View books issued to you
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        TC
+                    </div>
+
+
+                    <div
+                        class="topbar-profile-info"
+                    >
+
+                        <strong
+                            id="topbarTeacherName"
+                        >
+                            Teacher
+                        </strong>
+
+
+                        <span
+                            id="topbarTeacherSubject"
+                        >
+                            Teacher
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="teacher-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    My Library Books
+                </h2>
+
+                <p>
+                    Books currently issued to your teacher account.
+                </p>
+
+            </div>
+
+
+
+            <!-- READ ONLY -->
+
+            <div class="readonly-note">
+
+                <span>
+                    🔒
+                </span>
+
+                <span>
+                    This section is read-only.
+                    Book issuing and returning are managed by the administrator.
+                </span>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="message"
+                class="message"
+            ></div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Total Books
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="totalBooks"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Issued
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="issuedBooks"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Returned
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="returnedBooks"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Overdue
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="overdueBooks"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 LIBRARY CARD
+            ================================================== -->
+
+            <div class="library-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            My Issued Books
+                        </h3>
+
+                        <p>
+                            Library records associated with your account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FILTER -->
+
+                <div class="filters">
+
+
+                    <input
+                        type="search"
+                        id="searchBox"
+                        class="search-box"
+                        placeholder="Search book title, author or book ID..."
+                    >
+
+
+                    <select
+                        id="statusFilter"
+                        class="status-filter"
+                    >
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="issued">
+                            Issued
+                        </option>
+
+                        <option value="returned">
+                            Returned
+                        </option>
+
+                        <option value="overdue">
+                            Overdue
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table class="library-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Book
+                                </th>
+
+                                <th>
+                                    Book ID
+                                </th>
+
+                                <th>
+                                    Issue Date
+                                </th>
+
+                                <th>
+                                    Due Date
+                                </th>
+
+                                <th>
+                                    Days
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="libraryTableBody"
+                        >
+
+                            <tr>
+
+                                <td colspan="6">
+
+                                    <div class="empty-state">
+                                        No library records available.
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   TEACHER → LIBRARY
+   READ ONLY
+========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "TEACHER"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STORAGE
+========================================================= */
+
+function readArray(keys) {
+
+    for (
+        const key of keys
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                !value
+            ) {
+
+                continue;
+
+            }
+
+
+            const data =
+                JSON.parse(
+                    value
+                );
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        }
+        catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key
+            );
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+const allTeachers =
+    readArray([
+        "schoolTeachers",
+        "teachers",
+        "teacherData"
+    ]);
+
+
+const allLibraryRecords =
+    readArray([
+        "teacherLibrary",
+        "libraryRecords",
+        "library",
+        "issuedBooks",
+        "bookIssues",
+        "schoolLibrary"
+    ]);
+
+
+
+/* =========================================================
+   3. TEACHER
+========================================================= */
+
+function getTeacherId() {
+
+    return (
+        currentUser.teacherId ||
+        currentUser.teacher_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        null
+    );
+
+}
+
+
+const teacherId =
+    getTeacherId();
+
+
+function findTeacher() {
+
+    if (
+        currentUser.teacher
+    ) {
+
+        return currentUser.teacher;
+
+    }
+
+
+    return (
+        allTeachers.find(
+            teacher => {
+
+                const id =
+                    teacher.teacherId ||
+                    teacher.teacher_id ||
+                    teacher.id;
+
+
+                return (
+                    String(id) ===
+                    String(teacherId)
+                );
+
+            }
+        )
+        ||
+        null
+    );
+
+}
+
+
+const teacher =
+    findTeacher();
+
+
+
+/* =========================================================
+   4. HEADER
+========================================================= */
+
+function getTeacherName() {
+
+    return (
+        teacher?.name ||
+        teacher?.fullName ||
+        `${teacher?.firstName || ""} ${teacher?.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Teacher"
+    );
+
+}
+
+
+function getInitials(
+    name
+) {
+
+    return String(
+        name
+    )
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("")
+        ||
+        "TC";
+
+}
+
+
+function setText(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (
+        element
+    ) {
+
+        element.textContent =
+            value ?? "—";
+
+    }
+
+}
+
+
+const teacherName =
+    getTeacherName();
+
+
+const initials =
+    getInitials(
+        teacherName
+    );
+
+
+setText(
+    "sidebarTeacherName",
+    teacherName
+);
+
+
+setText(
+    "topbarTeacherName",
+    teacherName
+);
+
+
+setText(
+    "topbarTeacherSubject",
+    teacher?.subject ||
+    teacher?.department ||
+    "Teacher"
+);
+
+
+setText(
+    "sidebarAvatar",
+    initials
+);
+
+
+setText(
+    "topbarAvatar",
+    initials
+);
+
+
+
+/* =========================================================
+   5. DATE HELPERS
+========================================================= */
+
+function parseDate(
+    value
+) {
+
+    if (
+        !value
+    ) {
+
+        return null;
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return null;
+
+    }
+
+
+    return date;
+
+}
+
+
+function formatDate(
+    value
+) {
+
+    const date =
+        parseDate(
+            value
+        );
+
+
+    if (
+        !date
+    ) {
+
+        return "—";
+
+    }
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+function daysBetween(
+    from,
+    to
+) {
+
+    const start =
+        new Date(
+            from
+        );
+
+
+    const end =
+        new Date(
+            to
+        );
+
+
+    start.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    end.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    return Math.ceil(
+        (
+            end.getTime() -
+            start.getTime()
+        )
+        /
+        (
+            1000 *
+            60 *
+            60 *
+            24
+        )
+    );
+
+}
+
+
+
+/* =========================================================
+   6. NORMALIZE LIBRARY RECORD
+========================================================= */
+
+function normalizeRecord(
+    record
+) {
+
+    return {
+
+        id:
+            record.id ||
+            record.issueId ||
+            record.recordId ||
+            `LIB-${Date.now()}-${Math.random()}`,
+
+        teacherId:
+            record.teacherId ||
+            record.teacher_id ||
+            record.borrowerTeacherId ||
+            record.userId,
+
+        bookId:
+            record.bookId ||
+            record.book_id ||
+            record.bookCode ||
+            record.idBook ||
+            "—",
+
+        title:
+            record.bookTitle ||
+            record.title ||
+            record.book?.title ||
+            "Unknown Book",
+
+        author:
+            record.author ||
+            record.bookAuthor ||
+            record.book?.author ||
+            "Unknown Author",
+
+        issueDate:
+            record.issueDate ||
+            record.issuedDate ||
+            record.issued_at ||
+            record.dateIssued,
+
+        dueDate:
+            record.dueDate ||
+            record.returnDueDate ||
+            record.due_date,
+
+        returnDate:
+            record.returnDate ||
+            record.returnedDate ||
+            record.returned_at,
+
+        status:
+            record.status ||
+            "Issued"
+
+    };
+
+}
+
+
+
+/* =========================================================
+   7. TEACHER RECORDS ONLY
+========================================================= */
+
+const myLibrary =
+    allLibraryRecords
+        .map(
+            normalizeRecord
+        )
+        .filter(
+            record => {
+
+                return (
+                    String(
+                        record.teacherId
+                    ) ===
+                    String(
+                        teacherId
+                    )
+                );
+
+            }
+        );
+
+
+
+/* =========================================================
+   8. CALCULATE STATUS
+========================================================= */
+
+function getEffectiveStatus(
+    record
+) {
+
+    const status =
+        String(
+            record.status ||
+            ""
+        )
+        .toLowerCase();
+
+
+    if (
+        status === "returned" ||
+        record.returnDate
+    ) {
+
+        return "returned";
+
+    }
+
+
+    const dueDate =
+        parseDate(
+            record.dueDate
+        );
+
+
+    if (
+        dueDate
+    ) {
+
+        const today =
+            new Date();
+
+
+        today.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+
+        dueDate.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+
+        if (
+            dueDate <
+            today
+        ) {
+
+            return "overdue";
+
+        }
+
+    }
+
+
+    return "issued";
+
+}
+
+
+
+/* =========================================================
+   9. STATUS LABEL
+========================================================= */
+
+function statusLabel(
+    status
+) {
+
+    if (
+        status === "returned"
+    ) {
+
+        return "Returned";
+
+    }
+
+
+    if (
+        status === "overdue"
+    ) {
+
+        return "Overdue";
+
+    }
+
+
+    return "Issued";
+
+}
+
+
+
+/* =========================================================
+   10. SUMMARY
+========================================================= */
+
+function updateSummary() {
+
+    const issued =
+        myLibrary.filter(
+            record =>
+                getEffectiveStatus(
+                    record
+                ) ===
+                "issued"
+        ).length;
+
+
+    const returned =
+        myLibrary.filter(
+            record =>
+                getEffectiveStatus(
+                    record
+                ) ===
+                "returned"
+        ).length;
+
+
+    const overdue =
+        myLibrary.filter(
+            record =>
+                getEffectiveStatus(
+                    record
+                ) ===
+                "overdue"
+        ).length;
+
+
+    setText(
+        "totalBooks",
+        myLibrary.length
+    );
+
+
+    setText(
+        "issuedBooks",
+        issued
+    );
+
+
+    setText(
+        "returnedBooks",
+        returned
+    );
+
+
+    setText(
+        "overdueBooks",
+        overdue
+    );
+
+}
+
+
+updateSummary();
+
+
+
+/* =========================================================
+   11. RENDER LIBRARY
+========================================================= */
+
+const searchBox =
+    document.getElementById(
+        "searchBox"
+    );
+
+
+const statusFilter =
+    document.getElementById(
+        "statusFilter"
+    );
+
+
+const tableBody =
+    document.getElementById(
+        "libraryTableBody"
+    );
+
+
+function renderLibrary() {
+
+    const search =
+        searchBox.value
+            .trim()
+            .toLowerCase();
+
+
+    const selectedStatus =
+        statusFilter.value;
+
+
+    const filtered =
+        myLibrary.filter(
+            record => {
+
+                const status =
+                    getEffectiveStatus(
+                        record
+                    );
+
+
+                const title =
+                    String(
+                        record.title
+                    )
+                    .toLowerCase();
+
+
+                const author =
+                    String(
+                        record.author
+                    )
+                    .toLowerCase();
+
+
+                const bookId =
+                    String(
+                        record.bookId
+                    )
+                    .toLowerCase();
+
+
+                const searchMatch =
+                    !search ||
+                    title.includes(search) ||
+                    author.includes(search) ||
+                    bookId.includes(search);
+
+
+                const statusMatch =
+                    !selectedStatus ||
+                    status ===
+                    selectedStatus;
+
+
+                return (
+                    searchMatch &&
+                    statusMatch
+                );
+
+            }
+        );
+
+
+    tableBody.innerHTML =
+        "";
+
+
+    if (
+        !filtered.length
+    ) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="6">
+
+                    <div class="empty-state">
+
+                        No library records found.
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    filtered.forEach(
+        record => {
+
+            const status =
+                getEffectiveStatus(
+                    record
+                );
+
+
+            const dueDate =
+                parseDate(
+                    record.dueDate
+                );
+
+
+            let daysText =
+                "—";
+
+
+            let daysClass =
+                "days-normal";
+
+
+            if (
+                status === "overdue" &&
+                dueDate
+            ) {
+
+                const today =
+                    new Date();
+
+
+                const overdueDays =
+                    Math.abs(
+                        daysBetween(
+                            today,
+                            dueDate
+                        )
+                    );
+
+
+                daysText =
+                    `${overdueDays} day${
+                        overdueDays === 1
+                            ? ""
+                            : "s"
+                    } overdue`;
+
+
+                daysClass =
+                    "days-overdue";
+
+            }
+            else if (
+                status === "issued" &&
+                dueDate
+            ) {
+
+                const today =
+                    new Date();
+
+
+                const remaining =
+                    daysBetween(
+                        today,
+                        dueDate
+                    );
+
+
+                if (
+                    remaining === 0
+                ) {
+
+                    daysText =
+                        "Due today";
+
+                }
+                else {
+
+                    daysText =
+                        `${remaining} day${
+                            remaining === 1
+                                ? ""
+                                : "s"
+                        } left`;
+
+                }
+
+            }
+            else if (
+                status === "returned"
+            ) {
+
+                daysText =
+                    "Returned";
+
+            }
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <div class="book-info">
+
+                        <div class="book-icon">
+                            📚
+                        </div>
+
+                        <div>
+
+                            <span class="book-title">
+
+                                ${escapeHtml(
+                                    record.title
+                                )}
+
+                            </span>
+
+                            <span class="book-author">
+
+                                ${escapeHtml(
+                                    record.author
+                                )}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <span class="book-id">
+
+                        ${escapeHtml(
+                            record.bookId
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        formatDate(
+                            record.issueDate
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        formatDate(
+                            record.dueDate
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <span class="${daysClass}">
+
+                        ${escapeHtml(
+                            daysText
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="status-badge
+                        ${
+                            status === "issued"
+                                ? "status-issued"
+                                : status === "returned"
+                                    ? "status-returned"
+                                    : "status-overdue"
+                        }"
+                    >
+
+                        ${statusLabel(
+                            status
+                        )}
+
+                    </span>
+
+                </td>
+
+            `;
+
+
+            tableBody.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   12. ESCAPE HTML
+========================================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+
+/* =========================================================
+   13. FILTER EVENTS
+========================================================= */
+
+searchBox.addEventListener(
+    "input",
+    renderLibrary
+);
+
+
+statusFilter.addEventListener(
+    "change",
+    renderLibrary
+);
+
+
+
+/* =========================================================
+   14. LOGOUT
+========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   15. MOBILE MENU
+========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   16. INITIALIZE
+========================================================= */
+
+renderLibrary();
+
+</script>
+
+
+</body>
+
+</html>

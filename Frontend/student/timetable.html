@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Timetable</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           STUDENT TIMETABLE PAGE
+        ====================================================== */
+
+        .student-page {
+
+            padding: 28px 30px 45px;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ====================================================== */
+
+        .page-heading {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .page-heading h2 {
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+        }
+
+
+        .page-heading p {
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+        .today-badge {
+
+            padding: 8px 11px;
+
+            border-radius: 7px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        /* =====================================================
+           DAY SELECTOR
+        ====================================================== */
+
+        .day-selector {
+
+            display: flex;
+
+            gap: 7px;
+
+            margin-bottom: 16px;
+
+            overflow-x: auto;
+
+            padding-bottom: 3px;
+
+        }
+
+
+        .day-button {
+
+            min-width: 75px;
+
+            padding: 9px 11px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            background: white;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+
+        }
+
+
+        .day-button:hover {
+
+            border-color: var(--primary);
+
+            color: var(--primary);
+
+        }
+
+
+        .day-button.active {
+
+            background: var(--primary);
+
+            border-color: var(--primary);
+
+            color: white;
+
+        }
+
+
+
+        /* =====================================================
+           TIMETABLE CARD
+        ====================================================== */
+
+        .timetable-card {
+
+            padding: 20px;
+
+            margin-bottom: 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+
+        }
+
+
+        .timetable-table {
+
+            width: 100%;
+
+            min-width: 750px;
+
+            border-collapse: collapse;
+
+        }
+
+
+        .timetable-table th {
+
+            padding: 11px 10px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-align: left;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+
+        }
+
+
+        .timetable-table td {
+
+            padding: 12px 10px;
+
+            border-bottom: 1px solid #eef0f4;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+        }
+
+
+        .timetable-table tr:last-child td {
+
+            border-bottom: 0;
+
+        }
+
+
+        .period-number {
+
+            width: 28px;
+
+            height: 28px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 7px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+        }
+
+
+        .subject-name {
+
+            font-weight: 800;
+
+        }
+
+
+        .teacher-name {
+
+            color: var(--text-secondary);
+
+        }
+
+
+        .room-badge {
+
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+        .time-text {
+
+            white-space: nowrap;
+
+            font-weight: 700;
+
+        }
+
+
+
+        /* =====================================================
+           BREAK ROW
+        ====================================================== */
+
+        .break-row td {
+
+            background: #fafafa;
+
+            color: var(--text-secondary);
+
+            text-align: center;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+
+        /* =====================================================
+           CURRENT PERIOD
+        ====================================================== */
+
+        .current-period td {
+
+            background: var(--primary-light);
+
+        }
+
+
+        .current-period .period-number {
+
+            background: var(--primary);
+
+            color: white;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+
+            padding: 45px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+
+        /* =====================================================
+           WEEKLY OVERVIEW
+        ====================================================== */
+
+        .weekly-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+        }
+
+
+        .day-overview {
+
+            padding: 13px;
+
+            border: 1px solid #eef0f4;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+
+        }
+
+
+        .day-overview:hover {
+
+            border-color: var(--primary);
+
+        }
+
+
+        .day-overview.active {
+
+            border-color: var(--primary);
+
+            background: var(--primary-light);
+
+        }
+
+
+        .day-overview-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+        }
+
+
+        .day-overview-name {
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+        }
+
+
+        .day-overview-count {
+
+            color: var(--primary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+        .day-overview-subjects {
+
+            margin-top: 8px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        /* =====================================================
+           READ ONLY MESSAGE
+        ====================================================== */
+
+        .readonly-message {
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: flex-start;
+
+            padding: 11px 12px;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .weekly-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .page-heading {
+
+                flex-direction: column;
+
+            }
+
+
+            .weekly-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Timetable
+                    </h1>
+
+                    <span>
+                        View your weekly class schedule
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                    onclick="window.location.href='notices.html'"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <h2>
+                        Weekly Timetable
+                    </h2>
+
+                    <p>
+                        Your classes, teachers and classroom schedule
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="today-badge"
+                    id="todayBadge"
+                >
+                    Today
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DAY SELECTOR
+            ================================================== -->
+
+            <div
+                class="day-selector"
+                id="daySelector"
+            >
+
+                <button
+                    type="button"
+                    class="day-button"
+                    data-day="Monday"
+                >
+                    Monday
+                </button>
+
+                <button
+                    type="button"
+                    class="day-button"
+                    data-day="Tuesday"
+                >
+                    Tuesday
+                </button>
+
+                <button
+                    type="button"
+                    class="day-button"
+                    data-day="Wednesday"
+                >
+                    Wednesday
+                </button>
+
+                <button
+                    type="button"
+                    class="day-button"
+                    data-day="Thursday"
+                >
+                    Thursday
+                </button>
+
+                <button
+                    type="button"
+                    class="day-button"
+                    data-day="Friday"
+                >
+                    Friday
+                </button>
+
+                <button
+                    type="button"
+                    class="day-button"
+                    data-day="Saturday"
+                >
+                    Saturday
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SELECTED DAY TABLE
+            ================================================== -->
+
+            <div class="timetable-card">
+
+
+                <div class="table-wrapper">
+
+
+                    <table class="timetable-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Period
+                                </th>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Subject
+                                </th>
+
+                                <th>
+                                    Teacher
+                                </th>
+
+                                <th>
+                                    Room
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="timetableBody"
+                        >
+
+                            <tr>
+
+                                <td colspan="5">
+
+                                    <div class="empty-state">
+                                        No timetable available.
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 WEEKLY OVERVIEW
+            ================================================== -->
+
+            <div class="timetable-card">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h2>
+                            Weekly Overview
+                        </h2>
+
+                        <p>
+                            Quick view of your classes for each day
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="weekly-grid"
+                    id="weeklyGrid"
+                >
+
+                    <div class="empty-state">
+                        No timetable available.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 READ ONLY
+            ================================================== -->
+
+            <div class="timetable-card">
+
+                <div class="readonly-message">
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <span>
+                        Timetable is managed by authorized school
+                        staff. Students can only view the timetable
+                        and cannot add, edit or delete periods.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        String(
+            currentUser.role || ""
+        ).toUpperCase() !== "STUDENT"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE HELPERS
+    ====================================================== */
+
+    function readStorage(
+        key,
+        fallback
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                value === null
+            ) {
+
+                return fallback;
+
+            }
+
+
+            return JSON.parse(
+                value
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key,
+                error
+            );
+
+            return fallback;
+
+        }
+
+    }
+
+
+    function getArray(
+        keys
+    ) {
+
+        for (
+            const key of keys
+        ) {
+
+            const value =
+                readStorage(
+                    key,
+                    null
+                );
+
+
+            if (
+                Array.isArray(value)
+            ) {
+
+                return value;
+
+            }
+
+        }
+
+
+        return [];
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                value ?? "—";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT
+    ====================================================== */
+
+    function getStudent() {
+
+        const students =
+            getArray([
+                "schoolStudents",
+                "students",
+                "studentData"
+            ]);
+
+
+        if (
+            !students.length
+        ) {
+
+            return null;
+
+        }
+
+
+        const studentId =
+            currentUser.studentId ||
+            currentUser.id ||
+            currentUser.userId;
+
+
+        if (
+            studentId
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.studentId ??
+                            student.id ??
+                            ""
+                        ) ===
+                        String(
+                            studentId
+                        )
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        if (
+            currentUser.email
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    const student =
+        getStudent();
+
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    function getStudentName() {
+
+        if (!student) {
+
+            return (
+                currentUser.name ||
+                "Student"
+            );
+
+        }
+
+
+        const first =
+            student.firstName ||
+            "";
+
+
+        const last =
+            student.lastName ||
+            "";
+
+
+        return (
+            student.name ||
+            student.fullName ||
+            `${first} ${last}`.trim() ||
+            currentUser.name ||
+            "Student"
+        );
+
+    }
+
+
+    function getInitials(
+        name
+    ) {
+
+        return String(
+            name
+        )
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(
+                word =>
+                    word.charAt(0).toUpperCase()
+            )
+            .join("") ||
+            "ST";
+
+    }
+
+
+    function loadHeader() {
+
+        const name =
+            getStudentName();
+
+
+        const className =
+            student
+                ? (
+                    student.className ||
+                    student.class ||
+                    student.standard ||
+                    student.grade ||
+                    "Student"
+                )
+                : "Student";
+
+
+        const section =
+            student
+                ? (
+                    student.section ||
+                    ""
+                )
+                : "";
+
+
+        const classDisplay =
+            section
+                ? `Class ${className}-${section}`
+                : `Class ${className}`;
+
+
+        const initials =
+            getInitials(
+                name
+            );
+
+
+        setText(
+            "sidebarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentClass",
+            classDisplay
+        );
+
+
+        setText(
+            "sidebarAvatar",
+            initials
+        );
+
+
+        setText(
+            "topbarAvatar",
+            initials
+        );
+
+    }
+
+
+
+    /* =====================================================
+       TIMETABLE DATA
+    ====================================================== */
+
+    function getAllTimetable() {
+
+        return getArray([
+            "schoolTimetable",
+            "timetable",
+            "timetableData",
+            "classTimetable"
+        ]);
+
+    }
+
+
+
+    /* =====================================================
+       CHECK STUDENT CLASS
+    ====================================================== */
+
+    function isForThisStudent(
+        item
+    ) {
+
+        if (!student) {
+
+            return false;
+
+        }
+
+
+        const studentId =
+            student.studentId ||
+            student.id;
+
+
+        /*
+         * Direct student assignment.
+         */
+
+        const assignedStudentId =
+            item.studentId ||
+            item.student_id;
+
+
+        if (
+            assignedStudentId !==
+            undefined &&
+            assignedStudentId !==
+            null &&
+            assignedStudentId !== ""
+        ) {
+
+            return (
+                String(
+                    assignedStudentId
+                ) ===
+                String(
+                    studentId
+                )
+            );
+
+        }
+
+
+        /*
+         * Class-based timetable.
+         */
+
+        const timetableClass =
+            item.className ||
+            item.class ||
+            item.standard ||
+            item.grade;
+
+
+        const studentClass =
+            student.className ||
+            student.class ||
+            student.standard ||
+            student.grade;
+
+
+        if (
+            timetableClass &&
+            studentClass
+        ) {
+
+            const classMatch =
+                String(
+                    timetableClass
+                ).toLowerCase() ===
+                String(
+                    studentClass
+                ).toLowerCase();
+
+
+            if (
+                !classMatch
+            ) {
+
+                return false;
+
+            }
+
+
+            const timetableSection =
+                item.section;
+
+
+            const studentSection =
+                student.section;
+
+
+            if (
+                timetableSection &&
+                studentSection
+            ) {
+
+                return (
+                    String(
+                        timetableSection
+                    ).toLowerCase() ===
+                    String(
+                        studentSection
+                    ).toLowerCase()
+                );
+
+            }
+
+
+            return true;
+
+        }
+
+
+        return false;
+
+    }
+
+
+    function getStudentTimetable() {
+
+        return getAllTimetable()
+            .filter(
+                item =>
+                    isForThisStudent(
+                        item
+                    )
+            );
+
+    }
+
+
+
+    /* =====================================================
+       NORMALIZE DAY
+    ====================================================== */
+
+    function getDay(
+        item
+    ) {
+
+        const day =
+            item.day ||
+            item.weekday ||
+            item.dayName;
+
+
+        if (!day) {
+
+            return "";
+
+        }
+
+
+        const value =
+            String(
+                day
+            )
+                .trim()
+                .toLowerCase();
+
+
+        const days = {
+
+            monday: "Monday",
+
+            tuesday: "Tuesday",
+
+            wednesday: "Wednesday",
+
+            thursday: "Thursday",
+
+            friday: "Friday",
+
+            saturday: "Saturday",
+
+            sunday: "Sunday"
+
+        };
+
+
+        return (
+            days[value] ||
+            String(day)
+        );
+
+    }
+
+
+
+    /* =====================================================
+       TIME
+    ====================================================== */
+
+    function getTime(
+        item
+    ) {
+
+        if (
+            item.time
+        ) {
+
+            return item.time;
+
+        }
+
+
+        const start =
+            item.startTime ||
+            item.start;
+
+
+        const end =
+            item.endTime ||
+            item.end;
+
+
+        if (
+            start &&
+            end
+        ) {
+
+            return `${start} - ${end}`;
+
+        }
+
+
+        if (
+            start
+        ) {
+
+            return String(
+                start
+            );
+
+        }
+
+
+        return "—";
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT
+    ====================================================== */
+
+    function getSubject(
+        item
+    ) {
+
+        return (
+            item.subject ||
+            item.subjectName ||
+            item.course ||
+            item.title ||
+            "—"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       TEACHER
+    ====================================================== */
+
+    function getTeacher(
+        item
+    ) {
+
+        return (
+            item.teacherName ||
+            item.teacher ||
+            item.teacher_name ||
+            "—"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       ROOM
+    ====================================================== */
+
+    function getRoom(
+        item
+    ) {
+
+        return (
+            item.room ||
+            item.roomNumber ||
+            item.classroom ||
+            item.location ||
+            "—"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       PERIOD
+    ====================================================== */
+
+    function getPeriod(
+        item,
+        index
+    ) {
+
+        return (
+            item.period ||
+            item.periodNumber ||
+            item.slot ||
+            index + 1
+        );
+
+    }
+
+
+
+    /* =====================================================
+       DAY ORDER
+    ====================================================== */
+
+    const DAY_ORDER = {
+
+        Monday: 1,
+
+        Tuesday: 2,
+
+        Wednesday: 3,
+
+        Thursday: 4,
+
+        Friday: 5,
+
+        Saturday: 6,
+
+        Sunday: 7
+
+    };
+
+
+
+    /* =====================================================
+       TODAY
+    ====================================================== */
+
+    function getToday() {
+
+        const day =
+            new Date()
+                .toLocaleDateString(
+                    "en-IN",
+                    {
+                        weekday: "long"
+                    }
+                );
+
+
+        return day;
+
+    }
+
+
+    let selectedDay =
+        getToday();
+
+
+    /*
+     * Sunday is normally not in a school timetable.
+     * Default to Monday if today is Sunday.
+     */
+
+    if (
+        selectedDay ===
+        "Sunday"
+    ) {
+
+        selectedDay =
+            "Monday";
+
+    }
+
+
+
+    /* =====================================================
+       TODAY BADGE
+    ====================================================== */
+
+    function loadTodayBadge() {
+
+        const today =
+            getToday();
+
+
+        setText(
+            "todayBadge",
+            today === "Sunday"
+                ? "Today: Sunday"
+                : `Today: ${today}`
+        );
+
+    }
+
+
+
+    /* =====================================================
+       DAY BUTTONS
+    ====================================================== */
+
+    function setupDayButtons() {
+
+        const buttons =
+            document.querySelectorAll(
+                ".day-button"
+            );
+
+
+        buttons.forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    function() {
+
+                        selectedDay =
+                            this.dataset.day;
+
+
+                        updateActiveDay();
+
+
+                        renderDayTimetable(
+                            studentTimetable
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        updateActiveDay();
+
+    }
+
+
+    function updateActiveDay() {
+
+        document
+            .querySelectorAll(
+                ".day-button"
+            )
+            .forEach(
+                button => {
+
+                    button.classList.toggle(
+                        "active",
+                        button.dataset.day ===
+                        selectedDay
+                    );
+
+                }
+            );
+
+    }
+
+
+
+    /* =====================================================
+       SORT
+    ====================================================== */
+
+    function sortTimetable(
+        records
+    ) {
+
+        return records
+            .slice()
+            .sort(
+                (a, b) => {
+
+                    const periodA =
+                        Number(
+                            a.period ||
+                            a.periodNumber ||
+                            a.slot ||
+                            999
+                        );
+
+
+                    const periodB =
+                        Number(
+                            b.period ||
+                            b.periodNumber ||
+                            b.slot ||
+                            999
+                        );
+
+
+                    if (
+                        periodA !==
+                        periodB
+                    ) {
+
+                        return (
+                            periodA -
+                            periodB
+                        );
+
+                    }
+
+
+                    return (
+                        String(
+                            getTime(a)
+                        )
+                        .localeCompare(
+                            String(
+                                getTime(b)
+                            )
+                        )
+                    );
+
+                }
+            );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER SELECTED DAY
+    ====================================================== */
+
+    function renderDayTimetable(
+        allRecords
+    ) {
+
+        const tbody =
+            document.getElementById(
+                "timetableBody"
+            );
+
+
+        if (!tbody) {
+
+            return;
+
+        }
+
+
+        const records =
+            sortTimetable(
+                allRecords.filter(
+                    item =>
+                        getDay(item) ===
+                        selectedDay
+                )
+            );
+
+
+        tbody.innerHTML = "";
+
+
+        if (
+            !records.length
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div class="empty-state">
+
+                            No timetable available for
+                            ${escapeHtml(
+                                selectedDay
+                            )}.
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        records.forEach(
+            (item, index) => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const period =
+                    getPeriod(
+                        item,
+                        index
+                    );
+
+
+                const isBreak =
+                    item.type === "break" ||
+                    String(
+                        item.subject ||
+                        ""
+                    ).toLowerCase() ===
+                    "break";
+
+
+                if (
+                    isBreak
+                ) {
+
+                    row.className =
+                        "break-row";
+
+
+                    row.innerHTML = `
+
+                        <td colspan="5">
+
+                            ${escapeHtml(
+                                item.title ||
+                                item.subject ||
+                                "Break"
+                            )}
+
+                            ${getTime(item) !== "—"
+                                ? ` — ${escapeHtml(
+                                    getTime(item)
+                                )}`
+                                : ""}
+
+                        </td>
+
+                    `;
+
+
+                    tbody.appendChild(
+                        row
+                    );
+
+
+                    return;
+
+                }
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="period-number">
+                            ${escapeHtml(
+                                period
+                            )}
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="time-text">
+
+                            ${escapeHtml(
+                                getTime(item)
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="subject-name">
+
+                            ${escapeHtml(
+                                getSubject(item)
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="teacher-name">
+
+                            ${escapeHtml(
+                                getTeacher(item)
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="room-badge">
+
+                            ${escapeHtml(
+                                getRoom(item)
+                            )}
+
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       WEEKLY OVERVIEW
+    ====================================================== */
+
+    function renderWeeklyOverview(
+        records
+    ) {
+
+        const container =
+            document.getElementById(
+                "weeklyGrid"
+            );
+
+
+        if (!container) {
+
+            return;
+
+        }
+
+
+        const days = [
+
+            "Monday",
+
+            "Tuesday",
+
+            "Wednesday",
+
+            "Thursday",
+
+            "Friday",
+
+            "Saturday"
+
+        ];
+
+
+        container.innerHTML = "";
+
+
+        const hasRecords =
+            records.length > 0;
+
+
+        if (!hasRecords) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    No timetable available.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        days.forEach(
+            day => {
+
+                const dayRecords =
+                    sortTimetable(
+                        records.filter(
+                            item =>
+                                getDay(item) ===
+                                day
+                        )
+                    );
+
+
+                const subjects =
+                    dayRecords
+                        .filter(
+                            item =>
+                                item.type !==
+                                "break"
+                        )
+                        .map(
+                            item =>
+                                getSubject(item)
+                        );
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "day-overview";
+
+
+                if (
+                    day ===
+                    selectedDay
+                ) {
+
+                    card.classList.add(
+                        "active"
+                    );
+
+                }
+
+
+                card.innerHTML = `
+
+                    <div class="day-overview-top">
+
+                        <span class="day-overview-name">
+
+                            ${escapeHtml(day)}
+
+                        </span>
+
+
+                        <span class="day-overview-count">
+
+                            ${dayRecords.length}
+                            ${dayRecords.length === 1
+                                ? "class"
+                                : "classes"}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="day-overview-subjects">
+
+                        ${
+                            subjects.length
+                                ? escapeHtml(
+                                    subjects.join(
+                                        " • "
+                                    )
+                                )
+                                : "No classes"
+                        }
+
+                    </div>
+
+                `;
+
+
+                card.addEventListener(
+                    "click",
+                    function() {
+
+                        selectedDay =
+                            day;
+
+
+                        updateActiveDay();
+
+
+                        document
+                            .querySelectorAll(
+                                ".day-overview"
+                            )
+                            .forEach(
+                                item => {
+
+                                    item.classList.remove(
+                                        "active"
+                                    );
+
+                                }
+                            );
+
+
+                        card.classList.add(
+                            "active"
+                        );
+
+
+                        renderDayTimetable(
+                            records
+                        );
+
+                    }
+                );
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ?? ""
+        )
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    const logoutButton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener(
+            "click",
+            logoutUser
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const menuButton =
+        document.getElementById(
+            "menuButton"
+        );
+
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+
+    if (
+        menuButton &&
+        sidebar
+    ) {
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+                sidebar.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    const studentTimetable =
+        getStudentTimetable();
+
+
+    loadHeader();
+
+    loadTodayBadge();
+
+    setupDayButtons();
+
+    renderDayTimetable(
+        studentTimetable
+    );
+
+    renderWeeklyOverview(
+        studentTimetable
+    );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,3509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Student Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           STUDENT DASHBOARD
+        ====================================================== */
+
+        .student-page {
+
+            padding: 28px 30px 45px;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           WELCOME
+        ====================================================== */
+
+        .welcome-card {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 22px;
+
+            margin-bottom: 18px;
+
+            border-radius: 13px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+        }
+
+
+        .welcome-content h2 {
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+        }
+
+
+        .welcome-content p {
+
+            margin-top: 6px;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+        .welcome-avatar {
+
+            width: 52px;
+
+            height: 52px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 12px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+        }
+
+
+
+        /* =====================================================
+           SUMMARY CARDS
+        ====================================================== */
+
+        .dashboard-summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .summary-card {
+
+            padding: 17px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .summary-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 11px;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 12px;
+
+        }
+
+
+        .summary-label {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+
+        }
+
+
+        .summary-number {
+
+            display: block;
+
+            margin-top: 8px;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+        }
+
+
+        .summary-description {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           GRID
+        ====================================================== */
+
+        .dashboard-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.25fr
+                1fr;
+
+            gap: 16px;
+
+        }
+
+
+        .dashboard-card {
+
+            padding: 19px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .card-header h3 {
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+        }
+
+
+        .card-header p {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .view-link {
+
+            color: var(--primary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        /* =====================================================
+           NOTICE
+        ====================================================== */
+
+        .notice-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 11px 0;
+
+            border-bottom: 1px solid #eef0f4;
+
+        }
+
+
+        .notice-row:last-child {
+
+            border-bottom: 0;
+
+        }
+
+
+        .notice-icon {
+
+            width: 32px;
+
+            height: 32px;
+
+            flex-shrink: 0;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 11px;
+
+        }
+
+
+        .notice-row div:nth-child(2) {
+
+            min-width: 0;
+
+        }
+
+
+        .notice-row strong {
+
+            display: block;
+
+            overflow: hidden;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+            white-space: nowrap;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+        .notice-row span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+        }
+
+
+
+        /* =====================================================
+           HOMEWORK
+        ====================================================== */
+
+        .student-homework-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid #eef0f4;
+
+        }
+
+
+        .student-homework-row:last-child {
+
+            border-bottom: 0;
+
+        }
+
+
+        .homework-subject-icon {
+
+            width: 32px;
+
+            height: 32px;
+
+            display: grid;
+
+            place-items: center;
+
+            flex-shrink: 0;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+        }
+
+
+        .student-homework-row div:nth-child(2) {
+
+            min-width: 0;
+
+            flex: 1;
+
+        }
+
+
+        .student-homework-row strong {
+
+            display: block;
+
+            font-size: 8px;
+
+        }
+
+
+        .student-homework-row span {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+        }
+
+
+        .homework-due {
+
+            flex-shrink: 0;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+        }
+
+
+
+        /* =====================================================
+           TIMETABLE
+        ====================================================== */
+
+        .timetable-row {
+
+            display: grid;
+
+            grid-template-columns:
+                55px
+                1fr
+                auto;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid #eef0f4;
+
+        }
+
+
+        .timetable-row:last-child {
+
+            border-bottom: 0;
+
+        }
+
+
+        .time-slot {
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+            font-weight: 700;
+
+        }
+
+
+        .subject-name {
+
+            display: block;
+
+            font-size: 8px;
+
+        }
+
+
+        .teacher-name {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+        }
+
+
+        .room-name {
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+        }
+
+
+
+        /* =====================================================
+           ATTENDANCE
+        ====================================================== */
+
+        .attendance-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .attendance-circle {
+
+            width: 92px;
+
+            height: 92px;
+
+            display: grid;
+
+            place-items: center;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background:
+                conic-gradient(
+                    var(--primary) var(--attendance-angle),
+                    #edf1f5 0deg
+                );
+
+            position: relative;
+
+        }
+
+
+        .attendance-circle::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 68px;
+
+            height: 68px;
+
+            border-radius: 50%;
+
+            background: white;
+
+        }
+
+
+        .attendance-circle span {
+
+            position: relative;
+
+            z-index: 1;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+        }
+
+
+        .attendance-details strong {
+
+            display: block;
+
+            font-size: 9px;
+
+        }
+
+
+        .attendance-details span {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           FEE
+        ====================================================== */
+
+        .fee-status-box {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+        }
+
+
+        .fee-status-label {
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .fee-status-value {
+
+            margin-top: 4px;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+        }
+
+
+        .fee-status-text {
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           LIBRARY
+        ====================================================== */
+
+        .library-status-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+        }
+
+
+        .library-status-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 9px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 13px;
+
+        }
+
+
+        .library-status-box strong {
+
+            display: block;
+
+            font-size: 9px;
+
+        }
+
+
+        .library-status-box span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+
+            padding: 25px 10px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1000px) {
+
+            .dashboard-summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .dashboard-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .dashboard-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .welcome-card {
+
+                align-items: flex-start;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+
+            .attendance-box {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Student Dashboard
+                    </h1>
+
+                    <span>
+                        Overview of your academic information
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <!-- =================================================
+                 WELCOME
+            ================================================== -->
+
+            <div class="welcome-card">
+
+
+                <div class="welcome-content">
+
+                    <h2 id="welcomeTitle">
+                        Welcome back, Student 👋
+                    </h2>
+
+                    <p>
+                        Here is your academic overview for today.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="welcome-avatar"
+                    id="welcomeAvatar"
+                >
+                    ST
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="dashboard-summary">
+
+
+                <!-- Attendance -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Attendance
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="attendancePercentage"
+                    >
+                        0%
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="attendanceDescription"
+                    >
+                        No attendance records
+                    </span>
+
+                </div>
+
+
+
+                <!-- Results -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ▥
+                    </div>
+
+                    <span class="summary-label">
+                        Result
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="resultPercentage"
+                    >
+                        —
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="resultDescription"
+                    >
+                        No result published
+                    </span>
+
+                </div>
+
+
+
+                <!-- Homework -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ▱
+                    </div>
+
+                    <span class="summary-label">
+                        Pending Homework
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="homeworkCount"
+                    >
+                        0
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="homeworkDescription"
+                    >
+                        No pending assignments
+                    </span>
+
+                </div>
+
+
+
+                <!-- Fees -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ₹
+                    </div>
+
+                    <span class="summary-label">
+                        Pending Fees
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="feeDue"
+                    >
+                        ₹0
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="feeDescription"
+                    >
+                        No pending fees
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DASHBOARD GRID
+            ================================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- =================================================
+                     LEFT COLUMN
+                ================================================== -->
+
+                <div>
+
+
+                    <!-- Notices -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Recent Notices
+                                </h3>
+
+                                <p>
+                                    Latest school announcements
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="notices.html"
+                                class="view-link"
+                            >
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div id="recentNotices">
+
+                            <div class="empty-state">
+                                No notices available.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Homework -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Pending Homework
+                                </h3>
+
+                                <p>
+                                    Assignments requiring attention
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="homework.html"
+                                class="view-link"
+                            >
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div id="studentHomework">
+
+                            <div class="empty-state">
+                                No pending homework.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Timetable -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Today's Timetable
+                                </h3>
+
+                                <p id="todayDate">
+                                    Today's classes
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="timetable.html"
+                                class="view-link"
+                            >
+                                Full Timetable
+                            </a>
+
+                        </div>
+
+
+                        <div id="todayTimetable">
+
+                            <div class="empty-state">
+                                No classes scheduled for today.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RIGHT COLUMN
+                ================================================== -->
+
+                <div>
+
+
+                    <!-- Attendance -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Attendance Overview
+                                </h3>
+
+                                <p>
+                                    Your current attendance
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="attendance.html"
+                                class="view-link"
+                            >
+                                Details
+                            </a>
+
+                        </div>
+
+
+                        <div class="attendance-box">
+
+
+                            <div
+                                class="attendance-circle"
+                                id="attendanceCircle"
+                                style="--attendance-angle:0deg;"
+                            >
+
+                                <span
+                                    id="attendanceCircleValue"
+                                >
+                                    0%
+                                </span>
+
+                            </div>
+
+
+                            <div class="attendance-details">
+
+                                <strong id="attendanceSummaryTitle">
+                                    No records
+                                </strong>
+
+                                <span id="attendanceSummaryText">
+                                    Attendance data will appear here.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Fees -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Fee Status
+                                </h3>
+
+                                <p>
+                                    Current payment status
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="fees.html"
+                                class="view-link"
+                            >
+                                View Fees
+                            </a>
+
+                        </div>
+
+
+                        <div class="fee-status-box">
+
+
+                            <div>
+
+                                <div class="fee-status-label">
+                                    Pending Amount
+                                </div>
+
+                                <div
+                                    class="fee-status-value"
+                                    id="dashboardFeeAmount"
+                                >
+                                    ₹0
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="fee-status-text"
+                                id="dashboardFeeStatus"
+                            >
+                                No pending fees
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Library -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Library
+                                </h3>
+
+                                <p>
+                                    Current borrowing status
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="library.html"
+                                class="view-link"
+                            >
+                                View Library
+                            </a>
+
+                        </div>
+
+
+                        <div class="library-status-box">
+
+
+                            <div class="library-status-icon">
+                                ▤
+                            </div>
+
+
+                            <div>
+
+                                <strong
+                                    id="libraryStatus"
+                                >
+                                    No Books Issued
+                                </strong>
+
+                                <span
+                                    id="libraryDescription"
+                                >
+                                    You currently have no active books.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE STUDENT DASHBOARD
+   ========================================================= */
+
+
+/* =========================================================
+   AUTHENTICATION
+   ========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "STUDENT"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+
+function readStorage(
+    key,
+    fallback = null
+) {
+
+    try {
+
+        const value =
+            localStorage.getItem(
+                key
+            );
+
+
+        if (
+            value === null
+        ) {
+
+            return fallback;
+
+        }
+
+
+        return JSON.parse(
+            value
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Storage error:",
+            key,
+            error
+        );
+
+        return fallback;
+
+    }
+
+}
+
+
+function getArray(
+    keys
+) {
+
+    for (
+        const key of keys
+    ) {
+
+        const data =
+            readStorage(
+                key,
+                null
+            );
+
+
+        if (
+            Array.isArray(data)
+        ) {
+
+            return data;
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+function setText(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (element) {
+
+        element.textContent =
+            value ?? "—";
+
+    }
+
+}
+
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+
+/* =========================================================
+   FIND STUDENT
+   ========================================================= */
+
+function findStudent() {
+
+    const students =
+        getArray([
+            "schoolStudents",
+            "students",
+            "studentData"
+        ]);
+
+
+    if (
+        currentUser.student
+    ) {
+
+        return currentUser.student;
+
+    }
+
+
+    const userStudentId =
+        currentUser.studentId ||
+        currentUser.student_id ||
+        currentUser.id ||
+        currentUser.userId;
+
+
+    if (
+        userStudentId &&
+        students.length
+    ) {
+
+        const found =
+            students.find(
+                student => {
+
+                    const id =
+                        student.studentId ||
+                        student.student_id ||
+                        student.id;
+
+
+                    return (
+                        String(id) ===
+                        String(userStudentId)
+                    );
+
+                }
+            );
+
+
+        if (found) {
+
+            return found;
+
+        }
+
+    }
+
+
+    if (
+        currentUser.email &&
+        students.length
+    ) {
+
+        const found =
+            students.find(
+                student => {
+
+                    return (
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase()
+                        ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (found) {
+
+            return found;
+
+        }
+
+    }
+
+
+    return null;
+
+}
+
+
+const student =
+    findStudent();
+
+
+
+/* =========================================================
+   STUDENT INFORMATION
+   ========================================================= */
+
+function studentName() {
+
+    if (!student) {
+
+        return (
+            currentUser.name ||
+            currentUser.fullName ||
+            "Student"
+        );
+
+    }
+
+
+    return (
+        student.name ||
+        student.fullName ||
+        `${student.firstName || ""} ${student.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Student"
+    );
+
+}
+
+
+function studentId() {
+
+    return (
+        student?.studentId ||
+        student?.student_id ||
+        student?.id ||
+        currentUser.studentId ||
+        currentUser.student_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        null
+    );
+
+}
+
+
+function studentClass() {
+
+    const className =
+        student?.className ||
+        student?.class ||
+        student?.standard ||
+        student?.grade ||
+        "";
+
+
+    const section =
+        student?.section ||
+        "";
+
+
+    if (
+        className &&
+        section
+    ) {
+
+        return `Class ${className}-${section}`;
+
+    }
+
+
+    if (
+        className
+    ) {
+
+        return `Class ${className}`;
+
+    }
+
+
+    return "Student";
+
+}
+
+
+function initials(
+    name
+) {
+
+    return String(
+        name
+    )
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("") ||
+        "ST";
+
+}
+
+
+
+/* =========================================================
+   LOAD HEADER
+   ========================================================= */
+
+function loadHeader() {
+
+    const name =
+        studentName();
+
+
+    const className =
+        studentClass();
+
+
+    const avatar =
+        initials(name);
+
+
+    setText(
+        "sidebarStudentName",
+        name
+    );
+
+
+    setText(
+        "topbarStudentName",
+        name
+    );
+
+
+    setText(
+        "topbarStudentClass",
+        className
+    );
+
+
+    setText(
+        "welcomeTitle",
+        `Welcome back, ${name} 👋`
+    );
+
+
+    setText(
+        "sidebarAvatar",
+        avatar
+    );
+
+
+    setText(
+        "topbarAvatar",
+        avatar
+    );
+
+
+    setText(
+        "welcomeAvatar",
+        avatar
+    );
+
+}
+
+
+
+/* =========================================================
+   STRICT STUDENT MATCHING
+   ========================================================= */
+
+function belongsToStudent(
+    record
+) {
+
+    const id =
+        studentId();
+
+
+    const recordId =
+        record.studentId ??
+        record.student_id ??
+        record.student?.studentId ??
+        record.student?.id ??
+        record.userId ??
+        record.user_id;
+
+
+    /*
+     * If the record has a student ID,
+     * it MUST match the current student.
+     */
+
+    if (
+        recordId !== undefined &&
+        recordId !== null &&
+        recordId !== ""
+    ) {
+
+        if (!id) {
+
+            return false;
+
+        }
+
+
+        return (
+            String(recordId) ===
+            String(id)
+        );
+
+    }
+
+
+    /*
+     * Email matching.
+     */
+
+    const recordEmail =
+        String(
+            record.email ||
+            record.studentEmail ||
+            record.student?.email ||
+            ""
+        )
+            .toLowerCase();
+
+
+    const currentEmail =
+        String(
+            student?.email ||
+            currentUser.email ||
+            ""
+        )
+            .toLowerCase();
+
+
+    if (
+        recordEmail &&
+        currentEmail
+    ) {
+
+        return (
+            recordEmail ===
+            currentEmail
+        );
+
+    }
+
+
+    /*
+     * Student name matching.
+     */
+
+    const recordName =
+        String(
+            record.studentName ||
+            record.student?.name ||
+            ""
+        )
+            .trim()
+            .toLowerCase();
+
+
+    if (
+        recordName
+    ) {
+
+        return (
+            recordName ===
+            studentName()
+                .trim()
+                .toLowerCase()
+        );
+
+    }
+
+
+    /*
+     * Unknown records are not accepted.
+     */
+
+    return false;
+
+}
+
+
+
+/* =========================================================
+   ATTENDANCE
+   ========================================================= */
+
+function loadAttendance() {
+
+    const records =
+        getArray([
+            "attendance",
+            "attendanceData",
+            "schoolAttendance"
+        ]);
+
+
+    const mine =
+        records.filter(
+            belongsToStudent
+        );
+
+
+    let present = 0;
+
+    let absent = 0;
+
+    let late = 0;
+
+
+    mine.forEach(
+        record => {
+
+            const status =
+                String(
+                    record.status ||
+                    record.attendanceStatus ||
+                    record.value ||
+                    ""
+                )
+                    .trim()
+                    .toLowerCase();
+
+
+            if (
+                status === "present" ||
+                status === "p"
+            ) {
+
+                present++;
+
+            }
+            else if (
+                status === "absent" ||
+                status === "a"
+            ) {
+
+                absent++;
+
+            }
+            else if (
+                status === "late" ||
+                status === "l" ||
+                status === "half-day" ||
+                status === "half day"
+            ) {
+
+                late++;
+
+            }
+
+        }
+    );
+
+
+    const total =
+        present +
+        absent +
+        late;
+
+
+    const attended =
+        present +
+        late;
+
+
+    const percentage =
+        total > 0
+            ? (
+                attended /
+                total *
+                100
+            )
+                .toFixed(1)
+            : "0";
+
+
+    setText(
+        "attendancePercentage",
+        `${percentage}%`
+    );
+
+
+    setText(
+        "attendanceCircleValue",
+        `${percentage}%`
+    );
+
+
+    const circle =
+        document.getElementById(
+            "attendanceCircle"
+        );
+
+
+    if (circle) {
+
+        circle.style.setProperty(
+            "--attendance-angle",
+            `${Number(percentage) * 3.6}deg`
+        );
+
+    }
+
+
+    if (!total) {
+
+        setText(
+            "attendanceDescription",
+            "No attendance records"
+        );
+
+
+        setText(
+            "attendanceSummaryTitle",
+            "No records"
+        );
+
+
+        setText(
+            "attendanceSummaryText",
+            "Attendance data will appear here."
+        );
+
+
+        return;
+
+    }
+
+
+    setText(
+        "attendanceDescription",
+        `${present} present • ${absent} absent`
+    );
+
+
+    setText(
+        "attendanceSummaryTitle",
+        `${percentage}% attendance`
+    );
+
+
+    setText(
+        "attendanceSummaryText",
+        `${present} present • ${absent} absent • ${late} late`
+    );
+
+}
+
+
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+
+function loadResults() {
+
+    const results =
+        getArray([
+            "results",
+            "resultData",
+            "schoolResults"
+        ]);
+
+
+    const mine =
+        results.filter(
+            belongsToStudent
+        );
+
+
+    let obtained =
+        0;
+
+    let maximum =
+        0;
+
+
+    mine.forEach(
+        result => {
+
+            const marks =
+                Number(
+                    result.obtainedMarks ??
+                    result.marksObtained ??
+                    result.marks ??
+                    result.obtained ??
+                    NaN
+                );
+
+
+            const totalMarks =
+                Number(
+                    result.totalMarks ??
+                    result.maxMarks ??
+                    result.maximumMarks ??
+                    result.total ??
+                    NaN
+                );
+
+
+            if (
+                Number.isFinite(marks) &&
+                Number.isFinite(totalMarks) &&
+                totalMarks > 0
+            ) {
+
+                obtained += marks;
+
+                maximum += totalMarks;
+
+            }
+
+        }
+    );
+
+
+    if (
+        maximum <= 0
+    ) {
+
+        setText(
+            "resultPercentage",
+            "—"
+        );
+
+
+        setText(
+            "resultDescription",
+            "No result published"
+        );
+
+
+        return;
+
+    }
+
+
+    const percentage =
+        (
+            obtained /
+            maximum *
+            100
+        )
+            .toFixed(1);
+
+
+    setText(
+        "resultPercentage",
+        `${percentage}%`
+    );
+
+
+    setText(
+        "resultDescription",
+        `${obtained}/${maximum} marks`
+    );
+
+}
+
+
+
+/* =========================================================
+   HOMEWORK
+   ========================================================= */
+
+function loadHomework() {
+
+    const homework =
+        getArray([
+            "homework",
+            "homeworks",
+            "homeworkData",
+            "schoolHomework"
+        ]);
+
+
+    const className =
+        student?.className ||
+        student?.class ||
+        student?.standard ||
+        student?.grade ||
+        "";
+
+
+    const section =
+        student?.section ||
+        "";
+
+
+    const classHomework =
+        homework.filter(
+            item => {
+
+                const itemClass =
+                    String(
+                        item.className ||
+                        item.class ||
+                        item.standard ||
+                        item.grade ||
+                        ""
+                    );
+
+
+                const itemSection =
+                    String(
+                        item.section ||
+                        ""
+                    );
+
+
+                if (
+                    !itemClass
+                ) {
+
+                    return false;
+
+                }
+
+
+                return (
+                    itemClass ===
+                    String(className)
+                    &&
+                    (
+                        !itemSection ||
+                        itemSection ===
+                        String(section)
+                    )
+                );
+
+            }
+        );
+
+
+    const pending =
+        classHomework.filter(
+            item => {
+
+                const status =
+                    String(
+                        item.status ||
+                        ""
+                    )
+                        .toLowerCase();
+
+
+                return ![
+                    "completed",
+                    "submitted",
+                    "closed"
+                ].includes(
+                    status
+                );
+
+            }
+        );
+
+
+    setText(
+        "homeworkCount",
+        pending.length
+    );
+
+
+    setText(
+        "homeworkDescription",
+        pending.length === 1
+            ? "1 pending assignment"
+            : `${pending.length} pending assignments`
+    );
+
+
+    const list =
+        document.getElementById(
+            "studentHomework"
+        );
+
+
+    if (!list) {
+        return;
+    }
+
+
+    list.innerHTML = "";
+
+
+    const recent =
+        pending
+            .slice()
+            .sort(
+                (a, b) => {
+
+                    const dateA =
+                        new Date(
+                            a.dueDate ||
+                            a.deadline ||
+                            "9999-12-31"
+                        );
+
+
+                    const dateB =
+                        new Date(
+                            b.dueDate ||
+                            b.deadline ||
+                            "9999-12-31"
+                        );
+
+
+                    return dateA - dateB;
+
+                }
+            )
+            .slice(
+                0,
+                4
+            );
+
+
+    if (
+        !recent.length
+    ) {
+
+        list.innerHTML = `
+            <div class="empty-state">
+                No pending homework.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    recent.forEach(
+        item => {
+
+            const subject =
+                item.subject ||
+                item.subjectName ||
+                "Homework";
+
+
+            const title =
+                item.title ||
+                item.topic ||
+                item.description ||
+                "Assignment";
+
+
+            const due =
+                item.dueDate ||
+                item.deadline ||
+                "No due date";
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "student-homework-row";
+
+
+            row.innerHTML = `
+
+                <div class="homework-subject-icon">
+
+                    ${escapeHtml(
+                        subject
+                            .charAt(0)
+                            .toUpperCase()
+                    )}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        ${escapeHtml(subject)}
+                    </strong>
+
+                    <span>
+                        ${escapeHtml(title)}
+                    </span>
+
+                </div>
+
+
+                <span class="homework-due">
+
+                    ${escapeHtml(
+                        String(due)
+                    )}
+
+                </span>
+
+            `;
+
+
+            list.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+
+function loadNotices() {
+
+    const notices =
+        getArray([
+            "notices",
+            "noticeData",
+            "schoolNotices"
+        ]);
+
+
+    const list =
+        document.getElementById(
+            "recentNotices"
+        );
+
+
+    if (!list) {
+        return;
+    }
+
+
+    list.innerHTML = "";
+
+
+    const recent =
+        notices
+            .slice()
+            .sort(
+                (a, b) => {
+
+                    const dateA =
+                        new Date(
+                            a.createdAt ||
+                            a.createdDate ||
+                            a.date ||
+                            0
+                        );
+
+
+                    const dateB =
+                        new Date(
+                            b.createdAt ||
+                            b.createdDate ||
+                            b.date ||
+                            0
+                        );
+
+
+                    return dateB - dateA;
+
+                }
+            )
+            .slice(
+                0,
+                4
+            );
+
+
+    if (
+        !recent.length
+    ) {
+
+        list.innerHTML = `
+            <div class="empty-state">
+                No notices available.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    recent.forEach(
+        notice => {
+
+            const title =
+                notice.title ||
+                notice.noticeTitle ||
+                notice.subject ||
+                notice.heading ||
+                "School Notice";
+
+
+            const date =
+                notice.date ||
+                notice.noticeDate ||
+                notice.publishedDate ||
+                notice.createdAt ||
+                "";
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "notice-row";
+
+
+            row.innerHTML = `
+
+                <div class="notice-icon">
+                    ♢
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        ${escapeHtml(title)}
+                    </strong>
+
+                    <span>
+                        ${escapeHtml(
+                            String(date)
+                        )}
+                    </span>
+
+                </div>
+
+            `;
+
+
+            list.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   FEES
+   ========================================================= */
+
+function loadFees() {
+
+    const fees =
+        getArray([
+            "fees",
+            "feeData",
+            "schoolFees"
+        ]);
+
+
+    const mine =
+        fees.filter(
+            belongsToStudent
+        );
+
+
+    let pending =
+        0;
+
+
+    mine.forEach(
+        fee => {
+
+            const total =
+                Number(
+                    fee.total ??
+                    fee.totalAmount ??
+                    fee.amount ??
+                    0
+                );
+
+
+            const paid =
+                Number(
+                    fee.paid ??
+                    fee.paidAmount ??
+                    fee.amountPaid ??
+                    0
+                );
+
+
+            const explicitPending =
+                fee.pendingAmount !==
+                undefined
+                    ? Number(
+                        fee.pendingAmount
+                    )
+                    : null;
+
+
+            const status =
+                String(
+                    fee.status ||
+                    ""
+                )
+                    .trim()
+                    .toLowerCase();
+
+
+            let remaining;
+
+
+            if (
+                explicitPending !==
+                null &&
+                Number.isFinite(
+                    explicitPending
+                )
+            ) {
+
+                remaining =
+                    Math.max(
+                        explicitPending,
+                        0
+                    );
+
+            } else {
+
+                remaining =
+                    Math.max(
+                        total - paid,
+                        0
+                    );
+
+            }
+
+
+            if (
+                status === "paid" ||
+                status === "complete" ||
+                status === "completed"
+            ) {
+
+                remaining = 0;
+
+            }
+
+
+            pending +=
+                remaining;
+
+        }
+    );
+
+
+    const formatted =
+        `₹${pending.toLocaleString(
+            "en-IN"
+        )}`;
+
+
+    setText(
+        "feeDue",
+        formatted
+    );
+
+
+    setText(
+        "dashboardFeeAmount",
+        formatted
+    );
+
+
+    setText(
+        "feeDescription",
+        pending > 0
+            ? "Pending amount"
+            : "No pending fees"
+    );
+
+
+    setText(
+        "dashboardFeeStatus",
+        pending > 0
+            ? "Payment pending"
+            : "Fully paid"
+    );
+
+}
+
+
+
+/* =========================================================
+   TIMETABLE
+   ========================================================= */
+
+function loadTimetable() {
+
+    const timetable =
+        getArray([
+            "timetable",
+            "timeTable",
+            "timetableData",
+            "schoolTimetable"
+        ]);
+
+
+    const list =
+        document.getElementById(
+            "todayTimetable"
+        );
+
+
+    if (!list) {
+        return;
+    }
+
+
+    const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+
+    const today =
+        days[
+            new Date().getDay()
+        ];
+
+
+    setText(
+        "todayDate",
+        new Date().toLocaleDateString(
+            "en-IN",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "short"
+            }
+        )
+    );
+
+
+    const className =
+        student?.className ||
+        student?.class ||
+        student?.standard ||
+        student?.grade ||
+        "";
+
+
+    const section =
+        student?.section ||
+        "";
+
+
+    const todayClasses =
+        timetable.filter(
+            item => {
+
+                const day =
+                    String(
+                        item.day ||
+                        item.dayName ||
+                        ""
+                    );
+
+
+                const itemClass =
+                    String(
+                        item.className ||
+                        item.class ||
+                        item.standard ||
+                        item.grade ||
+                        ""
+                    );
+
+
+                const itemSection =
+                    String(
+                        item.section ||
+                        ""
+                    );
+
+
+                return (
+                    day.toLowerCase() ===
+                    today.toLowerCase()
+                    &&
+                    (
+                        !itemClass ||
+                        itemClass ===
+                        String(className)
+                    )
+                    &&
+                    (
+                        !itemSection ||
+                        itemSection ===
+                        String(section)
+                    )
+                );
+
+            }
+        );
+
+
+    list.innerHTML = "";
+
+
+    if (
+        !todayClasses.length
+    ) {
+
+        list.innerHTML = `
+            <div class="empty-state">
+                No classes scheduled for today.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    todayClasses
+        .slice(
+            0,
+            6
+        )
+        .forEach(
+            item => {
+
+                const subject =
+                    item.subject ||
+                    item.subjectName ||
+                    "Subject";
+
+
+                const teacher =
+                    item.teacher ||
+                    item.teacherName ||
+                    "Teacher";
+
+
+                const time =
+                    item.time ||
+                    item.startTime ||
+                    "-";
+
+
+                const room =
+                    item.room ||
+                    item.roomNo ||
+                    item.classroom ||
+                    "-";
+
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "timetable-row";
+
+
+                row.innerHTML = `
+
+                    <div class="time-slot">
+
+                        ${escapeHtml(
+                            String(time)
+                        )}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong class="subject-name">
+
+                            ${escapeHtml(
+                                subject
+                            )}
+
+                        </strong>
+
+
+                        <span class="teacher-name">
+
+                            ${escapeHtml(
+                                teacher
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <span class="room-name">
+
+                        ${escapeHtml(
+                            String(room)
+                        )}
+
+                    </span>
+
+                `;
+
+
+                list.appendChild(
+                    row
+                );
+
+            }
+        );
+
+}
+
+
+
+/* =========================================================
+   LIBRARY
+   ========================================================= */
+
+function loadLibrary() {
+
+    const records =
+        getArray([
+            "schoolLibraryRecords",
+            "libraryRecords",
+            "libraryData",
+            "bookIssues",
+            "libraryTransactions"
+        ]);
+
+
+    const mine =
+        records.filter(
+            belongsToStudent
+        );
+
+
+    const active =
+        mine.filter(
+            record => {
+
+                const status =
+                    String(
+                        record.status ||
+                        record.transactionStatus ||
+                        ""
+                    )
+                        .toLowerCase();
+
+
+                return (
+                    status !== "returned" &&
+                    status !== "return"
+                );
+
+            }
+        );
+
+
+    const count =
+        active.length;
+
+
+    setText(
+        "libraryStatus",
+        count > 0
+            ? `${count} Book${
+                count === 1
+                    ? ""
+                    : "s"
+            } Issued`
+            : "No Books Issued"
+    );
+
+
+    setText(
+        "libraryDescription",
+        count > 0
+            ? "Currently issued to you."
+            : "You currently have no active books."
+    );
+
+}
+
+
+
+/* =========================================================
+   REFRESH
+   ========================================================= */
+
+function refreshDashboard() {
+
+    loadHeader();
+
+    loadAttendance();
+
+    loadResults();
+
+    loadHomework();
+
+    loadNotices();
+
+    loadFees();
+
+    loadTimetable();
+
+    loadLibrary();
+
+}
+
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+const logoutButton =
+    document.getElementById(
+        "logoutButton"
+    );
+
+
+if (
+    logoutButton
+) {
+
+    logoutButton.addEventListener(
+        "click",
+        logoutUser
+    );
+
+}
+
+
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   INITIAL LOAD
+   ========================================================= */
+
+refreshDashboard();
+
+
+/*
+ * Refresh when the user comes back
+ * to this page.
+ */
+
+document.addEventListener(
+    "visibilitychange",
+    function () {
+
+        if (
+            document.visibilityState ===
+            "visible"
+        ) {
+
+            refreshDashboard();
+
+        }
+
+    }
+);
+
+
+/*
+ * Refresh if another page/tab modifies
+ * localStorage.
+ */
+
+window.addEventListener(
+    "storage",
+    function () {
+
+        refreshDashboard();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

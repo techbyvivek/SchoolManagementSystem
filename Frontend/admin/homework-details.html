@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Homework Details</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a href="homework.html" class="nav-link active">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Homework Details
+                    </h1>
+
+                    <span>
+                        View assigned homework information
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="homework-details-page">
+
+
+            <a
+                href="homework.html"
+                class="back-link"
+            >
+                ← Back to Homework
+            </a>
+
+
+
+            <!-- =================================================
+                 HOMEWORK HEADER
+            ================================================== -->
+
+            <div class="homework-header-card">
+
+                <div class="homework-main-info">
+
+
+                    <div class="homework-large-icon">
+                        ▱
+                    </div>
+
+
+                    <div>
+
+                        <p class="page-eyebrow">
+                            HOMEWORK ASSIGNMENT
+                        </p>
+
+                        <h2 id="homeworkTitle">
+                            Loading...
+                        </h2>
+
+                        <p id="homeworkDescription">
+                            Loading homework information...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="homework-status-box"
+                    id="statusBox"
+                >
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong id="homeworkStatus">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ASSIGNMENT INFORMATION
+            ================================================== -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        ▣
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Assignment Information
+                        </h3>
+
+                        <p>
+                            Basic homework details
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-grid">
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Subject
+                        </span>
+
+                        <strong id="subject">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Class
+                        </span>
+
+                        <strong id="className">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Assigned Date
+                        </span>
+
+                        <strong id="assignedDate">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Due Date
+                        </span>
+
+                        <strong id="dueDate">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TEACHER
+            ================================================== -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Assigned By
+                        </h3>
+
+                        <p>
+                            Teacher who created this homework
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="teacher-card">
+
+                    <div
+                        class="teacher-avatar"
+                        id="teacherAvatar"
+                    >
+                        ?
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Teacher
+                        </span>
+
+                        <strong id="teacherName">
+                            -
+                        </strong>
+
+                        <small>
+                            Homework assigned by teacher
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DESCRIPTION
+            ================================================== -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        ☰
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Homework Description
+                        </h3>
+
+                        <p>
+                            Instructions provided by the teacher
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="description-box"
+                    id="descriptionBox"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ADMIN NOTICE
+            ================================================== -->
+
+            <div class="admin-notice">
+
+                <div class="notice-icon">
+                    i
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator View Only
+                    </strong>
+
+                    <p>
+                        This homework was created by the teacher.
+                        Administrators can monitor and view this
+                        assignment but cannot modify it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ACTIONS
+            ================================================== -->
+
+            <div class="page-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="backButton"
+                >
+                    ← Back to Homework
+                </button>
+
+            </div>
+
+
+            <div
+                class="error-message"
+                id="errorMessage"
+            ></div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    .homework-details-page {
+
+        max-width: 1050px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    /* =====================================================
+       BACK
+    ====================================================== */
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 14px;
+
+    }
+
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .homework-header-card {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding: 22px;
+
+        margin-bottom: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+    }
+
+
+    .homework-main-info {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 14px;
+
+    }
+
+
+    .homework-large-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        border-radius: 15px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 22px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.3px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .homework-main-info h2 {
+
+        font-size: 22px;
+
+        letter-spacing: -.5px;
+
+    }
+
+
+    .homework-main-info p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 4px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .homework-status-box {
+
+        padding: 10px 15px;
+
+        border-radius: 9px;
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+        text-align: right;
+
+        min-width: 95px;
+
+    }
+
+
+    .homework-status-box.completed {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .homework-status-box span {
+
+        display: block;
+
+        font-size: 8px;
+
+    }
+
+
+    .homework-status-box strong {
+
+        display: block;
+
+        font-size: 15px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       CARD
+    ====================================================== */
+
+    .details-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 20px;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .card-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding-bottom: 16px;
+
+        margin-bottom: 16px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .card-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+    }
+
+
+    .card-heading h3 {
+
+        font-size: 13px;
+
+    }
+
+
+    .card-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       DETAILS
+    ====================================================== */
+
+    .details-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 10px;
+
+    }
+
+
+    .detail-item {
+
+        padding: 14px;
+
+        border-radius: 9px;
+
+        background: #f8fafc;
+
+    }
+
+
+    .detail-item span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .detail-item strong {
+
+        display: block;
+
+        font-size: 10px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       TEACHER
+    ====================================================== */
+
+    .teacher-card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        padding: 13px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+    }
+
+
+    .teacher-avatar {
+
+        width: 45px;
+
+        height: 45px;
+
+        border-radius: 11px;
+
+        background: #f5f3ff;
+
+        color: #7c3aed;
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+    }
+
+
+    .teacher-card span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+    .teacher-card strong {
+
+        display: block;
+
+        font-size: 11px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .teacher-card small {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       DESCRIPTION
+    ====================================================== */
+
+    .description-box {
+
+        padding: 16px;
+
+        background: #f8fafc;
+
+        border-radius: 9px;
+
+        color: var(--text);
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+        min-height: 90px;
+
+    }
+
+
+
+    /* =====================================================
+       NOTICE
+    ====================================================== */
+
+    .admin-notice {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 14px 15px;
+
+        border: 1px solid #dbeafe;
+
+        border-radius: 10px;
+
+        background: #eff6ff;
+
+    }
+
+
+    .notice-icon {
+
+        width: 25px;
+
+        height: 25px;
+
+        border-radius: 50%;
+
+        background: var(--primary);
+
+        color: white;
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .admin-notice strong {
+
+        display: block;
+
+        color: #1e40af;
+
+        font-size: 9px;
+
+    }
+
+
+    .admin-notice p {
+
+        color: #475569;
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+        line-height: 1.5;
+
+    }
+
+
+
+    /* =====================================================
+       ACTIONS
+    ====================================================== */
+
+    .page-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        margin-top: 18px;
+
+    }
+
+
+    .secondary-button {
+
+        padding: 10px 16px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .secondary-button:hover {
+
+        border-color: var(--primary);
+
+        color: var(--primary);
+
+    }
+
+
+    .error-message {
+
+        color: #dc2626;
+
+        text-align: right;
+
+        font-size: 10px;
+
+        margin-top: 8px;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 750px) {
+
+        .homework-details-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .homework-header-card {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+        }
+
+
+        .homework-status-box {
+
+            width: 100%;
+
+            text-align: left;
+
+        }
+
+
+        .details-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 500px) {
+
+        .details-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .homework-main-info {
+
+            align-items: flex-start;
+
+        }
+
+
+        .homework-large-icon {
+
+            width: 50px;
+
+            height: 50px;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       SELECTED HOMEWORK
+    ====================================================== */
+
+    const selectedHomeworkId =
+        sessionStorage.getItem(
+            "selectedHomeworkId"
+        );
+
+
+
+    /* =====================================================
+       DEMO HOMEWORK
+    ====================================================== */
+
+    const demoHomework = [
+
+        {
+            id: "hw1",
+
+            title:
+                "Exercise 5.2 Questions 1-10",
+
+            description:
+                "Complete questions 1 to 10 from Exercise 5.2.",
+
+            subject:
+                "Mathematics",
+
+            className:
+                "10-A",
+
+            teacher:
+                "Raj Sharma",
+
+            assignedDate:
+                "26 Aug 2026",
+
+            dueDate:
+                "30 Aug 2026",
+
+            status:
+                "Active"
+
+        },
+
+
+        {
+            id: "hw2",
+
+            title:
+                "Chapter 4 Questions",
+
+            description:
+                "Answer the questions given from Chapter 4.",
+
+            subject:
+                "Science",
+
+            className:
+                "10-B",
+
+            teacher:
+                "Priya Verma",
+
+            assignedDate:
+                "25 Aug 2026",
+
+            dueDate:
+                "31 Aug 2026",
+
+            status:
+                "Active"
+
+        },
+
+
+        {
+            id: "hw3",
+
+            title:
+                "English Essay Writing",
+
+            description:
+                "Write an essay on the importance of education.",
+
+            subject:
+                "English",
+
+            className:
+                "9-A",
+
+            teacher:
+                "Amit Jain",
+
+            assignedDate:
+                "22 Aug 2026",
+
+            dueDate:
+                "27 Aug 2026",
+
+            status:
+                "Completed"
+
+        },
+
+
+        {
+            id: "hw4",
+
+            title:
+                "Computer Networks Assignment",
+
+            description:
+                "Prepare notes on LAN, MAN and WAN.",
+
+            subject:
+                "Computer Science",
+
+            className:
+                "12-A",
+
+            teacher:
+                "Neha Singh",
+
+            assignedDate:
+                "27 Aug 2026",
+
+            dueDate:
+                "03 Sep 2026",
+
+            status:
+                "Active"
+
+        },
+
+
+        {
+            id: "hw5",
+
+            title:
+                "Social Science Map Work",
+
+            description:
+                "Complete the assigned map work.",
+
+            subject:
+                "Social Science",
+
+            className:
+                "10-A",
+
+            teacher:
+                "Raj Sharma",
+
+            assignedDate:
+                "20 Aug 2026",
+
+            dueDate:
+                "25 Aug 2026",
+
+            status:
+                "Completed"
+
+        },
+
+
+        {
+            id: "hw6",
+
+            title:
+                "Physics Numericals",
+
+            description:
+                "Solve the numerical problems from Chapter 3.",
+
+            subject:
+                "Physics",
+
+            className:
+                "11-A",
+
+            teacher:
+                "Neha Singh",
+
+            assignedDate:
+                "26 Aug 2026",
+
+            dueDate:
+                "02 Sep 2026",
+
+            status:
+                "Active"
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       SAVED HOMEWORK
+    ====================================================== */
+
+    const savedHomework =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolHomework"
+            ) || "[]"
+        );
+
+
+    const allHomework = [
+
+        ...demoHomework,
+
+        ...savedHomework
+
+    ];
+
+
+
+    /* =====================================================
+       INITIALS
+    ====================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+
+    /* =====================================================
+       LOAD DETAILS
+    ====================================================== */
+
+    function loadHomework() {
+
+        if (
+            !selectedHomeworkId
+        ) {
+
+            showError(
+                "No homework was selected."
+            );
+
+            return;
+
+        }
+
+
+        const homework =
+            allHomework.find(
+                item =>
+                    String(
+                        item.id
+                    ) ===
+                    String(
+                        selectedHomeworkId
+                    )
+            );
+
+
+        if (!homework) {
+
+            showError(
+                "The selected homework could not be found."
+            );
+
+            return;
+
+        }
+
+
+
+        /* Title */
+
+        document.getElementById(
+            "homeworkTitle"
+        ).textContent =
+            homework.title;
+
+
+
+        /* Description */
+
+        document.getElementById(
+            "homeworkDescription"
+        ).textContent =
+            homework.description;
+
+
+
+        document.getElementById(
+            "descriptionBox"
+        ).textContent =
+            homework.description;
+
+
+
+        /* Subject */
+
+        document.getElementById(
+            "subject"
+        ).textContent =
+            homework.subject;
+
+
+
+        /* Class */
+
+        document.getElementById(
+            "className"
+        ).textContent =
+            homework.className;
+
+
+
+        /* Dates */
+
+        document.getElementById(
+            "assignedDate"
+        ).textContent =
+            homework.assignedDate;
+
+
+        document.getElementById(
+            "dueDate"
+        ).textContent =
+            homework.dueDate;
+
+
+
+        /* Teacher */
+
+        document.getElementById(
+            "teacherName"
+        ).textContent =
+            homework.teacher;
+
+
+        document.getElementById(
+            "teacherAvatar"
+        ).textContent =
+            getInitials(
+                homework.teacher
+            );
+
+
+
+        /* Status */
+
+        document.getElementById(
+            "homeworkStatus"
+        ).textContent =
+            homework.status;
+
+
+        const statusBox =
+            document.getElementById(
+                "statusBox"
+            );
+
+
+        if (
+            homework.status ===
+            "Completed"
+        ) {
+
+            statusBox.classList.add(
+                "completed"
+            );
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       ERROR
+    ====================================================== */
+
+    function showError(
+        text
+    ) {
+
+        document.getElementById(
+            "errorMessage"
+        ).textContent =
+            text;
+
+    }
+
+
+
+    /* =====================================================
+       BACK BUTTON
+    ====================================================== */
+
+    document
+        .getElementById(
+            "backButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "homework.html";
+
+            }
+        );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    loadHomework();
+
+</script>
+
+
+</body>
+
+</html>

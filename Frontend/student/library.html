@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Library</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           STUDENT LIBRARY PAGE
+        ====================================================== */
+
+        .student-page {
+
+            padding: 28px 30px 45px;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ====================================================== */
+
+        .page-heading {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .page-heading h2 {
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+        }
+
+
+        .page-heading p {
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+        .library-count {
+
+            padding: 8px 11px;
+
+            border-radius: 7px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .library-summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .summary-card {
+
+            padding: 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .summary-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 11px;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 12px;
+
+        }
+
+
+        .summary-label {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .5px;
+
+        }
+
+
+        .summary-number {
+
+            display: block;
+
+            margin-top: 9px;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+        }
+
+
+        .summary-description {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           CARD
+        ====================================================== */
+
+        .library-card {
+
+            padding: 20px;
+
+            margin-bottom: 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .card-header h2 {
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+        }
+
+
+        .card-header p {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           SEARCH
+        ====================================================== */
+
+        .library-toolbar {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .search-box {
+
+            position: relative;
+
+            flex: 1;
+
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 10px 12px 10px 34px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+        }
+
+
+        .search-box input:focus {
+
+            border-color: var(--primary);
+
+        }
+
+
+        .search-icon {
+
+            position: absolute;
+
+            left: 12px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+        }
+
+
+
+        /* =====================================================
+           BOOK TABLE
+        ====================================================== */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+
+        }
+
+
+        .library-table {
+
+            width: 100%;
+
+            min-width: 800px;
+
+            border-collapse: collapse;
+
+        }
+
+
+        .library-table th {
+
+            padding: 10px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-align: left;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+
+        }
+
+
+        .library-table td {
+
+            padding: 12px 10px;
+
+            border-bottom: 1px solid #eef0f4;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+        }
+
+
+        .library-table tr:last-child td {
+
+            border-bottom: 0;
+
+        }
+
+
+        .book-title {
+
+            font-weight: 800;
+
+        }
+
+
+        .book-author {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .book-id {
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .book-status {
+
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+        .book-status.issued {
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+        }
+
+
+        .book-status.returned {
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+        }
+
+
+        .book-status.overdue {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+        }
+
+
+        .book-status.lost {
+
+            background: #fff7ed;
+
+            color: #c2410c;
+
+        }
+
+
+        .book-status.default {
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+        }
+
+
+
+        /* =====================================================
+           DUE DATE
+        ====================================================== */
+
+        .due-date {
+
+            font-weight: 700;
+
+        }
+
+
+        .due-date.overdue {
+
+            color: #b91c1c;
+
+        }
+
+
+
+        /* =====================================================
+           LIBRARY STATUS
+        ====================================================== */
+
+        .library-status {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 15px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+        }
+
+
+        .status-title {
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+        }
+
+
+        .status-description {
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .status-value {
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+        }
+
+
+        .status-value.clear {
+
+            color: #047857;
+
+        }
+
+
+        .status-value.warning {
+
+            color: #b45309;
+
+        }
+
+
+        .status-value.danger {
+
+            color: #b91c1c;
+
+        }
+
+
+
+        /* =====================================================
+           READ ONLY
+        ====================================================== */
+
+        .readonly-message {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+
+            padding: 42px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .library-summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .library-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .page-heading {
+
+                flex-direction: column;
+
+            }
+
+
+            .library-toolbar {
+
+                flex-direction: column;
+
+            }
+
+
+            .library-status {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Library
+                    </h1>
+
+                    <span>
+                        View your library books and borrowing status
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <h2>
+                        My Library
+                    </h2>
+
+                    <p>
+                        View your issued and returned books
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="library-count"
+                    id="libraryCount"
+                >
+                    0 Books
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="library-summary">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ▤
+                    </div>
+
+                    <span class="summary-label">
+                        Books Issued
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="issuedBooks"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Currently with you
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Returned
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="returnedBooks"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Successfully returned
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        !
+                    </div>
+
+                    <span class="summary-label">
+                        Overdue
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="overdueBooks"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Books past due date
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        #
+                    </div>
+
+                    <span class="summary-label">
+                        Library Limit
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="libraryLimit"
+                    >
+                        —
+                    </strong>
+
+                    <span class="summary-description">
+                        Maximum active books
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CURRENTLY ISSUED
+            ================================================== -->
+
+            <div class="library-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            My Books
+                        </h2>
+
+                        <p>
+                            Books currently issued to you
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="library-toolbar">
+
+                    <div class="search-box">
+
+                        <span class="search-icon">
+                            🔍
+                        </span>
+
+                        <input
+                            type="search"
+                            id="bookSearch"
+                            placeholder="Search books..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+
+                    <table class="library-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Book
+                                </th>
+
+                                <th>
+                                    Book ID
+                                </th>
+
+                                <th>
+                                    Issue Date
+                                </th>
+
+                                <th>
+                                    Due Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="bookTableBody"
+                        >
+
+                            <tr>
+
+                                <td colspan="5">
+
+                                    <div class="empty-state">
+                                        No library records available.
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 LIBRARY STATUS
+            ================================================== -->
+
+            <div class="library-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Library Status
+                        </h2>
+
+                        <p>
+                            Your current borrowing status
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="library-status">
+
+
+                    <div>
+
+                        <div class="status-title">
+                            Account Status
+                        </div>
+
+                        <div
+                            class="status-description"
+                            id="statusDescription"
+                        >
+                            No active library records.
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="status-value clear"
+                        id="accountStatus"
+                    >
+                        Clear
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 READ ONLY
+            ================================================== -->
+
+            <div class="library-card">
+
+
+                <div class="readonly-message">
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <span>
+                        Library records are managed by the
+                        authorized librarian. Students can view
+                        their books, issue dates, due dates and
+                        borrowing history, but cannot issue,
+                        return, edit or delete library records.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        String(
+            currentUser.role || ""
+        ).toUpperCase() !== "STUDENT"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE HELPERS
+    ====================================================== */
+
+    function readStorage(
+        key,
+        fallback
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                value === null
+            ) {
+
+                return fallback;
+
+            }
+
+
+            return JSON.parse(
+                value
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key,
+                error
+            );
+
+            return fallback;
+
+        }
+
+    }
+
+
+    function getArray(
+        keys
+    ) {
+
+        for (
+            const key of keys
+        ) {
+
+            const data =
+                readStorage(
+                    key,
+                    null
+                );
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        }
+
+
+        return [];
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                value ?? "—";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT
+    ====================================================== */
+
+    function getStudent() {
+
+        const students =
+            getArray([
+                "schoolStudents",
+                "students",
+                "studentData"
+            ]);
+
+
+        if (
+            !students.length
+        ) {
+
+            return null;
+
+        }
+
+
+        const studentId =
+            currentUser.studentId ||
+            currentUser.id ||
+            currentUser.userId;
+
+
+        if (
+            studentId
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.studentId ??
+                            student.id ??
+                            ""
+                        ) ===
+                        String(
+                            studentId
+                        )
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        if (
+            currentUser.email
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    const student =
+        getStudent();
+
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    function getStudentName() {
+
+        if (!student) {
+
+            return (
+                currentUser.name ||
+                "Student"
+            );
+
+        }
+
+
+        return (
+            student.name ||
+            student.fullName ||
+            `${student.firstName || ""} ${student.lastName || ""}`.trim() ||
+            currentUser.name ||
+            "Student"
+        );
+
+    }
+
+
+    function getInitials(
+        name
+    ) {
+
+        return String(
+            name
+        )
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(
+                word =>
+                    word
+                        .charAt(0)
+                        .toUpperCase()
+            )
+            .join("") ||
+            "ST";
+
+    }
+
+
+    function loadHeader() {
+
+        const name =
+            getStudentName();
+
+
+        const className =
+            student
+                ? (
+                    student.className ||
+                    student.class ||
+                    student.standard ||
+                    student.grade ||
+                    "Student"
+                )
+                : "Student";
+
+
+        const section =
+            student
+                ? (
+                    student.section ||
+                    ""
+                )
+                : "";
+
+
+        const classDisplay =
+            section
+                ? `Class ${className}-${section}`
+                : `Class ${className}`;
+
+
+        const initials =
+            getInitials(
+                name
+            );
+
+
+        setText(
+            "sidebarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentClass",
+            classDisplay
+        );
+
+
+        setText(
+            "sidebarAvatar",
+            initials
+        );
+
+
+        setText(
+            "topbarAvatar",
+            initials
+        );
+
+    }
+
+
+
+    /* =====================================================
+       LIBRARY DATA
+    ====================================================== */
+
+    function getAllLibraryRecords() {
+
+        return getArray([
+            "schoolLibraryRecords",
+            "libraryRecords",
+            "libraryData",
+            "bookIssues",
+            "libraryTransactions"
+        ]);
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT FILTER
+    ====================================================== */
+
+    function belongsToStudent(
+        record
+    ) {
+
+        if (!student) {
+
+            return false;
+
+        }
+
+
+        const studentId =
+            student.studentId ||
+            student.id;
+
+
+        const recordStudentId =
+            record.studentId ||
+            record.student_id ||
+            record.student?.id;
+
+
+        if (
+            recordStudentId !==
+            undefined &&
+            recordStudentId !==
+            null &&
+            recordStudentId !== ""
+        ) {
+
+            return (
+                String(
+                    recordStudentId
+                ) ===
+                String(
+                    studentId
+                )
+            );
+
+        }
+
+
+        const recordEmail =
+            String(
+                record.email ||
+                record.student?.email ||
+                ""
+            )
+                .toLowerCase();
+
+
+        if (
+            recordEmail &&
+            student.email
+        ) {
+
+            return (
+                recordEmail ===
+                String(
+                    student.email
+                ).toLowerCase()
+            );
+
+        }
+
+
+        return false;
+
+    }
+
+
+    function getStudentLibraryRecords() {
+
+        return getAllLibraryRecords()
+            .filter(
+                belongsToStudent
+            );
+
+    }
+
+
+
+    /* =====================================================
+       BOOK HELPERS
+    ====================================================== */
+
+    function getBookTitle(
+        record
+    ) {
+
+        return (
+            record.bookTitle ||
+            record.title ||
+            record.bookName ||
+            record.book?.title ||
+            "Unknown Book"
+        );
+
+    }
+
+
+    function getBookAuthor(
+        record
+    ) {
+
+        return (
+            record.author ||
+            record.authorName ||
+            record.book?.author ||
+            "Author not available"
+        );
+
+    }
+
+
+    function getBookId(
+        record
+    ) {
+
+        return (
+            record.bookId ||
+            record.book_id ||
+            record.book?.id ||
+            record.accessionNo ||
+            record.accessionNumber ||
+            "—"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       DATE HELPERS
+    ====================================================== */
+
+    function parseDate(
+        value
+    ) {
+
+        if (!value) {
+
+            return null;
+
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return null;
+
+        }
+
+
+        return date;
+
+    }
+
+
+    function formatDate(
+        value
+    ) {
+
+        const date =
+            parseDate(
+                value
+            );
+
+
+        if (!date) {
+
+            return "—";
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       STATUS
+    ====================================================== */
+
+    function getStatus(
+        record
+    ) {
+
+        const stored =
+            String(
+                record.status ||
+                record.transactionStatus ||
+                ""
+            )
+                .trim()
+                .toLowerCase();
+
+
+        if (
+            stored === "returned" ||
+            stored === "return"
+        ) {
+
+            return "Returned";
+
+        }
+
+
+        if (
+            stored === "lost"
+        ) {
+
+            return "Lost";
+
+        }
+
+
+        if (
+            stored === "overdue"
+        ) {
+
+            return "Overdue";
+
+        }
+
+
+        const returnDate =
+            record.returnDate ||
+            record.returnedDate;
+
+
+        if (
+            returnDate
+        ) {
+
+            return "Returned";
+
+        }
+
+
+        const dueDate =
+            parseDate(
+                record.dueDate ||
+                record.returnDueDate
+            );
+
+
+        if (
+            dueDate &&
+            dueDate < new Date()
+        ) {
+
+            return "Overdue";
+
+        }
+
+
+        return "Issued";
+
+    }
+
+
+
+    /* =====================================================
+       LIBRARY LIMIT
+    ====================================================== */
+
+    function getLibraryLimit() {
+
+        if (!student) {
+
+            return null;
+
+        }
+
+
+        return (
+            student.libraryLimit ||
+            student.bookLimit ||
+            student.maxBooks ||
+            currentUser.libraryLimit ||
+            currentUser.bookLimit ||
+            null
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SUMMARY
+    ====================================================== */
+
+    function loadSummary(
+        records
+    ) {
+
+        let issued =
+            0;
+
+        let returned =
+            0;
+
+        let overdue =
+            0;
+
+
+        records.forEach(
+            record => {
+
+                const status =
+                    getStatus(
+                        record
+                    );
+
+
+                if (
+                    status ===
+                    "Returned"
+                ) {
+
+                    returned++;
+
+                } else {
+
+                    issued++;
+
+
+                    if (
+                        status ===
+                        "Overdue"
+                    ) {
+
+                        overdue++;
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        setText(
+            "issuedBooks",
+            issued
+        );
+
+
+        setText(
+            "returnedBooks",
+            returned
+        );
+
+
+        setText(
+            "overdueBooks",
+            overdue
+        );
+
+
+        setText(
+            "libraryCount",
+            `${issued} ${
+                issued === 1
+                    ? "Book"
+                    : "Books"
+            }`
+        );
+
+
+        const limit =
+            getLibraryLimit();
+
+
+        setText(
+            "libraryLimit",
+            limit ??
+            "—"
+        );
+
+
+        /*
+         * Account status
+         */
+
+        const accountStatus =
+            document.getElementById(
+                "accountStatus"
+            );
+
+
+        const statusDescription =
+            document.getElementById(
+                "statusDescription"
+            );
+
+
+        if (
+            overdue > 0
+        ) {
+
+            accountStatus.textContent =
+                "Overdue";
+
+            accountStatus.className =
+                "status-value danger";
+
+
+            statusDescription.textContent =
+                `You have ${overdue} overdue ${
+                    overdue === 1
+                        ? "book"
+                        : "books"
+                }.`;
+
+        } else if (
+            issued > 0
+        ) {
+
+            accountStatus.textContent =
+                "Active";
+
+            accountStatus.className =
+                "status-value warning";
+
+
+            statusDescription.textContent =
+                `You currently have ${issued} ${
+                    issued === 1
+                        ? "book"
+                        : "books"
+                } issued.`;
+
+        } else {
+
+            accountStatus.textContent =
+                "Clear";
+
+            accountStatus.className =
+                "status-value clear";
+
+
+            statusDescription.textContent =
+                "You have no active library books.";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       SEARCH
+    ====================================================== */
+
+    let allRecords = [];
+
+    let visibleRecords = [];
+
+
+    function applySearch() {
+
+        const input =
+            document.getElementById(
+                "bookSearch"
+            );
+
+
+        const search =
+            String(
+                input?.value ||
+                ""
+            )
+                .trim()
+                .toLowerCase();
+
+
+        visibleRecords =
+            allRecords.filter(
+                record => {
+
+                    const title =
+                        getBookTitle(
+                            record
+                        )
+                            .toLowerCase();
+
+
+                    const author =
+                        getBookAuthor(
+                            record
+                        )
+                            .toLowerCase();
+
+
+                    const bookId =
+                        String(
+                            getBookId(
+                                record
+                            )
+                        )
+                            .toLowerCase();
+
+
+                    return (
+                        !search ||
+                        title.includes(
+                            search
+                        ) ||
+                        author.includes(
+                            search
+                        ) ||
+                        bookId.includes(
+                            search
+                        )
+                    );
+
+                }
+            );
+
+
+        renderBooks();
+
+    }
+
+
+
+    /* =====================================================
+       RENDER BOOKS
+    ====================================================== */
+
+    function renderBooks() {
+
+        const tbody =
+            document.getElementById(
+                "bookTableBody"
+            );
+
+
+        tbody.innerHTML = "";
+
+
+        /*
+         * Show active books first.
+         */
+
+        const sorted =
+            visibleRecords
+                .slice()
+                .sort(
+                    (a, b) => {
+
+                        const statusA =
+                            getStatus(a);
+
+
+                        const statusB =
+                            getStatus(b);
+
+
+                        if (
+                            statusA ===
+                            "Overdue" &&
+                            statusB !==
+                            "Overdue"
+                        ) {
+
+                            return -1;
+
+                        }
+
+
+                        if (
+                            statusB ===
+                            "Overdue" &&
+                            statusA !==
+                            "Overdue"
+                        ) {
+
+                            return 1;
+
+                        }
+
+
+                        return 0;
+
+                    }
+                );
+
+
+        if (
+            !sorted.length
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div class="empty-state">
+
+                            ${
+                                allRecords.length
+                                    ? "No books match your search."
+                                    : "No library records available."
+                            }
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        sorted.forEach(
+            record => {
+
+                const status =
+                    getStatus(
+                        record
+                    );
+
+
+                const statusClass =
+                    status
+                        .toLowerCase();
+
+
+                const dueDate =
+                    record.dueDate ||
+                    record.returnDueDate;
+
+
+                const dueDateObject =
+                    parseDate(
+                        dueDate
+                    );
+
+
+                const isOverdue =
+                    status ===
+                    "Overdue";
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="book-title">
+
+                            ${escapeHtml(
+                                getBookTitle(
+                                    record
+                                )
+                            )}
+
+                        </div>
+
+
+                        <div class="book-author">
+
+                            ${escapeHtml(
+                                getBookAuthor(
+                                    record
+                                )
+                            )}
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="book-id">
+
+                            ${escapeHtml(
+                                getBookId(
+                                    record
+                                )
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            formatDate(
+                                record.issueDate ||
+                                record.issuedDate
+                            )
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="due-date ${
+                                isOverdue
+                                    ? "overdue"
+                                    : ""
+                            }"
+                        >
+
+                            ${
+                                status ===
+                                "Returned"
+                                    ? formatDate(
+                                        record.returnDate ||
+                                        record.returnedDate
+                                    )
+                                    : formatDate(
+                                        dueDate
+                                    )
+                            }
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="book-status ${
+                                escapeHtml(
+                                    statusClass
+                                )
+                            }"
+                        >
+
+                            ${escapeHtml(
+                                status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ?? ""
+        )
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    const logoutButton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener(
+            "click",
+            logoutUser
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const menuButton =
+        document.getElementById(
+            "menuButton"
+        );
+
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+
+    if (
+        menuButton &&
+        sidebar
+    ) {
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+                sidebar.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SEARCH EVENT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "bookSearch"
+        )
+        .addEventListener(
+            "input",
+            applySearch
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    allRecords =
+        getStudentLibraryRecords();
+
+
+    visibleRecords =
+        allRecords.slice();
+
+
+    loadHeader();
+
+    loadSummary(
+        allRecords
+    );
+
+    renderBooks();
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Attendance</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           STUDENT ATTENDANCE PAGE
+        ====================================================== */
+
+        .student-page {
+
+            padding: 28px 30px 45px;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           SUMMARY CARDS
+        ====================================================== */
+
+        .attendance-summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .attendance-summary-card {
+
+            padding: 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .attendance-summary-label {
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            letter-spacing: .6px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .attendance-summary-number {
+
+            display: block;
+
+            margin-top: 10px;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+        }
+
+
+        .attendance-summary-description {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .attendance-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 11px;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 12px;
+
+        }
+
+
+
+        /* =====================================================
+           MAIN ATTENDANCE CARD
+        ====================================================== */
+
+        .attendance-card {
+
+            padding: 20px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .attendance-card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .attendance-card-header h2 {
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+        }
+
+
+        .attendance-card-header p {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .attendance-filter {
+
+            display: flex;
+
+            gap: 8px;
+
+        }
+
+
+        .attendance-filter select {
+
+            min-width: 125px;
+
+            padding: 8px 10px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 7px;
+
+            background: white;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+            outline: none;
+
+        }
+
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .attendance-table-wrapper {
+
+            overflow-x: auto;
+
+        }
+
+
+        .attendance-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 600px;
+
+        }
+
+
+        .attendance-table th {
+
+            padding: 10px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-align: left;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+
+        }
+
+
+        .attendance-table td {
+
+            padding: 11px 10px;
+
+            border-bottom:
+                1px solid #eef0f4;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+        }
+
+
+        .attendance-table tr:last-child td {
+
+            border-bottom: 0;
+
+        }
+
+
+        .attendance-status {
+
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+        .attendance-status.present {
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+        }
+
+
+        .attendance-status.absent {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+        }
+
+
+        .attendance-status.late {
+
+            background: #fffbeb;
+
+            color: #b45309;
+
+        }
+
+
+
+        /* =====================================================
+           MONTHLY OVERVIEW
+        ====================================================== */
+
+        .monthly-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+        }
+
+
+        .month-item {
+
+            padding: 12px;
+
+            border: 1px solid #eef0f4;
+
+            border-radius: 9px;
+
+        }
+
+
+        .month-item-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .month-name {
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+        }
+
+
+        .month-percentage {
+
+            color: var(--primary);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+        }
+
+
+        .month-bar {
+
+            height: 5px;
+
+            margin-top: 9px;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+
+            background: #edf0f5;
+
+        }
+
+
+        .month-bar-fill {
+
+            height: 100%;
+
+            width: 0%;
+
+            border-radius: 10px;
+
+            background: var(--primary);
+
+            transition: width .3s ease;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+
+            padding: 35px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .attendance-summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .monthly-grid {
+
+                grid-template-columns: 1fr 1fr;
+
+            }
+
+
+            .attendance-card-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .attendance-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .monthly-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Attendance
+                    </h1>
+
+                    <span>
+                        View your attendance record
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                    onclick="window.location.href='notices.html'"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="attendance-summary">
+
+
+                <div class="attendance-summary-card">
+
+                    <div class="attendance-icon">
+                        %
+                    </div>
+
+                    <span class="attendance-summary-label">
+                        Overall Attendance
+                    </span>
+
+                    <strong
+                        class="attendance-summary-number"
+                        id="overallPercentage"
+                    >
+                        0%
+                    </strong>
+
+                    <span
+                        class="attendance-summary-description"
+                        id="overallDescription"
+                    >
+                        No records available
+                    </span>
+
+                </div>
+
+
+
+                <div class="attendance-summary-card">
+
+                    <div class="attendance-icon">
+                        ✓
+                    </div>
+
+                    <span class="attendance-summary-label">
+                        Present
+                    </span>
+
+                    <strong
+                        class="attendance-summary-number"
+                        id="presentDays"
+                    >
+                        0
+                    </strong>
+
+                    <span class="attendance-summary-description">
+                        Days present
+                    </span>
+
+                </div>
+
+
+
+                <div class="attendance-summary-card">
+
+                    <div class="attendance-icon">
+                        ×
+                    </div>
+
+                    <span class="attendance-summary-label">
+                        Absent
+                    </span>
+
+                    <strong
+                        class="attendance-summary-number"
+                        id="absentDays"
+                    >
+                        0
+                    </strong>
+
+                    <span class="attendance-summary-description">
+                        Days absent
+                    </span>
+
+                </div>
+
+
+
+                <div class="attendance-summary-card">
+
+                    <div class="attendance-icon">
+                        ◷
+                    </div>
+
+                    <span class="attendance-summary-label">
+                        Late
+                    </span>
+
+                    <strong
+                        class="attendance-summary-number"
+                        id="lateDays"
+                    >
+                        0
+                    </strong>
+
+                    <span class="attendance-summary-description">
+                        Late records
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ATTENDANCE HISTORY
+            ================================================== -->
+
+            <div class="attendance-card">
+
+
+                <div class="attendance-card-header">
+
+                    <div>
+
+                        <h2>
+                            Attendance History
+                        </h2>
+
+                        <p>
+                            Your attendance records maintained by teachers
+                        </p>
+
+                    </div>
+
+
+                    <div class="attendance-filter">
+
+                        <select
+                            id="monthFilter"
+                        >
+
+                            <option value="all">
+                                All Months
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="attendance-table-wrapper">
+
+
+                    <table class="attendance-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Subject
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Remarks
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="attendanceTableBody"
+                        >
+
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                >
+
+                                    <div class="empty-state">
+                                        No attendance records available.
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MONTHLY OVERVIEW
+            ================================================== -->
+
+            <div class="attendance-card">
+
+
+                <div class="attendance-card-header">
+
+                    <div>
+
+                        <h2>
+                            Monthly Overview
+                        </h2>
+
+                        <p>
+                            Attendance percentage by month
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="monthly-grid"
+                    id="monthlyOverview"
+                >
+
+                    <div class="empty-state">
+                        No monthly attendance data available.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 READ ONLY NOTICE
+            ================================================== -->
+
+            <div class="attendance-card">
+
+
+                <div class="readonly-message"
+                    style="
+                        display:flex;
+                        gap:10px;
+                        align-items:flex-start;
+                        padding:11px 12px;
+                        border-radius:8px;
+                        background:#f8fafc;
+                        color:var(--text-secondary);
+                        font-size:8px;
+                        line-height:1.5;
+                    "
+                >
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <span>
+                        Attendance is managed by teachers.
+                        Students can only view their attendance
+                        and cannot add, edit or delete attendance records.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     GLOBAL JAVASCRIPT
+========================================================== -->
+
+<script src="../app.js"></script>
+
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        String(
+            currentUser.role || ""
+        ).toUpperCase() !== "STUDENT"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE
+    ====================================================== */
+
+    function readStorage(
+        key,
+        fallback
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                value === null
+            ) {
+
+                return fallback;
+
+            }
+
+
+            return JSON.parse(
+                value
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key,
+                error
+            );
+
+            return fallback;
+
+        }
+
+    }
+
+
+    function getArray(keys) {
+
+        for (
+            const key of keys
+        ) {
+
+            const value =
+                readStorage(
+                    key,
+                    null
+                );
+
+
+            if (
+                Array.isArray(value)
+            ) {
+
+                return value;
+
+            }
+
+        }
+
+
+        return [];
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                value;
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       FIND STUDENT
+    ====================================================== */
+
+    function getStudent() {
+
+        const students =
+            getArray([
+                "schoolStudents",
+                "students",
+                "studentData"
+            ]);
+
+
+        if (
+            !students.length
+        ) {
+
+            return null;
+
+        }
+
+
+        const studentId =
+            currentUser.studentId ||
+            currentUser.id ||
+            currentUser.userId;
+
+
+        if (
+            studentId
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.studentId ??
+                            student.id ??
+                            ""
+                        ) ===
+                        String(
+                            studentId
+                        )
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        if (
+            currentUser.email
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    const student =
+        getStudent();
+
+
+
+    /* =====================================================
+       STUDENT NAME
+    ====================================================== */
+
+    function getStudentName() {
+
+        if (!student) {
+
+            return (
+                currentUser.name ||
+                "Student"
+            );
+
+        }
+
+
+        const first =
+            student.firstName ||
+            "";
+
+
+        const last =
+            student.lastName ||
+            "";
+
+
+        return (
+            student.name ||
+            student.fullName ||
+            `${first} ${last}`.trim() ||
+            currentUser.name ||
+            "Student"
+        );
+
+    }
+
+
+    function getInitials(
+        name
+    ) {
+
+        return String(
+            name
+        )
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(
+                word =>
+                    word
+                        .charAt(0)
+                        .toUpperCase()
+            )
+            .join("") ||
+            "ST";
+
+    }
+
+
+
+    /* =====================================================
+       LOAD HEADER
+    ====================================================== */
+
+    function loadHeader() {
+
+        const name =
+            getStudentName();
+
+
+        const className =
+            student
+                ? (
+                    student.className ||
+                    student.class ||
+                    student.standard ||
+                    student.grade ||
+                    "Student"
+                )
+                : "Student";
+
+
+        const section =
+            student
+                ? (
+                    student.section ||
+                    ""
+                )
+                : "";
+
+
+        const classDisplay =
+            section
+                ? `Class ${className}-${section}`
+                : `Class ${className}`;
+
+
+        const initials =
+            getInitials(
+                name
+            );
+
+
+        setText(
+            "sidebarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentClass",
+            classDisplay
+        );
+
+
+        setText(
+            "sidebarAvatar",
+            initials
+        );
+
+
+        setText(
+            "topbarAvatar",
+            initials
+        );
+
+    }
+
+
+
+    /* =====================================================
+       ATTENDANCE RECORDS
+    ====================================================== */
+
+    function getStudentAttendance() {
+
+        const records =
+            getArray([
+                "attendance",
+                "attendanceData",
+                "schoolAttendance"
+            ]);
+
+
+        if (
+            !student
+        ) {
+
+            return [];
+
+        }
+
+
+        const studentId =
+            student.studentId ||
+            student.id;
+
+
+        const studentName =
+            getStudentName()
+                .trim()
+                .toLowerCase();
+
+
+        return records.filter(
+            record => {
+
+                const recordStudentId =
+                    record.studentId ||
+                    record.student_id ||
+                    record.student?.id;
+
+
+                const recordStudentName =
+                    String(
+                        record.studentName ||
+                        record.student?.name ||
+                        ""
+                    )
+                        .trim()
+                        .toLowerCase();
+
+
+                if (
+                    recordStudentId !==
+                    undefined &&
+                    recordStudentId !==
+                    null &&
+                    recordStudentId !==
+                    ""
+                ) {
+
+                    return (
+                        String(
+                            recordStudentId
+                        ) ===
+                        String(
+                            studentId
+                        )
+                    );
+
+                }
+
+
+                if (
+                    recordStudentName
+                ) {
+
+                    return (
+                        recordStudentName ===
+                        studentName
+                    );
+
+                }
+
+
+                /*
+                 * Do NOT show records if the
+                 * student cannot be identified.
+                 */
+
+                return false;
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       NORMALIZE STATUS
+    ====================================================== */
+
+    function getStatus(
+        record
+    ) {
+
+        const value =
+            String(
+                record.status ||
+                record.attendanceStatus ||
+                record.value ||
+                ""
+            )
+                .trim()
+                .toLowerCase();
+
+
+        if (
+            value === "p" ||
+            value === "present"
+        ) {
+
+            return "Present";
+
+        }
+
+
+        if (
+            value === "a" ||
+            value === "absent"
+        ) {
+
+            return "Absent";
+
+        }
+
+
+        if (
+            value === "l" ||
+            value === "late" ||
+            value === "half-day" ||
+            value === "half day"
+        ) {
+
+            return "Late";
+
+        }
+
+
+        return (
+            record.status ||
+            "Unknown"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       DATE
+    ====================================================== */
+
+    function getRecordDate(
+        record
+    ) {
+
+        const value =
+            record.date ||
+            record.attendanceDate ||
+            record.createdAt ||
+            record.createdDate;
+
+
+        if (!value) {
+
+            return null;
+
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return null;
+
+        }
+
+
+        return date;
+
+    }
+
+
+    function formatDate(
+        date
+    ) {
+
+        if (!date) {
+
+            return "—";
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SUMMARY
+    ====================================================== */
+
+    function loadSummary(
+        records
+    ) {
+
+        let present = 0;
+
+        let absent = 0;
+
+        let late = 0;
+
+
+        records.forEach(
+            record => {
+
+                const status =
+                    getStatus(
+                        record
+                    );
+
+
+                if (
+                    status === "Present"
+                ) {
+
+                    present++;
+
+                } else if (
+                    status === "Absent"
+                ) {
+
+                    absent++;
+
+                } else if (
+                    status === "Late"
+                ) {
+
+                    late++;
+
+                }
+
+            }
+        );
+
+
+        const total =
+            present +
+            absent +
+            late;
+
+
+        const percentage =
+            total
+                ? (
+                    present /
+                    total *
+                    100
+                ).toFixed(1)
+                : "0";
+
+
+        setText(
+            "overallPercentage",
+            `${percentage}%`
+        );
+
+
+        setText(
+            "presentDays",
+            present
+        );
+
+
+        setText(
+            "absentDays",
+            absent
+        );
+
+
+        setText(
+            "lateDays",
+            late
+        );
+
+
+        setText(
+            "overallDescription",
+            total
+                ? `${total} attendance records`
+                : "No records available"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MONTH FILTER
+    ====================================================== */
+
+    function loadMonthFilter(
+        records
+    ) {
+
+        const select =
+            document.getElementById(
+                "monthFilter"
+            );
+
+
+        if (!select) {
+
+            return;
+
+        }
+
+
+        const months =
+            new Map();
+
+
+        records.forEach(
+            record => {
+
+                const date =
+                    getRecordDate(
+                        record
+                    );
+
+
+                if (!date) {
+
+                    return;
+
+                }
+
+
+                const key =
+                    `${date.getFullYear()}-${String(
+                        date.getMonth() + 1
+                    ).padStart(2, "0")}`;
+
+
+                const label =
+                    date.toLocaleDateString(
+                        "en-IN",
+                        {
+                            month: "long",
+                            year: "numeric"
+                        }
+                    );
+
+
+                months.set(
+                    key,
+                    label
+                );
+
+            }
+        );
+
+
+        months.forEach(
+            (label, key) => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    key;
+
+
+                option.textContent =
+                    label;
+
+
+                select.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+        select.addEventListener(
+            "change",
+            function() {
+
+                renderHistory(
+                    records
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       HISTORY TABLE
+    ====================================================== */
+
+    function renderHistory(
+        allRecords
+    ) {
+
+        const tbody =
+            document.getElementById(
+                "attendanceTableBody"
+            );
+
+
+        const filter =
+            document.getElementById(
+                "monthFilter"
+            );
+
+
+        if (!tbody) {
+
+            return;
+
+        }
+
+
+        const selectedMonth =
+            filter
+                ? filter.value
+                : "all";
+
+
+        let records =
+            allRecords.slice();
+
+
+        if (
+            selectedMonth !==
+            "all"
+        ) {
+
+            records =
+                records.filter(
+                    record => {
+
+                        const date =
+                            getRecordDate(
+                                record
+                            );
+
+
+                        if (!date) {
+
+                            return false;
+
+                        }
+
+
+                        const key =
+                            `${date.getFullYear()}-${String(
+                                date.getMonth() + 1
+                            ).padStart(2, "0")}`;
+
+
+                        return (
+                            key ===
+                            selectedMonth
+                        );
+
+                    }
+                );
+
+        }
+
+
+        records.sort(
+            (a, b) => {
+
+                const dateA =
+                    getRecordDate(a);
+
+
+                const dateB =
+                    getRecordDate(b);
+
+
+                if (
+                    !dateA &&
+                    !dateB
+                ) {
+
+                    return 0;
+
+                }
+
+
+                if (!dateA) {
+
+                    return 1;
+
+                }
+
+
+                if (!dateB) {
+
+                    return -1;
+
+                }
+
+
+                return (
+                    dateB -
+                    dateA
+                );
+
+            }
+        );
+
+
+        tbody.innerHTML = "";
+
+
+        if (
+            !records.length
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="4">
+
+                        <div class="empty-state">
+                            No attendance records available.
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        records.forEach(
+            record => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const date =
+                    getRecordDate(
+                        record
+                    );
+
+
+                const subject =
+                    record.subject ||
+                    record.subjectName ||
+                    record.course ||
+                    "General";
+
+
+                const status =
+                    getStatus(
+                        record
+                    );
+
+
+                const remarks =
+                    record.remarks ||
+                    record.remark ||
+                    record.note ||
+                    "—";
+
+
+                const statusClass =
+                    status.toLowerCase();
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${formatDate(date)}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(subject)}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="attendance-status ${escapeHtml(
+                                statusClass
+                            )}"
+                        >
+                            ${escapeHtml(status)}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ${escapeHtml(remarks)}
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MONTHLY OVERVIEW
+    ====================================================== */
+
+    function renderMonthlyOverview(
+        records
+    ) {
+
+        const container =
+            document.getElementById(
+                "monthlyOverview"
+            );
+
+
+        if (!container) {
+
+            return;
+
+        }
+
+
+        const monthData =
+            new Map();
+
+
+        records.forEach(
+            record => {
+
+                const date =
+                    getRecordDate(
+                        record
+                    );
+
+
+                if (!date) {
+
+                    return;
+
+                }
+
+
+                const key =
+                    `${date.getFullYear()}-${date.getMonth()}`;
+
+
+                if (
+                    !monthData.has(key)
+                ) {
+
+                    monthData.set(
+                        key,
+                        {
+                            date,
+                            present: 0,
+                            total: 0
+                        }
+                    );
+
+                }
+
+
+                const data =
+                    monthData.get(
+                        key
+                    );
+
+
+                const status =
+                    getStatus(
+                        record
+                    );
+
+
+                if (
+                    status === "Present" ||
+                    status === "Absent" ||
+                    status === "Late"
+                ) {
+
+                    data.total++;
+
+                }
+
+
+                if (
+                    status === "Present"
+                ) {
+
+                    data.present++;
+
+                }
+
+            }
+        );
+
+
+        const months =
+            Array.from(
+                monthData.values()
+            )
+            .sort(
+                (a, b) =>
+                    b.date - a.date
+            )
+            .slice(
+                0,
+                6
+            );
+
+
+        container.innerHTML = "";
+
+
+        if (
+            !months.length
+        ) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+                    No monthly attendance data available.
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        months.forEach(
+            data => {
+
+                const percentage =
+                    data.total
+                        ? (
+                            data.present /
+                            data.total *
+                            100
+                        ).toFixed(1)
+                        : "0";
+
+
+                const monthName =
+                    data.date.toLocaleDateString(
+                        "en-IN",
+                        {
+                            month: "short",
+                            year: "numeric"
+                        }
+                    );
+
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "month-item";
+
+
+                item.innerHTML = `
+
+                    <div class="month-item-top">
+
+                        <span class="month-name">
+                            ${escapeHtml(monthName)}
+                        </span>
+
+                        <span class="month-percentage">
+                            ${escapeHtml(percentage)}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="month-bar">
+
+                        <div
+                            class="month-bar-fill"
+                            style="width:${Math.min(
+                                Number(percentage),
+                                100
+                            )}%"
+                        ></div>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(
+                    item
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ?? ""
+        )
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    const logoutButton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener(
+            "click",
+            logoutUser
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const menuButton =
+        document.getElementById(
+            "menuButton"
+        );
+
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+
+    if (
+        menuButton &&
+        sidebar
+    ) {
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+                sidebar.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    const attendanceRecords =
+        getStudentAttendance();
+
+
+    loadHeader();
+
+    loadSummary(
+        attendanceRecords
+    );
+
+    loadMonthFilter(
+        attendanceRecords
+    );
+
+    renderHistory(
+        attendanceRecords
+    );
+
+    renderMonthlyOverview(
+        attendanceRecords
+    );
+
+</script>
+
+
+</body>
+
+</html>

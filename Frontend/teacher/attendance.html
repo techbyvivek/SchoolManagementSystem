@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduSphere | Attendance</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+    <style>
+
+        .teacher-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           CONTROLS
+        ====================================================== */
+
+        .control-card {
+            padding: 18px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-bottom: 16px;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1.3fr;
+            gap: 11px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .control-group select,
+        .control-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 8px;
+        }
+
+        .control-group select:focus,
+        .control-group input:focus {
+            border-color: var(--primary);
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+
+        .summary-card {
+            padding: 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .summary-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .summary-number {
+            display: block;
+            margin-top: 7px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           ATTENDANCE CARD
+        ====================================================== */
+
+        .attendance-card {
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .card-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ====================================================== */
+
+        .attendance-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .action-button:hover {
+            border-color: var(--primary);
+        }
+
+        .action-button.primary {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ====================================================== */
+
+        .search-row {
+            margin-bottom: 14px;
+        }
+
+        .student-search {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 8px;
+        }
+
+        .student-search:focus {
+            border-color: var(--primary);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th {
+            padding: 11px 10px;
+            background: #f8fafc;
+            text-align: left;
+            color: var(--text-secondary);
+            font-size: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .attendance-table td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #eef0f4;
+            font-size: 7px;
+        }
+
+        .attendance-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+
+        /* =====================================================
+           STUDENT
+        ====================================================== */
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .student-avatar {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .student-name {
+            display: block;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .student-id {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+
+        /* =====================================================
+           STATUS BUTTONS
+        ====================================================== */
+
+        .status-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .status-button {
+            padding: 6px 9px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: white;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 6px;
+            font-weight: 800;
+        }
+
+        .status-button:hover {
+            border-color: var(--primary);
+        }
+
+        .status-button.selected-present {
+            background: #f0fdf4;
+            border-color: #22c55e;
+            color: #15803d;
+        }
+
+        .status-button.selected-absent {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+
+        .status-button.selected-late {
+            background: #fffbeb;
+            border-color: #f59e0b;
+            color: #b45309;
+        }
+
+
+        /* =====================================================
+           SAVE AREA
+        ====================================================== */
+
+        .save-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #eef0f4;
+        }
+
+        .save-message {
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .save-button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .save-button:hover {
+            opacity: .92;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+            padding: 35px 15px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ====================================================== */
+
+        .message {
+            display: none;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1050px) {
+
+            .control-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .teacher-page {
+                padding: 18px 14px 30px;
+            }
+
+            .control-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .save-area {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    Teacher Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="profile.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                My Profile
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="students.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                My Students
+
+            </a>
+
+
+            <a href="attendance.html" class="nav-link active">
+
+                <span class="nav-icon">✓</span>
+
+                Attendance
+
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+
+                <span class="nav-icon">▱</span>
+
+                Homework
+
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+
+                <span class="nav-icon">▥</span>
+
+                Results
+
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+
+                <span class="nav-icon">◷</span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a href="library.html" class="nav-link">
+
+                <span class="nav-icon">▤</span>
+
+                My Library
+
+            </a>
+
+
+            <a href="salary.html" class="nav-link">
+
+                <span class="nav-icon">₹</span>
+
+                My Salary
+
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+
+                <span class="nav-icon">♢</span>
+
+                Notices
+
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    TC
+                </div>
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarTeacherName">
+                        Teacher
+                    </strong>
+
+                    <span>
+                        Teacher
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Attendance
+                    </h1>
+
+                    <span>
+                        Record and manage student attendance
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-profile">
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        TC
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarTeacherName">
+                            Teacher
+                        </strong>
+
+                        <span id="topbarTeacherSubject">
+                            Teacher
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="teacher-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    Mark Attendance
+                </h2>
+
+                <p>
+                    Select a class and date to record attendance.
+                </p>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="message"
+                class="message"
+            ></div>
+
+
+
+            <!-- =================================================
+                 CONTROLS
+            ================================================== -->
+
+            <div class="control-card">
+
+                <div class="control-grid">
+
+
+                    <div class="control-group">
+
+                        <label for="classSelect">
+                            Class
+                        </label>
+
+                        <select id="classSelect">
+
+                            <option value="">
+                                Select Class
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="control-group">
+
+                        <label for="sectionSelect">
+                            Section
+                        </label>
+
+                        <select id="sectionSelect">
+
+                            <option value="">
+                                Select Section
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="control-group">
+
+                        <label for="attendanceDate">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="attendanceDate"
+                        >
+
+                    </div>
+
+
+                    <div class="control-group">
+
+                        <label for="attendanceSearch">
+                            Search Student
+                        </label>
+
+                        <input
+                            type="search"
+                            id="attendanceSearch"
+                            placeholder="Search student..."
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Total Students
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="totalCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Present
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="presentCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Absent
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="absentCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Late
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="lateCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ATTENDANCE TABLE
+            ================================================== -->
+
+            <div class="attendance-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Student Attendance
+                        </h3>
+
+                        <p>
+                            Mark attendance for the selected class.
+                        </p>
+
+                    </div>
+
+
+                    <div class="attendance-actions">
+
+                        <button
+                            type="button"
+                            class="action-button"
+                            id="markAllPresent"
+                        >
+                            Mark All Present
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="action-button"
+                            id="markAllAbsent"
+                        >
+                            Mark All Absent
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="table-wrapper">
+
+                    <table class="attendance-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Student
+                                </th>
+
+                                <th>
+                                    Class
+                                </th>
+
+                                <th>
+                                    Roll No.
+                                </th>
+
+                                <th>
+                                    Attendance
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="attendanceTableBody">
+
+                            <tr>
+
+                                <td colspan="4">
+
+                                    <div class="empty-state">
+                                        Select class and section first.
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <div class="save-area">
+
+                    <span
+                        class="save-message"
+                        id="saveMessage"
+                    >
+                        No changes to save.
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="save-button"
+                        id="saveAttendance"
+                    >
+                        Save Attendance
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   TEACHER → ATTENDANCE
+   ========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+   ========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "TEACHER"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STORAGE
+   ========================================================= */
+
+function readArray(keys) {
+
+    for (
+        const key of keys
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(key);
+
+
+            if (
+                !value
+            ) {
+
+                continue;
+
+            }
+
+
+            const data =
+                JSON.parse(value);
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "Storage read error:",
+                key
+            );
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+
+/* =========================================================
+   3. DATA
+   ========================================================= */
+
+const allStudents =
+    readArray([
+        "schoolStudents",
+        "students",
+        "studentData"
+    ]);
+
+
+const allAttendance =
+    readArray([
+        "attendance",
+        "attendanceData",
+        "schoolAttendance"
+    ]);
+
+
+const allTeachers =
+    readArray([
+        "schoolTeachers",
+        "teachers",
+        "teacherData"
+    ]);
+
+
+
+/* =========================================================
+   4. TEACHER ID
+   ========================================================= */
+
+function getTeacherId() {
+
+    return (
+        currentUser.teacherId ||
+        currentUser.teacher_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        null
+    );
+
+}
+
+
+const teacherId =
+    getTeacherId();
+
+
+
+/* =========================================================
+   5. TEACHER HEADER
+   ========================================================= */
+
+function findTeacher() {
+
+    if (
+        currentUser.teacher
+    ) {
+
+        return currentUser.teacher;
+
+    }
+
+
+    return (
+        allTeachers.find(
+            teacher => {
+
+                const id =
+                    teacher.teacherId ||
+                    teacher.teacher_id ||
+                    teacher.id;
+
+
+                return (
+                    String(id) ===
+                    String(teacherId)
+                );
+
+            }
+        ) ||
+        null
+    );
+
+}
+
+
+const teacher =
+    findTeacher();
+
+
+function getTeacherName() {
+
+    return (
+        teacher?.name ||
+        teacher?.fullName ||
+        `${teacher?.firstName || ""} ${teacher?.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Teacher"
+    );
+
+}
+
+
+function getInitials(name) {
+
+    return String(name)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word.charAt(0).toUpperCase()
+        )
+        .join("") ||
+        "TC";
+
+}
+
+
+function setText(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (
+        element
+    ) {
+
+        element.textContent =
+            value ?? "—";
+
+    }
+
+}
+
+
+const teacherName =
+    getTeacherName();
+
+
+const teacherInitials =
+    getInitials(
+        teacherName
+    );
+
+
+setText(
+    "sidebarTeacherName",
+    teacherName
+);
+
+
+setText(
+    "topbarTeacherName",
+    teacherName
+);
+
+
+setText(
+    "topbarTeacherSubject",
+    teacher?.subject ||
+    teacher?.department ||
+    "Teacher"
+);
+
+
+setText(
+    "sidebarAvatar",
+    teacherInitials
+);
+
+
+setText(
+    "topbarAvatar",
+    teacherInitials
+);
+
+
+
+/* =========================================================
+   6. CHECK STUDENT ASSIGNMENT
+   ========================================================= */
+
+function belongsToTeacher(
+    student
+) {
+
+    const assignedTeacherId =
+        student.teacherId ??
+        student.teacher_id ??
+        student.classTeacherId ??
+        student.class_teacher_id;
+
+
+    if (
+        assignedTeacherId !== undefined &&
+        assignedTeacherId !== null &&
+        assignedTeacherId !== ""
+    ) {
+
+        return (
+            String(
+                assignedTeacherId
+            ) ===
+            String(
+                teacherId
+            )
+        );
+
+    }
+
+
+    if (
+        student.teacher
+    ) {
+
+        const id =
+            student.teacher.teacherId ||
+            student.teacher.teacher_id ||
+            student.teacher.id;
+
+
+        if (
+            id
+        ) {
+
+            return (
+                String(id) ===
+                String(teacherId)
+            );
+
+        }
+
+    }
+
+
+    return false;
+
+}
+
+
+const myStudents =
+    allStudents.filter(
+        belongsToTeacher
+    );
+
+
+
+/* =========================================================
+   7. DOM
+   ========================================================= */
+
+const classSelect =
+    document.getElementById(
+        "classSelect"
+    );
+
+
+const sectionSelect =
+    document.getElementById(
+        "sectionSelect"
+    );
+
+
+const dateInput =
+    document.getElementById(
+        "attendanceDate"
+    );
+
+
+const searchInput =
+    document.getElementById(
+        "attendanceSearch"
+    );
+
+
+const tableBody =
+    document.getElementById(
+        "attendanceTableBody"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const saveMessage =
+    document.getElementById(
+        "saveMessage"
+    );
+
+
+
+/* =========================================================
+   8. DEFAULT DATE
+   ========================================================= */
+
+function getToday() {
+
+    const date =
+        new Date();
+
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+dateInput.value =
+    getToday();
+
+
+
+/* =========================================================
+   9. STUDENT HELPERS
+   ========================================================= */
+
+function getStudentId(
+    student
+) {
+
+    return (
+        student.studentId ||
+        student.student_id ||
+        student.id
+    );
+
+}
+
+
+function getStudentName(
+    student
+) {
+
+    return (
+        student.name ||
+        student.fullName ||
+        `${student.firstName || ""} ${student.lastName || ""}`.trim() ||
+        "Student"
+    );
+
+}
+
+
+function getClass(
+    student
+) {
+
+    return (
+        student.className ||
+        student.class ||
+        student.standard ||
+        student.grade ||
+        ""
+    );
+
+}
+
+
+function getSection(
+    student
+) {
+
+    return (
+        student.section ||
+        ""
+    );
+
+}
+
+
+function getRollNumber(
+    student
+) {
+
+    return (
+        student.rollNumber ||
+        student.roll_no ||
+        student.roll ||
+        "—"
+    );
+
+}
+
+
+
+/* =========================================================
+   10. LOAD CLASS FILTER
+   ========================================================= */
+
+function loadClasses() {
+
+    const classes =
+        [
+            ...new Set(
+                myStudents.map(
+                    student =>
+                        getClass(student)
+                )
+            )
+        ]
+        .filter(Boolean)
+        .sort();
+
+
+    classes.forEach(
+        className => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                className;
+
+
+            option.textContent =
+                `Class ${className}`;
+
+
+            classSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+loadClasses();
+
+
+
+/* =========================================================
+   11. LOAD SECTIONS
+   ========================================================= */
+
+function loadSections() {
+
+    const selectedClass =
+        classSelect.value;
+
+
+    sectionSelect.innerHTML = `
+
+        <option value="">
+            Select Section
+        </option>
+
+    `;
+
+
+    if (
+        !selectedClass
+    ) {
+
+        return;
+
+    }
+
+
+    const sections =
+        [
+            ...new Set(
+                myStudents
+                    .filter(
+                        student =>
+                            String(
+                                getClass(student)
+                            ) ===
+                            String(
+                                selectedClass
+                            )
+                    )
+                    .map(
+                        student =>
+                            getSection(student)
+                    )
+            )
+        ]
+        .filter(Boolean)
+        .sort();
+
+
+    sections.forEach(
+        section => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                section;
+
+
+            option.textContent =
+                `Section ${section}`;
+
+
+            sectionSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   12. ATTENDANCE KEY
+   ========================================================= */
+
+function attendanceKey(
+    studentId
+) {
+
+    return (
+        `${studentId}_${dateInput.value}`
+    );
+
+}
+
+
+
+/* =========================================================
+   13. GET EXISTING STATUS
+   ========================================================= */
+
+function getExistingStatus(
+    studentId
+) {
+
+    const record =
+        allAttendance.find(
+            item => {
+
+                const itemStudentId =
+                    item.studentId ||
+                    item.student_id ||
+                    item.student?.id;
+
+
+                const itemDate =
+                    item.date ||
+                    item.attendanceDate;
+
+
+                const itemTeacherId =
+                    item.teacherId ||
+                    item.teacher_id ||
+                    item.teacher?.id;
+
+
+                return (
+                    String(
+                        itemStudentId
+                    ) ===
+                    String(
+                        studentId
+                    )
+                    &&
+                    String(
+                        itemDate
+                    ) ===
+                    String(
+                        dateInput.value
+                    )
+                    &&
+                    String(
+                        itemTeacherId
+                    ) ===
+                    String(
+                        teacherId
+                    )
+                );
+
+            }
+        );
+
+
+    if (
+        record
+    ) {
+
+        return String(
+            record.status ||
+            record.attendanceStatus ||
+            ""
+        ).toLowerCase();
+
+    }
+
+
+    return "";
+
+}
+
+
+
+/* =========================================================
+   14. RENDER
+   ========================================================= */
+
+let visibleStudents = [];
+
+
+function renderStudents() {
+
+    const selectedClass =
+        classSelect.value;
+
+
+    const selectedSection =
+        sectionSelect.value;
+
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    if (
+        !selectedClass ||
+        !selectedSection
+    ) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="4">
+
+                    <div class="empty-state">
+                        Select class and section first.
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        updateSummary([]);
+
+
+        return;
+
+    }
+
+
+    visibleStudents =
+        myStudents.filter(
+            student => {
+
+                const matchesClass =
+                    String(
+                        getClass(student)
+                    ) ===
+                    String(
+                        selectedClass
+                    );
+
+
+                const matchesSection =
+                    String(
+                        getSection(student)
+                    ) ===
+                    String(
+                        selectedSection
+                    );
+
+
+                const name =
+                    getStudentName(
+                        student
+                    ).toLowerCase();
+
+
+                const id =
+                    String(
+                        getStudentId(student)
+                    ).toLowerCase();
+
+
+                const roll =
+                    String(
+                        getRollNumber(student)
+                    ).toLowerCase();
+
+
+                const matchesSearch =
+                    !search ||
+                    name.includes(search) ||
+                    id.includes(search) ||
+                    roll.includes(search);
+
+
+                return (
+                    matchesClass &&
+                    matchesSection &&
+                    matchesSearch
+                );
+
+            }
+        );
+
+
+    tableBody.innerHTML =
+        "";
+
+
+    if (
+        !visibleStudents.length
+    ) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="4">
+
+                    <div class="empty-state">
+                        No students found.
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        updateSummary([]);
+
+
+        return;
+
+    }
+
+
+    visibleStudents.forEach(
+        student => {
+
+            const studentId =
+                getStudentId(
+                    student
+                );
+
+
+            const name =
+                getStudentName(
+                    student
+                );
+
+
+            const status =
+                getExistingStatus(
+                    studentId
+                );
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.dataset.studentId =
+                studentId;
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <div class="student-info">
+
+                        <div class="student-avatar">
+
+                            ${getInitials(name)}
+
+                        </div>
+
+                        <div>
+
+                            <span class="student-name">
+
+                                ${escapeHtml(name)}
+
+                            </span>
+
+                            <span class="student-id">
+
+                                ID: ${escapeHtml(studentId)}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    Class ${escapeHtml(
+                        getClass(student)
+                    )}-${escapeHtml(
+                        getSection(student)
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        getRollNumber(student)
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <div class="status-buttons">
+
+                        <button
+                            type="button"
+                            class="status-button ${
+                                status === "present"
+                                    ? "selected-present"
+                                    : ""
+                            }"
+                            data-status="present"
+                            data-student="${escapeHtml(studentId)}"
+                        >
+                            Present
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="status-button ${
+                                status === "absent"
+                                    ? "selected-absent"
+                                    : ""
+                            }"
+                            data-status="absent"
+                            data-student="${escapeHtml(studentId)}"
+                        >
+                            Absent
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="status-button ${
+                                status === "late"
+                                    ? "selected-late"
+                                    : ""
+                            }"
+                            data-status="late"
+                            data-student="${escapeHtml(studentId)}"
+                        >
+                            Late
+                        </button>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            tableBody.appendChild(
+                row
+            );
+
+        }
+    );
+
+
+    attachStatusEvents();
+
+    updateSummary(
+        visibleStudents
+    );
+
+}
+
+
+
+/* =========================================================
+   15. ESCAPE HTML
+   ========================================================= */
+
+function escapeHtml(value) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+
+/* =========================================================
+   16. STATUS BUTTON EVENTS
+   ========================================================= */
+
+function attachStatusEvents() {
+
+    document
+        .querySelectorAll(
+            ".status-button"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const row =
+                            button.closest(
+                                "tr"
+                            );
+
+
+                        row
+                            .querySelectorAll(
+                                ".status-button"
+                            )
+                            .forEach(
+                                item => {
+
+                                    item.classList.remove(
+                                        "selected-present",
+                                        "selected-absent",
+                                        "selected-late"
+                                    );
+
+                                }
+                            );
+
+
+                        const status =
+                            button.dataset.status;
+
+
+                        if (
+                            status ===
+                            "present"
+                        ) {
+
+                            button.classList.add(
+                                "selected-present"
+                            );
+
+                        }
+                        else if (
+                            status ===
+                            "absent"
+                        ) {
+
+                            button.classList.add(
+                                "selected-absent"
+                            );
+
+                        }
+                        else {
+
+                            button.classList.add(
+                                "selected-late"
+                            );
+
+                        }
+
+
+                        saveMessage.textContent =
+                            "Unsaved attendance changes.";
+
+                        updateSummary(
+                            visibleStudents
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+}
+
+
+
+/* =========================================================
+   17. GET ROW STATUS
+   ========================================================= */
+
+function getRowStatus(
+    row
+) {
+
+    const selected =
+        row.querySelector(
+            ".selected-present, .selected-absent, .selected-late"
+        );
+
+
+    return selected
+        ? selected.dataset.status
+        : "";
+
+}
+
+
+
+/* =========================================================
+   18. SUMMARY
+   ========================================================= */
+
+function updateSummary(
+    students
+) {
+
+    let present =
+        0;
+
+    let absent =
+        0;
+
+    let late =
+        0;
+
+
+    students.forEach(
+        student => {
+
+            const row =
+                tableBody.querySelector(
+                    `tr[data-student-id="${CSS.escape(
+                        String(
+                            getStudentId(
+                                student
+                            )
+                        )
+                    )}"]`
+                );
+
+
+            if (
+                !row
+            ) {
+
+                return;
+
+            }
+
+
+            const status =
+                getRowStatus(
+                    row
+                );
+
+
+            if (
+                status ===
+                "present"
+            ) {
+
+                present++;
+
+            }
+            else if (
+                status ===
+                "absent"
+            ) {
+
+                absent++;
+
+            }
+            else if (
+                status ===
+                "late"
+            ) {
+
+                late++;
+
+            }
+
+        }
+    );
+
+
+    setText(
+        "totalCount",
+        students.length
+    );
+
+
+    setText(
+        "presentCount",
+        present
+    );
+
+
+    setText(
+        "absentCount",
+        absent
+    );
+
+
+    setText(
+        "lateCount",
+        late
+    );
+
+}
+
+
+
+/* =========================================================
+   19. MARK ALL
+   ========================================================= */
+
+function markAll(
+    status
+) {
+
+    document
+        .querySelectorAll(
+            "#attendanceTableBody tr"
+        )
+        .forEach(
+            row => {
+
+                const button =
+                    row.querySelector(
+                        `[data-status="${status}"]`
+                    );
+
+
+                if (
+                    button
+                ) {
+
+                    row
+                        .querySelectorAll(
+                            ".status-button"
+                        )
+                        .forEach(
+                            item => {
+
+                                item.classList.remove(
+                                    "selected-present",
+                                    "selected-absent",
+                                    "selected-late"
+                                );
+
+                            }
+                        );
+
+
+                    if (
+                        status ===
+                        "present"
+                    ) {
+
+                        button.classList.add(
+                            "selected-present"
+                        );
+
+                    }
+                    else if (
+                        status ===
+                        "absent"
+                    ) {
+
+                        button.classList.add(
+                            "selected-absent"
+                        );
+
+                    }
+                    else {
+
+                        button.classList.add(
+                            "selected-late"
+                        );
+
+                    }
+
+                }
+
+            }
+        );
+
+
+    saveMessage.textContent =
+        "Unsaved attendance changes.";
+
+
+    updateSummary(
+        visibleStudents
+    );
+
+}
+
+
+document
+    .getElementById(
+        "markAllPresent"
+    )
+    .addEventListener(
+        "click",
+        () =>
+            markAll("present")
+    );
+
+
+document
+    .getElementById(
+        "markAllAbsent"
+    )
+    .addEventListener(
+        "click",
+        () =>
+            markAll("absent")
+    );
+
+
+
+/* =========================================================
+   20. SAVE ATTENDANCE
+   ========================================================= */
+
+document
+    .getElementById(
+        "saveAttendance"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            if (
+                !classSelect.value ||
+                !sectionSelect.value
+            ) {
+
+                showMessage(
+                    "Please select class and section first.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            if (
+                !visibleStudents.length
+            ) {
+
+                showMessage(
+                    "There are no students to save.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            const records =
+                readArray([
+                    "attendance"
+                ]);
+
+
+            /*
+             * Keep the existing storage format.
+             * If attendance does not exist,
+             * create it.
+             */
+
+            let attendanceRecords =
+                records;
+
+
+            visibleStudents.forEach(
+                student => {
+
+                    const studentId =
+                        getStudentId(
+                            student
+                        );
+
+
+                    const row =
+                        tableBody.querySelector(
+                            `tr[data-student-id="${CSS.escape(
+                                String(
+                                    studentId
+                                )
+                            )}"]`
+                        );
+
+
+                    if (
+                        !row
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const status =
+                        getRowStatus(
+                            row
+                        );
+
+
+                    /*
+                     * Don't create a record
+                     * until teacher selects
+                     * a status.
+                     */
+
+                    if (
+                        !status
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const existingIndex =
+                        attendanceRecords.findIndex(
+                            record => {
+
+                                const recordStudentId =
+                                    record.studentId ||
+                                    record.student_id;
+
+
+                                const recordDate =
+                                    record.date ||
+                                    record.attendanceDate;
+
+
+                                const recordTeacherId =
+                                    record.teacherId ||
+                                    record.teacher_id;
+
+
+                                return (
+                                    String(
+                                        recordStudentId
+                                    ) ===
+                                    String(
+                                        studentId
+                                    )
+                                    &&
+                                    String(
+                                        recordDate
+                                    ) ===
+                                    String(
+                                        dateInput.value
+                                    )
+                                    &&
+                                    String(
+                                        recordTeacherId
+                                    ) ===
+                                    String(
+                                        teacherId
+                                    )
+                                );
+
+                            }
+                        );
+
+
+                    const newRecord = {
+
+                        studentId:
+                            studentId,
+
+                        teacherId:
+                            teacherId,
+
+                        date:
+                            dateInput.value,
+
+                        className:
+                            getClass(student),
+
+                        section:
+                            getSection(student),
+
+                        status:
+                            status
+
+                    };
+
+
+                    if (
+                        existingIndex >= 0
+                    ) {
+
+                        attendanceRecords[
+                            existingIndex
+                        ] =
+                            {
+                                ...attendanceRecords[
+                                    existingIndex
+                                ],
+                                ...newRecord
+                            };
+
+                    }
+                    else {
+
+                        attendanceRecords.push(
+                            newRecord
+                        );
+
+                    }
+
+                }
+            );
+
+
+            localStorage.setItem(
+                "attendance",
+                JSON.stringify(
+                    attendanceRecords
+                )
+            );
+
+
+            saveMessage.textContent =
+                "Attendance saved successfully.";
+
+
+            showMessage(
+                "Attendance has been saved successfully.",
+                "success"
+            );
+
+        });
+
+
+
+/* =========================================================
+   21. MESSAGE
+   ========================================================= */
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    message.className =
+        `message show ${type}`;
+
+
+    setTimeout(
+        function () {
+
+            message.classList.remove(
+                "show"
+            );
+
+        },
+        3000
+    );
+
+}
+
+
+
+/* =========================================================
+   22. FILTER EVENTS
+   ========================================================= */
+
+classSelect.addEventListener(
+    "change",
+    function () {
+
+        loadSections();
+
+        renderStudents();
+
+    }
+);
+
+
+sectionSelect.addEventListener(
+    "change",
+    function () {
+
+        renderStudents();
+
+    }
+);
+
+
+dateInput.addEventListener(
+    "change",
+    function () {
+
+        renderStudents();
+
+    }
+);
+
+
+searchInput.addEventListener(
+    "input",
+    function () {
+
+        renderStudents();
+
+    }
+);
+
+
+
+/* =========================================================
+   23. LOGOUT
+   ========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   24. MOBILE MENU
+   ========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   25. INITIALIZE
+   ========================================================= */
+
+renderStudents();
+
+</script>
+
+
+</body>
+
+</html>

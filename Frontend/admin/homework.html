@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Homework</title>
+
+    <link rel="stylesheet" href="../global.css">
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+            <a href="homework.html" class="nav-link active">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Homework
+                    </h1>
+
+                    <span>
+                        Monitor homework assigned by teachers
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="homework-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="homework-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        ACADEMIC MONITORING
+                    </p>
+
+                    <h2>
+                        Homework
+                    </h2>
+
+                    <p>
+                        View and monitor homework assigned by teachers.
+                    </p>
+
+                </div>
+
+
+                <div class="view-only-badge">
+                    👁 View Only
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="homework-stats">
+
+
+                <div class="homework-stat-card">
+
+                    <div class="stat-icon">
+                        ▱
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Homework
+                        </span>
+
+                        <strong id="totalHomework">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="homework-stat-card">
+
+                    <div class="stat-icon active-icon">
+                        ◷
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Active
+                        </span>
+
+                        <strong id="activeHomework">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="homework-stat-card">
+
+                    <div class="stat-icon completed-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Completed
+                        </span>
+
+                        <strong id="completedHomework">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="homework-stat-card">
+
+                    <div class="stat-icon teacher-icon">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Teachers
+                        </span>
+
+                        <strong id="teacherCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="homework-stat-card">
+
+                    <div class="stat-icon class-icon">
+                        ▦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Classes
+                        </span>
+
+                        <strong id="classCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 INFORMATION
+            ================================================== -->
+
+            <div class="info-banner">
+
+                <div class="info-symbol">
+                    i
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator View
+                    </strong>
+
+                    <p>
+                        Homework is created and managed by teachers.
+                        Administrators can only monitor and view homework.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FILTERS
+            ================================================== -->
+
+            <div class="filter-card">
+
+                <div class="filter-header">
+
+                    <div class="filter-icon">
+                        ⚙
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Homework Filters
+                        </strong>
+
+                        <span>
+                            Filter homework by class, subject or teacher.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-grid">
+
+
+                    <!-- CLASS -->
+
+                    <div class="filter-field">
+
+                        <label for="classFilter">
+                            Class
+                        </label>
+
+                        <select id="classFilter">
+
+                            <option value="">
+                                All Classes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="filter-field">
+
+                        <label for="subjectFilter">
+                            Subject
+                        </label>
+
+                        <select id="subjectFilter">
+
+                            <option value="">
+                                All Subjects
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TEACHER -->
+
+                    <div class="filter-field">
+
+                        <label for="teacherFilter">
+                            Teacher
+                        </label>
+
+                        <select id="teacherFilter">
+
+                            <option value="">
+                                All Teachers
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="filter-field">
+
+                        <label for="statusFilter">
+                            Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Completed">
+                                Completed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="filter-field search-field">
+
+                        <label for="searchInput">
+                            Search
+                        </label>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search homework..."
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HOMEWORK TABLE
+            ================================================== -->
+
+            <div class="homework-table-card">
+
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>
+                            Assigned Homework
+                        </h3>
+
+                        <p id="homeworkCount">
+                            Showing all homework
+                        </p>
+
+                    </div>
+
+
+                    <span class="monitor-badge">
+                        Teacher Managed
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="homework-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Homework
+                                </th>
+
+                                <th>
+                                    Subject
+                                </th>
+
+                                <th>
+                                    Class
+                                </th>
+
+                                <th>
+                                    Teacher
+                                </th>
+
+                                <th>
+                                    Assigned Date
+                                </th>
+
+                                <th>
+                                    Due Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="homeworkTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    class="empty-homework"
+                    id="emptyHomework"
+                    style="display:none;"
+                >
+
+                    <div>
+                        ▱
+                    </div>
+
+                    <h3>
+                        No homework found
+                    </h3>
+
+                    <p>
+                        There is no homework matching your filters.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    .homework-page {
+
+        max-width: 1500px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .homework-heading {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-end;
+
+        gap: 20px;
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .homework-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .homework-heading p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 5px;
+
+    }
+
+
+    .view-only-badge {
+
+        padding: 8px 12px;
+
+        border-radius: 7px;
+
+        background: #eff6ff;
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        white-space: nowrap;
+
+    }
+
+
+
+    /* =====================================================
+       STATISTICS
+    ====================================================== */
+
+    .homework-stats {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(5, 1fr);
+
+        gap: 12px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .homework-stat-card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+    }
+
+
+    .stat-icon {
+
+        width: 39px;
+
+        height: 39px;
+
+        border-radius: 10px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .active-icon {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .completed-icon {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .teacher-icon {
+
+        background: #f5f3ff;
+
+        color: #7c3aed;
+
+    }
+
+
+    .class-icon {
+
+        background: #f0fdfa;
+
+        color: #0f766e;
+
+    }
+
+
+    .homework-stat-card span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .homework-stat-card strong {
+
+        display: block;
+
+        font-size: 19px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       INFO
+    ====================================================== */
+
+    .info-banner {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 13px 15px;
+
+        margin-bottom: 15px;
+
+        border: 1px solid #dbeafe;
+
+        border-radius: 10px;
+
+        background: #eff6ff;
+
+    }
+
+
+    .info-symbol {
+
+        width: 25px;
+
+        height: 25px;
+
+        border-radius: 50%;
+
+        background: var(--primary);
+
+        color: white;
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .info-banner strong {
+
+        display: block;
+
+        color: #1e40af;
+
+        font-size: 9px;
+
+    }
+
+
+    .info-banner p {
+
+        color: #475569;
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+        line-height: 1.5;
+
+    }
+
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    .filter-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 17px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .filter-header {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .filter-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 13px;
+
+    }
+
+
+    .filter-header strong {
+
+        display: block;
+
+        font-size: 11px;
+
+    }
+
+
+    .filter-header span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .filter-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(5, 1fr);
+
+        gap: 10px;
+
+    }
+
+
+    .filter-field label {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .filter-field input,
+
+    .filter-field select {
+
+        width: 100%;
+
+        padding: 10px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 10px;
+
+        outline: none;
+
+    }
+
+
+    .filter-field input:focus,
+
+    .filter-field select:focus {
+
+        border-color: var(--primary);
+
+    }
+
+
+
+    /* =====================================================
+       TABLE
+    ====================================================== */
+
+    .homework-table-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        overflow: hidden;
+
+    }
+
+
+    .table-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding: 17px 18px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .table-heading h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .table-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .monitor-badge {
+
+        padding: 6px 9px;
+
+        border-radius: 6px;
+
+        background: #f1f5f9;
+
+        color: #475569;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+    }
+
+
+    .table-wrapper {
+
+        overflow-x: auto;
+
+    }
+
+
+    .homework-table {
+
+        width: 100%;
+
+        min-width: 1050px;
+
+        border-collapse: collapse;
+
+    }
+
+
+    .homework-table th {
+
+        padding: 11px 14px;
+
+        background: #fafbfc;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        text-align: left;
+
+        text-transform: uppercase;
+
+        letter-spacing: .4px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .homework-table td {
+
+        padding: 12px 14px;
+
+        border-bottom: 1px solid #eef0f4;
+
+        font-size: 9px;
+
+    }
+
+
+    .homework-table tbody tr:hover {
+
+        background: #fafcff;
+
+    }
+
+
+    .homework-table tr:last-child td {
+
+        border-bottom: 0;
+
+    }
+
+
+
+    /* =====================================================
+       HOMEWORK CELL
+    ====================================================== */
+
+    .homework-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        min-width: 190px;
+
+    }
+
+
+    .homework-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 11px;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .homework-cell strong {
+
+        display: block;
+
+        font-size: 9px;
+
+    }
+
+
+    .homework-cell span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+        margin-top: 2px;
+
+    }
+
+
+
+    /* =====================================================
+       STATUS
+    ====================================================== */
+
+    .homework-status {
+
+        display: inline-block;
+
+        padding: 5px 8px;
+
+        border-radius: 5px;
+
+        font-size: 7px;
+
+        font-weight: 800;
+
+    }
+
+
+    .homework-status.active {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .homework-status.completed {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+
+    /* =====================================================
+       VIEW BUTTON
+    ====================================================== */
+
+    .view-homework-button {
+
+        border: 1px solid var(--border);
+
+        background: white;
+
+        color: var(--text);
+
+        border-radius: 6px;
+
+        padding: 6px 10px;
+
+        font-family: inherit;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .view-homework-button:hover {
+
+        color: var(--primary);
+
+        border-color: var(--primary);
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY
+    ====================================================== */
+
+    .empty-homework {
+
+        text-align: center;
+
+        padding: 55px 20px;
+
+    }
+
+
+    .empty-homework > div {
+
+        width: 50px;
+
+        height: 50px;
+
+        margin: auto;
+
+        border-radius: 13px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 18px;
+
+    }
+
+
+    .empty-homework h3 {
+
+        margin-top: 12px;
+
+        font-size: 14px;
+
+    }
+
+
+    .empty-homework p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 4px;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 1150px) {
+
+        .homework-stats {
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+        }
+
+
+        .filter-grid {
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .homework-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .homework-heading {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+        }
+
+
+        .homework-stats {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .filter-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+
+    @media (max-width: 450px) {
+
+        .homework-stats {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       DEMO HOMEWORK
+    ====================================================== */
+
+    const demoHomework = [
+
+        {
+            id: "hw1",
+
+            title: "Exercise 5.2 Questions 1-10",
+
+            description:
+                "Complete questions 1 to 10 from Exercise 5.2.",
+
+            subject: "Mathematics",
+
+            className: "10-A",
+
+            teacher: "Raj Sharma",
+
+            assignedDate: "26 Aug 2026",
+
+            dueDate: "30 Aug 2026",
+
+            status: "Active"
+
+        },
+
+
+        {
+            id: "hw2",
+
+            title: "Chapter 4 Questions",
+
+            description:
+                "Answer the questions given from Chapter 4.",
+
+            subject: "Science",
+
+            className: "10-B",
+
+            teacher: "Priya Verma",
+
+            assignedDate: "25 Aug 2026",
+
+            dueDate: "31 Aug 2026",
+
+            status: "Active"
+
+        },
+
+
+        {
+            id: "hw3",
+
+            title: "English Essay Writing",
+
+            description:
+                "Write an essay on the importance of education.",
+
+            subject: "English",
+
+            className: "9-A",
+
+            teacher: "Amit Jain",
+
+            assignedDate: "22 Aug 2026",
+
+            dueDate: "27 Aug 2026",
+
+            status: "Completed"
+
+        },
+
+
+        {
+            id: "hw4",
+
+            title: "Computer Networks Assignment",
+
+            description:
+                "Prepare notes on LAN, MAN and WAN.",
+
+            subject: "Computer Science",
+
+            className: "12-A",
+
+            teacher: "Neha Singh",
+
+            assignedDate: "27 Aug 2026",
+
+            dueDate: "03 Sep 2026",
+
+            status: "Active"
+
+        },
+
+
+        {
+            id: "hw5",
+
+            title: "Social Science Map Work",
+
+            description:
+                "Complete the assigned map work.",
+
+            subject: "Social Science",
+
+            className: "10-A",
+
+            teacher: "Raj Sharma",
+
+            assignedDate: "20 Aug 2026",
+
+            dueDate: "25 Aug 2026",
+
+            status: "Completed"
+
+        },
+
+
+        {
+            id: "hw6",
+
+            title: "Physics Numericals",
+
+            description:
+                "Solve the numerical problems from Chapter 3.",
+
+            subject: "Physics",
+
+            className: "11-A",
+
+            teacher: "Neha Singh",
+
+            assignedDate: "26 Aug 2026",
+
+            dueDate: "02 Sep 2026",
+
+            status: "Active"
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD TEACHER DATA
+    ====================================================== */
+
+    const savedHomework =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolHomework"
+            ) || "[]"
+        );
+
+
+    const homework = [
+
+        ...demoHomework,
+
+        ...savedHomework
+
+    ];
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const classFilter =
+        document.getElementById(
+            "classFilter"
+        );
+
+
+    const subjectFilter =
+        document.getElementById(
+            "subjectFilter"
+        );
+
+
+    const teacherFilter =
+        document.getElementById(
+            "teacherFilter"
+        );
+
+
+    const statusFilter =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const tableBody =
+        document.getElementById(
+            "homeworkTableBody"
+        );
+
+
+    const emptyHomework =
+        document.getElementById(
+            "emptyHomework"
+        );
+
+
+
+    /* =====================================================
+       LOAD FILTER OPTIONS
+    ====================================================== */
+
+    const classNames = [
+        ...new Set(
+            homework.map(
+                item =>
+                    item.className
+            )
+        )
+    ];
+
+
+    const subjects = [
+        ...new Set(
+            homework.map(
+                item =>
+                    item.subject
+            )
+        )
+    ];
+
+
+    const teachers = [
+        ...new Set(
+            homework.map(
+                item =>
+                    item.teacher
+            )
+        )
+    ];
+
+
+
+    classNames.forEach(
+        className => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                className;
+
+            option.textContent =
+                className;
+
+            classFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    subjects.forEach(
+        subject => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                subject;
+
+            option.textContent =
+                subject;
+
+            subjectFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    teachers.forEach(
+        teacher => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                teacher;
+
+            option.textContent =
+                teacher;
+
+            teacherFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    function getFilteredHomework() {
+
+        return homework.filter(
+            item => {
+
+                if (
+                    classFilter.value &&
+                    item.className !==
+                    classFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    subjectFilter.value &&
+                    item.subject !==
+                    subjectFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    teacherFilter.value &&
+                    item.teacher !==
+                    teacherFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    statusFilter.value &&
+                    item.status !==
+                    statusFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    searchInput.value.trim()
+                ) {
+
+                    const search =
+                        searchInput.value
+                            .trim()
+                            .toLowerCase();
+
+
+                    const searchableText =
+
+                        `${item.title}
+                         ${item.description}
+                         ${item.subject}
+                         ${item.className}
+                         ${item.teacher}`
+                            .toLowerCase();
+
+
+                    if (
+                        !searchableText.includes(
+                            search
+                        )
+                    ) {
+
+                        return false;
+
+                    }
+
+                }
+
+
+                return true;
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER HOMEWORK
+    ====================================================== */
+
+    function renderHomework() {
+
+        const filtered =
+            getFilteredHomework();
+
+
+        tableBody.innerHTML = "";
+
+
+        if (
+            filtered.length === 0
+        ) {
+
+            emptyHomework.style.display =
+                "block";
+
+        } else {
+
+            emptyHomework.style.display =
+                "none";
+
+        }
+
+
+        filtered.forEach(
+            item => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="homework-cell">
+
+                            <div class="homework-icon">
+                                ▱
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    ${item.title}
+                                </strong>
+
+                                <span>
+                                    ${item.description}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        ${item.subject}
+                    </td>
+
+
+                    <td>
+                        ${item.className}
+                    </td>
+
+
+                    <td>
+                        ${item.teacher}
+                    </td>
+
+
+                    <td>
+                        ${item.assignedDate}
+                    </td>
+
+
+                    <td>
+                        ${item.dueDate}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="homework-status
+                            ${item.status.toLowerCase()}"
+                        >
+                            ${item.status}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <button
+                            type="button"
+                            class="view-homework-button"
+                            data-id="${item.id}"
+                        >
+                            View
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "homeworkCount"
+        ).textContent =
+
+            `${filtered.length} homework item${filtered.length === 1 ? "" : "s"} found`;
+
+
+        updateStatistics();
+
+        addViewEvents();
+
+    }
+
+
+
+    /* =====================================================
+       STATISTICS
+    ====================================================== */
+
+    function updateStatistics() {
+
+        const active =
+            homework.filter(
+                item =>
+                    item.status ===
+                    "Active"
+            ).length;
+
+
+        const completed =
+            homework.filter(
+                item =>
+                    item.status ===
+                    "Completed"
+            ).length;
+
+
+        const teacherCount =
+            new Set(
+                homework.map(
+                    item =>
+                        item.teacher
+                )
+            ).size;
+
+
+        const classCount =
+            new Set(
+                homework.map(
+                    item =>
+                        item.className
+                )
+            ).size;
+
+
+        document.getElementById(
+            "totalHomework"
+        ).textContent =
+            homework.length;
+
+
+        document.getElementById(
+            "activeHomework"
+        ).textContent =
+            active;
+
+
+        document.getElementById(
+            "completedHomework"
+        ).textContent =
+            completed;
+
+
+        document.getElementById(
+            "teacherCount"
+        ).textContent =
+            teacherCount;
+
+
+        document.getElementById(
+            "classCount"
+        ).textContent =
+            classCount;
+
+    }
+
+
+
+    /* =====================================================
+       VIEW HOMEWORK
+    ====================================================== */
+
+    function addViewEvents() {
+
+        document
+            .querySelectorAll(
+                ".view-homework-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const homeworkId =
+                                this.dataset.id;
+
+
+                            sessionStorage.setItem(
+                                "selectedHomeworkId",
+                                homeworkId
+                            );
+
+
+                            window.location.href =
+                                "homework-details.html";
+
+                        }
+                    );
+
+                }
+            );
+
+    }
+
+
+
+    /* =====================================================
+       FILTER EVENTS
+    ====================================================== */
+
+    classFilter.addEventListener(
+        "change",
+        renderHomework
+    );
+
+
+    subjectFilter.addEventListener(
+        "change",
+        renderHomework
+    );
+
+
+    teacherFilter.addEventListener(
+        "change",
+        renderHomework
+    );
+
+
+    statusFilter.addEventListener(
+        "change",
+        renderHomework
+    );
+
+
+    searchInput.addEventListener(
+        "input",
+        renderHomework
+    );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    renderHomework();
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduSphere | Teacher Profile</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+    <style>
+
+        .teacher-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-bottom: 16px;
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .profile-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .profile-header p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+        .profile-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #f0fdf4;
+            color: #15803d;
+            font-size: 6px;
+            font-weight: 800;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .profile-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .card-heading {
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .card-heading h3 {
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .card-heading p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .info-item {
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .info-item span {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+
+        .info-item strong {
+            display: block;
+            margin-top: 5px;
+            color: var(--text);
+            font-size: 8px;
+            word-break: break-word;
+        }
+
+        .readonly-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .readonly-note-icon {
+            font-size: 11px;
+        }
+
+        .readonly-note strong {
+            display: block;
+            font-size: 8px;
+        }
+
+        .readonly-note p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+            line-height: 1.5;
+        }
+
+        .class-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .class-item {
+            padding: 13px;
+            border: 1px solid #eef0f4;
+            border-radius: 9px;
+        }
+
+        .class-item strong {
+            display: block;
+            font-size: 8px;
+        }
+
+        .class-item span {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+        .empty-state {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 7px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 850px) {
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card.full-width {
+                grid-column: auto;
+            }
+
+            .class-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .teacher-page {
+                padding: 18px 14px 30px;
+            }
+
+            .profile-header {
+                align-items: flex-start;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .class-list {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    Teacher Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="profile.html" class="nav-link active">
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="students.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Students
+
+            </a>
+
+
+            <a href="attendance.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a href="library.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                My Library
+
+            </a>
+
+
+            <a href="salary.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                My Salary
+
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    TC
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarTeacherName">
+                        Teacher
+                    </strong>
+
+                    <span>
+                        Teacher
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        My Profile
+                    </h1>
+
+                    <span>
+                        View your professional information
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-profile">
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        TC
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarTeacherName">
+                            Teacher
+                        </strong>
+
+                        <span id="topbarTeacherSubject">
+                            Teacher
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PROFILE PAGE
+        ====================================================== -->
+
+        <section class="teacher-page">
+
+
+            <!-- PROFILE HEADER -->
+
+            <div class="profile-header">
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    TC
+                </div>
+
+
+                <div>
+
+                    <h2 id="profileName">
+                        Teacher
+                    </h2>
+
+                    <p id="profileDesignation">
+                        Teacher
+                    </p>
+
+                    <span
+                        class="profile-status"
+                        id="profileStatus"
+                    >
+                        Active
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-grid">
+
+
+                <!-- =================================================
+                     PERSONAL INFORMATION
+                ================================================== -->
+
+                <div class="profile-card">
+
+                    <div class="card-heading">
+
+                        <h3>
+                            Personal Information
+                        </h3>
+
+                        <p>
+                            Your registered personal details
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-grid">
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Full Name
+                            </span>
+
+                            <strong id="fullName">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Teacher ID
+                            </span>
+
+                            <strong id="teacherId">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Email
+                            </span>
+
+                            <strong id="email">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Phone
+                            </span>
+
+                            <strong id="phone">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Gender
+                            </span>
+
+                            <strong id="gender">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Date of Birth
+                            </span>
+
+                            <strong id="dateOfBirth">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROFESSIONAL INFORMATION
+                ================================================== -->
+
+                <div class="profile-card">
+
+                    <div class="card-heading">
+
+                        <h3>
+                            Professional Information
+                        </h3>
+
+                        <p>
+                            Your school employment details
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-grid">
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Subject
+                            </span>
+
+                            <strong id="subject">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Department
+                            </span>
+
+                            <strong id="department">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Qualification
+                            </span>
+
+                            <strong id="qualification">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Experience
+                            </span>
+
+                            <strong id="experience">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Joining Date
+                            </span>
+
+                            <strong id="joiningDate">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Employment Status
+                            </span>
+
+                            <strong id="employmentStatus">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ASSIGNED CLASSES
+                ================================================== -->
+
+                <div class="profile-card full-width">
+
+                    <div class="card-heading">
+
+                        <h3>
+                            Assigned Classes
+                        </h3>
+
+                        <p>
+                            Classes currently assigned to you
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="class-list"
+                        id="assignedClasses"
+                    >
+
+                        <div class="empty-state">
+                            No assigned classes available.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     READ ONLY NOTICE
+                ================================================== -->
+
+                <div class="profile-card full-width">
+
+                    <div class="readonly-note">
+
+                        <div class="readonly-note-icon">
+                            🔒
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Profile information is read-only
+                            </strong>
+
+                            <p>
+                                Your personal and professional information
+                                is maintained by the school administration.
+                                If any information is incorrect, please
+                                contact the administrator.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE TEACHER PROFILE
+   ========================================================= */
+
+
+/* =========================================================
+   AUTHENTICATION
+   ========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "TEACHER"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   STORAGE HELPERS
+   ========================================================= */
+
+function readStorage(key) {
+
+    try {
+
+        const data =
+            localStorage.getItem(key);
+
+        return data
+            ? JSON.parse(data)
+            : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+function getTeachers() {
+
+    const possibleKeys = [
+        "schoolTeachers",
+        "teachers",
+        "teacherData"
+    ];
+
+    for (
+        const key of possibleKeys
+    ) {
+
+        const data =
+            readStorage(key);
+
+        if (
+            Array.isArray(data) &&
+            data.length
+        ) {
+
+            return data;
+
+        }
+
+    }
+
+    return [];
+
+}
+
+
+function getTeacherId() {
+
+    return (
+        currentUser.teacherId ||
+        currentUser.teacher_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        null
+    );
+
+}
+
+
+function findTeacher() {
+
+    const teachers =
+        getTeachers();
+
+
+    const id =
+        getTeacherId();
+
+
+    if (
+        currentUser.teacher
+    ) {
+
+        return currentUser.teacher;
+
+    }
+
+
+    if (
+        id
+    ) {
+
+        const found =
+            teachers.find(
+                teacher => {
+
+                    const teacherId =
+                        teacher.teacherId ||
+                        teacher.teacher_id ||
+                        teacher.id;
+
+                    return (
+                        String(teacherId) ===
+                        String(id)
+                    );
+
+                }
+            );
+
+
+        if (
+            found
+        ) {
+
+            return found;
+
+        }
+
+    }
+
+
+    if (
+        currentUser.email
+    ) {
+
+        const found =
+            teachers.find(
+                teacher => {
+
+                    return (
+                        String(
+                            teacher.email ||
+                            ""
+                        ).toLowerCase()
+                        ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (
+            found
+        ) {
+
+            return found;
+
+        }
+
+    }
+
+
+    return null;
+
+}
+
+
+const teacher =
+    findTeacher();
+
+
+
+/* =========================================================
+   HELPER
+   ========================================================= */
+
+function setText(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (
+        element
+    ) {
+
+        element.textContent =
+            value ||
+            "—";
+
+    }
+
+}
+
+
+function getName() {
+
+    return (
+        teacher?.name ||
+        teacher?.fullName ||
+        `${teacher?.firstName || ""} ${teacher?.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Teacher"
+    );
+
+}
+
+
+function getInitials(
+    name
+) {
+
+    return String(
+        name
+    )
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("") ||
+        "TC";
+
+}
+
+
+
+/* =========================================================
+   LOAD PROFILE
+   ========================================================= */
+
+function loadProfile() {
+
+    const name =
+        getName();
+
+
+    const id =
+        teacher?.teacherId ||
+        teacher?.teacher_id ||
+        teacher?.id ||
+        getTeacherId();
+
+
+    const email =
+        teacher?.email ||
+        currentUser.email;
+
+
+    const phone =
+        teacher?.phone ||
+        teacher?.mobile ||
+        teacher?.contact;
+
+
+    const gender =
+        teacher?.gender;
+
+
+    const dateOfBirth =
+        teacher?.dateOfBirth ||
+        teacher?.dob;
+
+
+    const subject =
+        teacher?.subject ||
+        teacher?.subjectName;
+
+
+    const department =
+        teacher?.department ||
+        teacher?.departmentName;
+
+
+    const qualification =
+        teacher?.qualification ||
+        teacher?.degree;
+
+
+    const experience =
+        teacher?.experience;
+
+
+    const joiningDate =
+        teacher?.joiningDate ||
+        teacher?.joinDate;
+
+
+    const status =
+        teacher?.status ||
+        teacher?.employmentStatus ||
+        "Active";
+
+
+    const designation =
+        teacher?.designation ||
+        teacher?.roleTitle ||
+        "Teacher";
+
+
+    const avatar =
+        getInitials(name);
+
+
+
+    /* Header */
+
+    setText(
+        "sidebarTeacherName",
+        name
+    );
+
+
+    setText(
+        "topbarTeacherName",
+        name
+    );
+
+
+    setText(
+        "topbarTeacherSubject",
+        subject ||
+        designation
+    );
+
+
+    setText(
+        "profileName",
+        name
+    );
+
+
+    setText(
+        "profileDesignation",
+        designation
+    );
+
+
+    setText(
+        "profileStatus",
+        status
+    );
+
+
+    /* Avatar */
+
+    setText(
+        "sidebarAvatar",
+        avatar
+    );
+
+
+    setText(
+        "topbarAvatar",
+        avatar
+    );
+
+
+    setText(
+        "profileAvatar",
+        avatar
+    );
+
+
+    /* Personal */
+
+    setText(
+        "fullName",
+        name
+    );
+
+
+    setText(
+        "teacherId",
+        id
+    );
+
+
+    setText(
+        "email",
+        email
+    );
+
+
+    setText(
+        "phone",
+        phone
+    );
+
+
+    setText(
+        "gender",
+        gender
+    );
+
+
+    setText(
+        "dateOfBirth",
+        dateOfBirth
+    );
+
+
+    /* Professional */
+
+    setText(
+        "subject",
+        subject
+    );
+
+
+    setText(
+        "department",
+        department
+    );
+
+
+    setText(
+        "qualification",
+        qualification
+    );
+
+
+    setText(
+        "experience",
+        experience
+    );
+
+
+    setText(
+        "joiningDate",
+        joiningDate
+    );
+
+
+    setText(
+        "employmentStatus",
+        status
+    );
+
+}
+
+
+
+/* =========================================================
+   ASSIGNED CLASSES
+   ========================================================= */
+
+function loadAssignedClasses() {
+
+    const container =
+        document.getElementById(
+            "assignedClasses"
+        );
+
+
+    const teacherId =
+        getTeacherId();
+
+
+    const timetables =
+        [
+            ...readStorage("timetable"),
+            ...readStorage("timetableData"),
+            ...readStorage("schoolTimetable")
+        ];
+
+
+    const classes = [];
+
+
+    timetables.forEach(
+        item => {
+
+            const itemTeacherId =
+                item.teacherId ||
+                item.teacher_id ||
+                item.teacher?.id ||
+                item.teacher?.teacherId;
+
+
+            if (
+                teacherId &&
+                String(itemTeacherId) !==
+                String(teacherId)
+            ) {
+
+                return;
+
+            }
+
+
+            const className =
+                item.className ||
+                item.class ||
+                item.standard ||
+                item.grade;
+
+
+            const section =
+                item.section;
+
+
+            const subject =
+                item.subject ||
+                item.subjectName;
+
+
+            if (
+                className
+            ) {
+
+                const key =
+                    `${className}-${section || ""}-${subject || ""}`;
+
+
+                if (
+                    !classes.some(
+                        item =>
+                            item.key === key
+                    )
+                ) {
+
+                    classes.push({
+                        key,
+                        className,
+                        section,
+                        subject
+                    });
+
+                }
+
+            }
+
+        }
+    );
+
+
+    container.innerHTML = "";
+
+
+    if (
+        !classes.length
+    ) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+                No assigned classes available.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    classes.forEach(
+        item => {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "class-item";
+
+
+            div.innerHTML = `
+
+                <strong>
+                    Class ${item.className}${
+                        item.section
+                            ? "-" + item.section
+                            : ""
+                    }
+                </strong>
+
+                <span>
+                    ${item.subject || "Subject not specified"}
+                </span>
+
+            `;
+
+
+            container.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+const logoutButton =
+    document.getElementById(
+        "logoutButton"
+    );
+
+
+if (
+    logoutButton
+) {
+
+    logoutButton.addEventListener(
+        "click",
+        logoutUser
+    );
+
+}
+
+
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+loadProfile();
+
+loadAssignedClasses();
+
+</script>
+
+
+</body>
+
+</html>

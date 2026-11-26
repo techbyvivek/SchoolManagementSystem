@@ -1,0 +1,3525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Attendance Reports</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                Teachers
+
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+
+                <span class="nav-icon">▦</span>
+
+                Classes
+
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+
+                <span class="nav-icon">▤</span>
+
+                Subjects
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link active">
+
+                <span class="nav-icon">✓</span>
+
+                Attendance
+
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+
+                <span class="nav-icon">▥</span>
+
+                Results
+
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+
+                <span class="nav-icon">▱</span>
+
+                Homework
+
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+
+                <span class="nav-icon">◷</span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+
+                <span class="nav-icon">₹</span>
+
+                Fees
+
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+
+                <span class="nav-icon">♢</span>
+
+                Notices
+
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Attendance Reports
+                    </h1>
+
+                    <span>
+                        Attendance analytics and reports
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="report-page">
+
+
+            <a
+                href="attendance.html"
+                class="back-link"
+            >
+                ← Back to Attendance
+            </a>
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        ATTENDANCE ANALYTICS
+                    </p>
+
+
+                    <h2>
+                        Attendance Reports
+                    </h2>
+
+
+                    <p>
+                        Analyze attendance across students, classes and subjects.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="markAttendanceButton"
+                >
+                    + Mark Attendance
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FILTERS
+            ================================================== -->
+
+            <div class="filter-card">
+
+                <div class="filter-fields">
+
+
+                    <div class="filter-field">
+
+                        <label for="fromDate">
+                            From Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="fromDate"
+                        >
+
+                    </div>
+
+
+                    <div class="filter-field">
+
+                        <label for="toDate">
+                            To Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="toDate"
+                        >
+
+                    </div>
+
+
+                    <div class="filter-field">
+
+                        <label for="classFilter">
+                            Class
+                        </label>
+
+                        <select id="classFilter">
+
+                            <option value="">
+                                All Classes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-field">
+
+                        <label for="subjectFilter">
+                            Subject
+                        </label>
+
+                        <select id="subjectFilter">
+
+                            <option value="">
+                                All Subjects
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="apply-button"
+                        id="applyFilter"
+                    >
+                        Apply
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="report-stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Students
+                        </span>
+
+                        <strong id="totalStudents">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card present">
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Present
+                        </span>
+
+                        <strong id="presentCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card absent">
+
+                    <div class="stat-icon">
+                        ×
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Absent
+                        </span>
+
+                        <strong id="absentCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card leave">
+
+                    <div class="stat-icon">
+                        L
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Leave
+                        </span>
+
+                        <strong id="leaveCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card percentage">
+
+                    <div class="stat-icon">
+                        %
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Attendance Rate
+                        </span>
+
+                        <strong id="attendanceRate">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABS
+            ================================================== -->
+
+            <div class="report-tabs">
+
+                <button
+                    class="report-tab active"
+                    data-report="studentReport"
+                >
+                    Student Report
+                </button>
+
+
+                <button
+                    class="report-tab"
+                    data-report="classReport"
+                >
+                    Class Report
+                </button>
+
+
+                <button
+                    class="report-tab"
+                    data-report="subjectReport"
+                >
+                    Subject Report
+                </button>
+
+
+                <button
+                    class="report-tab"
+                    data-report="dailyReport"
+                >
+                    Daily Records
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENT REPORT
+            ================================================== -->
+
+            <div
+                class="report-content active"
+                id="studentReport"
+            >
+
+                <div class="report-card">
+
+                    <div class="report-card-heading">
+
+                        <div>
+
+                            <h3>
+                                Student Attendance
+                            </h3>
+
+                            <p>
+                                Attendance percentage for each student
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Student
+                                    </th>
+
+                                    <th>
+                                        Class
+                                    </th>
+
+                                    <th>
+                                        Present
+                                    </th>
+
+                                    <th>
+                                        Absent
+                                    </th>
+
+                                    <th>
+                                        Leave
+                                    </th>
+
+                                    <th>
+                                        Attendance
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="studentReportBody"
+                            >
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CLASS REPORT
+            ================================================== -->
+
+            <div
+                class="report-content"
+                id="classReport"
+            >
+
+                <div class="report-card">
+
+                    <div class="report-card-heading">
+
+                        <div>
+
+                            <h3>
+                                Class Attendance
+                            </h3>
+
+                            <p>
+                                Attendance summary by class
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Class
+                                    </th>
+
+                                    <th>
+                                        Students
+                                    </th>
+
+                                    <th>
+                                        Present
+                                    </th>
+
+                                    <th>
+                                        Absent
+                                    </th>
+
+                                    <th>
+                                        Leave
+                                    </th>
+
+                                    <th>
+                                        Attendance
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="classReportBody"
+                            >
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUBJECT REPORT
+            ================================================== -->
+
+            <div
+                class="report-content"
+                id="subjectReport"
+            >
+
+                <div class="report-card">
+
+                    <div class="report-card-heading">
+
+                        <div>
+
+                            <h3>
+                                Subject Attendance
+                            </h3>
+
+                            <p>
+                                Attendance summary by subject
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Subject
+                                    </th>
+
+                                    <th>
+                                        Classes
+                                    </th>
+
+                                    <th>
+                                        Present
+                                    </th>
+
+                                    <th>
+                                        Absent
+                                    </th>
+
+                                    <th>
+                                        Leave
+                                    </th>
+
+                                    <th>
+                                        Attendance
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="subjectReportBody"
+                            >
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DAILY REPORT
+            ================================================== -->
+
+            <div
+                class="report-content"
+                id="dailyReport"
+            >
+
+                <div class="report-card">
+
+                    <div class="report-card-heading">
+
+                        <div>
+
+                            <h3>
+                                Daily Attendance Records
+                            </h3>
+
+                            <p>
+                                Saved attendance sessions
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Class
+                                    </th>
+
+                                    <th>
+                                        Subject
+                                    </th>
+
+                                    <th>
+                                        Present
+                                    </th>
+
+                                    <th>
+                                        Absent
+                                    </th>
+
+                                    <th>
+                                        Leave
+                                    </th>
+
+                                    <th>
+                                        Marked By
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="dailyReportBody"
+                            >
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     CSS
+===================================================== -->
+
+<style>
+
+    .report-page {
+
+        max-width: 1500px;
+
+        margin: auto;
+
+        padding: 25px 30px 45px;
+
+    }
+
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .page-heading {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-end;
+
+        gap: 20px;
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .page-heading p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    .filter-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 17px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .filter-fields {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr 1fr 1fr auto;
+
+        align-items: end;
+
+        gap: 10px;
+
+    }
+
+
+    .filter-field label {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .filter-field input,
+
+    .filter-field select {
+
+        width: 100%;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        padding: 10px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 10px;
+
+        outline: none;
+
+    }
+
+
+    .filter-field input:focus,
+
+    .filter-field select:focus {
+
+        border-color: var(--primary);
+
+    }
+
+
+    .apply-button {
+
+        height: 36px;
+
+        padding: 0 15px;
+
+        border: 0;
+
+        border-radius: 8px;
+
+        background: var(--primary);
+
+        color: white;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+
+    /* =====================================================
+       STATS
+    ====================================================== */
+
+    .report-stats {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(5, 1fr);
+
+        gap: 12px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .stat-card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+    }
+
+
+    .stat-icon {
+
+        width: 39px;
+
+        height: 39px;
+
+        border-radius: 10px;
+
+        display: grid;
+
+        place-items: center;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+    }
+
+
+    .stat-card.present .stat-icon {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .stat-card.absent .stat-icon {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .stat-card.leave .stat-icon {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .stat-card.percentage .stat-icon {
+
+        background: #f5f3ff;
+
+        color: #7c3aed;
+
+    }
+
+
+    .stat-card span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .stat-card strong {
+
+        display: block;
+
+        font-size: 19px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       TABS
+    ====================================================== */
+
+    .report-tabs {
+
+        display: flex;
+
+        gap: 3px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 11px;
+
+        padding: 5px;
+
+        overflow-x: auto;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .report-tab {
+
+        border: 0;
+
+        background: transparent;
+
+        color: var(--text-secondary);
+
+        border-radius: 7px;
+
+        padding: 10px 14px;
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+        cursor: pointer;
+
+    }
+
+
+    .report-tab.active {
+
+        background: var(--primary);
+
+        color: white;
+
+    }
+
+
+    .report-content {
+
+        display: none;
+
+    }
+
+
+    .report-content.active {
+
+        display: block;
+
+    }
+
+
+
+    /* =====================================================
+       TABLE
+    ====================================================== */
+
+    .report-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        overflow: hidden;
+
+    }
+
+
+    .report-card-heading {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        padding: 17px 18px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .report-card-heading h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .report-card-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .table-wrapper {
+
+        overflow-x: auto;
+
+    }
+
+
+    .report-table {
+
+        width: 100%;
+
+        min-width: 800px;
+
+        border-collapse: collapse;
+
+    }
+
+
+    .report-table th {
+
+        padding: 11px 15px;
+
+        background: #fafbfc;
+
+        color: var(--text-secondary);
+
+        text-align: left;
+
+        font-size: 8px;
+
+        text-transform: uppercase;
+
+        letter-spacing: .4px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .report-table td {
+
+        padding: 12px 15px;
+
+        border-bottom: 1px solid #eef0f4;
+
+        font-size: 10px;
+
+    }
+
+
+    .report-table tr:last-child td {
+
+        border-bottom: 0;
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT
+    ====================================================== */
+
+    .student-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+    }
+
+
+    .student-avatar {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+    }
+
+
+    .student-cell strong {
+
+        display: block;
+
+        font-size: 10px;
+
+    }
+
+
+    .student-cell span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 2px;
+
+    }
+
+
+
+    /* =====================================================
+       BADGES
+    ====================================================== */
+
+    .percentage-badge {
+
+        display: inline-block;
+
+        min-width: 48px;
+
+        text-align: center;
+
+        padding: 6px 8px;
+
+        border-radius: 6px;
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+    }
+
+
+    .percentage-badge.good {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .percentage-badge.average {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .percentage-badge.low {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .number-present {
+
+        color: #15803d;
+
+        font-weight: 700;
+
+    }
+
+
+    .number-absent {
+
+        color: #dc2626;
+
+        font-weight: 700;
+
+    }
+
+
+    .number-leave {
+
+        color: #c2410c;
+
+        font-weight: 700;
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY
+    ====================================================== */
+
+    .empty-row {
+
+        text-align: center;
+
+        color: var(--text-secondary);
+
+        padding: 35px !important;
+
+        font-size: 10px !important;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 1100px) {
+
+        .report-stats {
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+        }
+
+
+        .filter-fields {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .apply-button {
+
+            width: 100%;
+
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .report-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .page-heading {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+        }
+
+
+        .page-heading button {
+
+            width: 100%;
+
+        }
+
+
+        .filter-fields {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .report-stats {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 450px) {
+
+        .report-stats {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const fromDate =
+        document.getElementById(
+            "fromDate"
+        );
+
+
+    const toDate =
+        document.getElementById(
+            "toDate"
+        );
+
+
+    const classFilter =
+        document.getElementById(
+            "classFilter"
+        );
+
+
+    const subjectFilter =
+        document.getElementById(
+            "subjectFilter"
+        );
+
+
+
+    /* =====================================================
+       DEFAULT DATE RANGE
+    ====================================================== */
+
+    const today =
+        new Date();
+
+
+    const todayString =
+        today.toISOString()
+            .split("T")[0];
+
+
+    fromDate.value =
+        todayString;
+
+
+    toDate.value =
+        todayString;
+
+
+
+    /* =====================================================
+       CLASSES
+    ====================================================== */
+
+    const defaultClasses = [
+
+        "9-A",
+        "9-B",
+        "10-A",
+        "10-B",
+        "11-A",
+        "11-B",
+        "12-A",
+        "12-B"
+
+    ];
+
+
+    const savedClasses =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolClasses"
+            ) || "[]"
+        );
+
+
+    const classes = [
+
+        ...defaultClasses,
+
+        ...savedClasses.map(
+            item =>
+                item.name
+        )
+
+    ].filter(
+        (
+            value,
+            index,
+            array
+        ) =>
+            array.indexOf(value) === index
+    );
+
+
+    classes.forEach(
+        className => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                className;
+
+            option.textContent =
+                className;
+
+            classFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       SUBJECTS
+    ====================================================== */
+
+    const defaultSubjects = [
+
+        {
+            id: 1,
+            name: "Mathematics"
+        },
+
+        {
+            id: 2,
+            name: "Science"
+        },
+
+        {
+            id: 3,
+            name: "English"
+        },
+
+        {
+            id: 4,
+            name: "Social Science"
+        },
+
+        {
+            id: 5,
+            name: "Computer Science"
+        },
+
+        {
+            id: 6,
+            name: "Physics"
+        },
+
+        {
+            id: 7,
+            name: "Chemistry"
+        },
+
+        {
+            id: 8,
+            name: "Hindi"
+        }
+
+    ];
+
+
+    const savedSubjects =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolSubjects"
+            ) || "[]"
+        );
+
+
+    const subjects = [
+
+        ...defaultSubjects,
+
+        ...savedSubjects
+
+    ].filter(
+        (
+            item,
+            index,
+            array
+        ) =>
+            array.findIndex(
+                existing =>
+                    existing.name ===
+                    item.name
+            ) === index
+    );
+
+
+    subjects.forEach(
+        subject => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                subject.id;
+
+            option.textContent =
+                subject.name;
+
+            subjectFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       STUDENTS
+    ====================================================== */
+
+    const demoStudents = [
+
+        {
+            id: 1,
+            name: "Sample Student One",
+            roll: "12",
+            className: "10-A"
+        },
+
+        {
+            id: 2,
+            name: "Sample Student Two",
+            roll: "13",
+            className: "10-A"
+        },
+
+        {
+            id: 3,
+            name: "Sample Student Three",
+            roll: "14",
+            className: "10-A"
+        },
+
+        {
+            id: 4,
+            name: "Sample Student Four",
+            roll: "08",
+            className: "10-B"
+        },
+
+        {
+            id: 5,
+            name: "Sample Student Five",
+            roll: "05",
+            className: "9-A"
+        },
+
+        {
+            id: 6,
+            name: "Sample Student Six",
+            roll: "07",
+            className: "9-A"
+        },
+
+        {
+            id: 7,
+            name: "Sample Student Seven",
+            roll: "11",
+            className: "11-A"
+        },
+
+        {
+            id: 8,
+            name: "Sample Student Eight",
+            roll: "03",
+            className: "12-A"
+        },
+
+        {
+            id: 9,
+            name: "Sample Student Nine",
+            roll: "16",
+            className: "11-B"
+        },
+
+        {
+            id: 10,
+            name: "Sample Student Ten",
+            roll: "21",
+            className: "12-B"
+        }
+
+    ];
+
+
+    const savedStudents =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolStudents"
+            ) || "[]"
+        );
+
+
+    const students = [
+
+        ...demoStudents,
+
+        ...savedStudents
+
+    ];
+
+
+
+    /* =====================================================
+       HELPERS
+    ====================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+    function getPercentage(
+        present,
+        absent,
+        leave
+    ) {
+
+        const total =
+            present +
+            absent +
+            leave;
+
+
+        if (!total) {
+
+            return 0;
+
+        }
+
+
+        return Math.round(
+            (
+                present /
+                total
+            ) * 100
+        );
+
+    }
+
+
+    function getBadgeClass(
+        percentage
+    ) {
+
+        if (
+            percentage >= 75
+        ) {
+
+            return "good";
+
+        }
+
+
+        if (
+            percentage >= 60
+        ) {
+
+            return "average";
+
+        }
+
+
+        return "low";
+
+    }
+
+
+
+    /* =====================================================
+       GET ALL SAVED ATTENDANCE
+    ====================================================== */
+
+    function getAttendanceRecords() {
+
+        const records = [];
+
+
+        /*
+         * localStorage keys created by
+         * mark-attendance.html:
+         *
+         * attendance_DATE_CLASS_SUBJECT
+         *
+         */
+
+        for (
+            let index = 0;
+            index < localStorage.length;
+            index++
+        ) {
+
+            const key =
+                localStorage.key(index);
+
+
+            if (
+                !key ||
+                !key.startsWith(
+                    "attendance_"
+                ) ||
+                key.startsWith(
+                    "attendanceMeta_"
+                )
+            ) {
+
+                continue;
+
+            }
+
+
+            const parts =
+                key.split("_");
+
+
+            /*
+             * attendance
+             * date
+             * class
+             * subject
+             */
+
+            if (
+                parts.length < 4
+            ) {
+
+                continue;
+
+            }
+
+
+            const date =
+                parts[1];
+
+
+            const className =
+                parts[2];
+
+
+            const subjectId =
+                parts.slice(
+                    3
+                ).join("_");
+
+
+            let data;
+
+
+            try {
+
+                data =
+                    JSON.parse(
+                        localStorage.getItem(
+                            key
+                        )
+                    );
+
+            } catch {
+
+                continue;
+
+            }
+
+
+            if (
+                !data ||
+                typeof data !==
+                "object"
+            ) {
+
+                continue;
+
+            }
+
+
+            records.push({
+
+                key,
+
+                date,
+
+                className,
+
+                subjectId,
+
+                attendance:
+                    data
+
+            });
+
+        }
+
+
+        return records;
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT NAME
+    ====================================================== */
+
+    function getSubjectName(
+        subjectId
+    ) {
+
+        const subject =
+            subjects.find(
+                item =>
+                    String(
+                        item.id
+                    ) ===
+                    String(
+                        subjectId
+                    )
+            );
+
+
+        return subject
+            ? subject.name
+            : "Unknown Subject";
+
+    }
+
+
+
+    /* =====================================================
+       FILTER RECORDS
+    ====================================================== */
+
+    function getFilteredRecords() {
+
+        const allRecords =
+            getAttendanceRecords();
+
+
+        return allRecords.filter(
+            record => {
+
+                if (
+                    fromDate.value &&
+                    record.date <
+                    fromDate.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    toDate.value &&
+                    record.date >
+                    toDate.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    classFilter.value &&
+                    record.className !==
+                    classFilter.value
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    subjectFilter.value &&
+                    String(
+                        record.subjectId
+                    ) !==
+                    String(
+                        subjectFilter.value
+                    )
+                ) {
+
+                    return false;
+
+                }
+
+
+                return true;
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       CREATE STUDENT SUMMARY
+    ====================================================== */
+
+    function createStudentSummary(
+        records
+    ) {
+
+        const summary = {};
+
+
+        records.forEach(
+            record => {
+
+                Object.entries(
+                    record.attendance
+                ).forEach(
+                    (
+                        [
+                            studentId,
+                            status
+                        ]
+                    ) => {
+
+                        if (
+                            !summary[
+                                studentId
+                            ]
+                        ) {
+
+                            summary[
+                                studentId
+                            ] = {
+
+                                present: 0,
+
+                                absent: 0,
+
+                                leave: 0
+
+                            };
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Present"
+                        ) {
+
+                            summary[
+                                studentId
+                            ].present++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Absent"
+                        ) {
+
+                            summary[
+                                studentId
+                            ].absent++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Leave"
+                        ) {
+
+                            summary[
+                                studentId
+                            ].leave++;
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        return summary;
+
+    }
+
+
+
+    /* =====================================================
+       FIND STUDENT
+    ====================================================== */
+
+    function findStudent(
+        id
+    ) {
+
+        return students.find(
+            student =>
+                String(
+                    student.id
+                ) ===
+                String(id)
+        );
+
+    }
+
+
+
+    /* =====================================================
+       UPDATE STATISTICS
+    ====================================================== */
+
+    function updateStatistics(
+        records
+    ) {
+
+        let present = 0;
+
+        let absent = 0;
+
+        let leave = 0;
+
+
+        const uniqueStudents =
+            new Set();
+
+
+        records.forEach(
+            record => {
+
+                Object.entries(
+                    record.attendance
+                ).forEach(
+                    (
+                        [
+                            studentId,
+                            status
+                        ]
+                    ) => {
+
+                        uniqueStudents.add(
+                            studentId
+                        );
+
+
+                        if (
+                            status ===
+                            "Present"
+                        ) {
+
+                            present++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Absent"
+                        ) {
+
+                            absent++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Leave"
+                        ) {
+
+                            leave++;
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        const rate =
+            getPercentage(
+                present,
+                absent,
+                leave
+            );
+
+
+        document.getElementById(
+            "totalStudents"
+        ).textContent =
+            uniqueStudents.size;
+
+
+        document.getElementById(
+            "presentCount"
+        ).textContent =
+            present;
+
+
+        document.getElementById(
+            "absentCount"
+        ).textContent =
+            absent;
+
+
+        document.getElementById(
+            "leaveCount"
+        ).textContent =
+            leave;
+
+
+        document.getElementById(
+            "attendanceRate"
+        ).textContent =
+            `${rate}%`;
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT REPORT
+    ====================================================== */
+
+    function renderStudentReport(
+        records
+    ) {
+
+        const body =
+            document.getElementById(
+                "studentReportBody"
+            );
+
+
+        const summary =
+            createStudentSummary(
+                records
+            );
+
+
+        body.innerHTML = "";
+
+
+        const ids =
+            Object.keys(
+                summary
+            );
+
+
+        if (
+            ids.length === 0
+        ) {
+
+            body.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-row"
+                    >
+                        No attendance records found for the selected filters.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        ids.forEach(
+            studentId => {
+
+                const stats =
+                    summary[
+                        studentId
+                    ];
+
+
+                const student =
+                    findStudent(
+                        studentId
+                    );
+
+
+                if (!student) {
+
+                    return;
+
+                }
+
+
+                const percentage =
+                    getPercentage(
+                        stats.present,
+                        stats.absent,
+                        stats.leave
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="student-cell">
+
+                            <div class="student-avatar">
+
+                                ${getInitials(
+                                    student.name
+                                )}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    ${student.name}
+                                </strong>
+
+                                <span>
+                                    Roll ${student.roll || "-"}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        ${student.className || "-"}
+                    </td>
+
+
+                    <td class="number-present">
+                        ${stats.present}
+                    </td>
+
+
+                    <td class="number-absent">
+                        ${stats.absent}
+                    </td>
+
+
+                    <td class="number-leave">
+                        ${stats.leave}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="percentage-badge
+                            ${getBadgeClass(
+                                percentage
+                            )}"
+                        >
+                            ${percentage}%
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                body.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       CLASS REPORT
+    ====================================================== */
+
+    function renderClassReport(
+        records
+    ) {
+
+        const body =
+            document.getElementById(
+                "classReportBody"
+            );
+
+
+        body.innerHTML = "";
+
+
+        const summary = {};
+
+
+        records.forEach(
+            record => {
+
+                if (
+                    !summary[
+                        record.className
+                    ]
+                ) {
+
+                    summary[
+                        record.className
+                    ] = {
+
+                        students:
+                            new Set(),
+
+                        present: 0,
+
+                        absent: 0,
+
+                        leave: 0
+
+                    };
+
+                }
+
+
+                Object.entries(
+                    record.attendance
+                ).forEach(
+                    (
+                        [
+                            studentId,
+                            status
+                        ]
+                    ) => {
+
+                        summary[
+                            record.className
+                        ].students.add(
+                            studentId
+                        );
+
+
+                        if (
+                            status ===
+                            "Present"
+                        ) {
+
+                            summary[
+                                record.className
+                            ].present++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Absent"
+                        ) {
+
+                            summary[
+                                record.className
+                            ].absent++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Leave"
+                        ) {
+
+                            summary[
+                                record.className
+                            ].leave++;
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        const classNames =
+            Object.keys(
+                summary
+            );
+
+
+        if (
+            classNames.length === 0
+        ) {
+
+            body.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-row"
+                    >
+                        No class attendance records found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        classNames.forEach(
+            className => {
+
+                const item =
+                    summary[
+                        className
+                    ];
+
+
+                const percentage =
+                    getPercentage(
+                        item.present,
+                        item.absent,
+                        item.leave
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        <strong>
+                            ${className}
+                        </strong>
+                    </td>
+
+
+                    <td>
+                        ${item.students.size}
+                    </td>
+
+
+                    <td class="number-present">
+                        ${item.present}
+                    </td>
+
+
+                    <td class="number-absent">
+                        ${item.absent}
+                    </td>
+
+
+                    <td class="number-leave">
+                        ${item.leave}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="percentage-badge
+                            ${getBadgeClass(
+                                percentage
+                            )}"
+                        >
+                            ${percentage}%
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                body.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT REPORT
+    ====================================================== */
+
+    function renderSubjectReport(
+        records
+    ) {
+
+        const body =
+            document.getElementById(
+                "subjectReportBody"
+            );
+
+
+        body.innerHTML = "";
+
+
+        const summary = {};
+
+
+        records.forEach(
+            record => {
+
+                const subjectId =
+                    String(
+                        record.subjectId
+                    );
+
+
+                if (
+                    !summary[
+                        subjectId
+                    ]
+                ) {
+
+                    summary[
+                        subjectId
+                    ] = {
+
+                        classes:
+                            new Set(),
+
+                        present: 0,
+
+                        absent: 0,
+
+                        leave: 0
+
+                    };
+
+                }
+
+
+                summary[
+                    subjectId
+                ].classes.add(
+                    record.className
+                );
+
+
+                Object.values(
+                    record.attendance
+                ).forEach(
+                    status => {
+
+                        if (
+                            status ===
+                            "Present"
+                        ) {
+
+                            summary[
+                                subjectId
+                            ].present++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Absent"
+                        ) {
+
+                            summary[
+                                subjectId
+                            ].absent++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Leave"
+                        ) {
+
+                            summary[
+                                subjectId
+                            ].leave++;
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        const subjectIds =
+            Object.keys(
+                summary
+            );
+
+
+        if (
+            subjectIds.length === 0
+        ) {
+
+            body.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-row"
+                    >
+                        No subject attendance records found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        subjectIds.forEach(
+            subjectId => {
+
+                const item =
+                    summary[
+                        subjectId
+                    ];
+
+
+                const percentage =
+                    getPercentage(
+                        item.present,
+                        item.absent,
+                        item.leave
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <strong>
+                            ${getSubjectName(
+                                subjectId
+                            )}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+                        ${item.classes.size}
+                    </td>
+
+
+                    <td class="number-present">
+                        ${item.present}
+                    </td>
+
+
+                    <td class="number-absent">
+                        ${item.absent}
+                    </td>
+
+
+                    <td class="number-leave">
+                        ${item.leave}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="percentage-badge
+                            ${getBadgeClass(
+                                percentage
+                            )}"
+                        >
+                            ${percentage}%
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                body.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       DAILY REPORT
+    ====================================================== */
+
+    function renderDailyReport(
+        records
+    ) {
+
+        const body =
+            document.getElementById(
+                "dailyReportBody"
+            );
+
+
+        body.innerHTML = "";
+
+
+        if (
+            records.length === 0
+        ) {
+
+            body.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty-row"
+                    >
+                        No daily attendance records found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        records.sort(
+            (
+                a,
+                b
+            ) =>
+                b.date.localeCompare(
+                    a.date
+                )
+        );
+
+
+        records.forEach(
+            record => {
+
+                let present = 0;
+
+                let absent = 0;
+
+                let leave = 0;
+
+
+                Object.values(
+                    record.attendance
+                ).forEach(
+                    status => {
+
+                        if (
+                            status ===
+                            "Present"
+                        ) {
+
+                            present++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Absent"
+                        ) {
+
+                            absent++;
+
+                        }
+
+
+                        if (
+                            status ===
+                            "Leave"
+                        ) {
+
+                            leave++;
+
+                        }
+
+                    }
+                );
+
+
+                const metadata =
+                    JSON.parse(
+                        localStorage.getItem(
+                            `attendanceMeta_${record.key}`
+                        ) || "{}"
+                    );
+
+
+                const date =
+                    new Date(
+                        record.date +
+                        "T00:00:00"
+                    );
+
+
+                const formattedDate =
+                    date.toLocaleDateString(
+                        "en-IN",
+                        {
+                            day:
+                                "numeric",
+
+                            month:
+                                "short",
+
+                            year:
+                                "numeric"
+                        }
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${formattedDate}
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+                            ${record.className}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+                        ${getSubjectName(
+                            record.subjectId
+                        )}
+                    </td>
+
+
+                    <td class="number-present">
+                        ${present}
+                    </td>
+
+
+                    <td class="number-absent">
+                        ${absent}
+                    </td>
+
+
+                    <td class="number-leave">
+                        ${leave}
+                    </td>
+
+
+                    <td>
+                        ${metadata.markedBy || "Admin"}
+                    </td>
+
+                `;
+
+
+                body.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER ALL
+    ====================================================== */
+
+    function renderReports() {
+
+        const records =
+            getFilteredRecords();
+
+
+        updateStatistics(
+            records
+        );
+
+
+        renderStudentReport(
+            records
+        );
+
+
+        renderClassReport(
+            records
+        );
+
+
+        renderSubjectReport(
+            records
+        );
+
+
+        renderDailyReport(
+            records
+        );
+
+    }
+
+
+
+    /* =====================================================
+       APPLY FILTER
+    ====================================================== */
+
+    document
+        .getElementById(
+            "applyFilter"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                if (
+                    fromDate.value &&
+                    toDate.value &&
+                    fromDate.value >
+                    toDate.value
+                ) {
+
+                    alert(
+                        "From Date cannot be after To Date."
+                    );
+
+                    return;
+
+                }
+
+
+                renderReports();
+
+            }
+        );
+
+
+
+    /* =====================================================
+       REPORT TABS
+    ====================================================== */
+
+    const reportTabs =
+        document.querySelectorAll(
+            ".report-tab"
+        );
+
+
+    const reportContents =
+        document.querySelectorAll(
+            ".report-content"
+        );
+
+
+    reportTabs.forEach(
+        tab => {
+
+            tab.addEventListener(
+                "click",
+                function () {
+
+                    const target =
+                        this.dataset.report;
+
+
+                    reportTabs.forEach(
+                        item =>
+                            item.classList.remove(
+                                "active"
+                            )
+                    );
+
+
+                    reportContents.forEach(
+                        content =>
+                            content.classList.remove(
+                                "active"
+                            )
+                    );
+
+
+                    this.classList.add(
+                        "active"
+                    );
+
+
+                    document
+                        .getElementById(
+                            target
+                        )
+                        .classList.add(
+                            "active"
+                        );
+
+                }
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       MARK ATTENDANCE
+    ====================================================== */
+
+    document
+        .getElementById(
+            "markAttendanceButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "mark-attendance.html";
+
+            }
+        );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIAL LOAD
+    ====================================================== */
+
+    renderReports();
+
+</script>
+
+</body>
+
+</html>

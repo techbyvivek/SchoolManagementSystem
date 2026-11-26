@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Edit Student</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a
+                href="students.html"
+                class="nav-link active"
+            >
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a
+                href="teachers.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a
+                href="classes.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a
+                href="subjects.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Edit Student
+                    </h1>
+
+                    <span>
+                        Student Management
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="edit-student-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-heading">
+
+                <a
+                    href="students.html"
+                    class="back-link"
+                >
+                    ← Back to Students
+                </a>
+
+
+                <h2>
+                    Edit Student
+                </h2>
+
+
+                <p>
+                    Update the student's information below.
+                </p>
+
+            </div>
+
+
+
+            <!-- STUDENT SUMMARY -->
+
+            <div class="student-edit-summary">
+
+                <div
+                    class="edit-avatar"
+                    id="editAvatar"
+                >
+                    --
+                </div>
+
+
+                <div>
+
+                    <span>
+                        EDITING STUDENT
+                    </span>
+
+                    <h3 id="editStudentName">
+                        Loading...
+                    </h3>
+
+                    <p id="editStudentClass">
+                        Loading...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FORM
+            ================================================== -->
+
+            <form id="editStudentForm">
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="edit-card">
+
+                    <div class="edit-card-header">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Personal Information
+                            </h3>
+
+                            <p>
+                                Update basic student details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-field">
+
+                            <label for="firstName">
+                                First Name
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="firstName"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="lastName">
+                                Last Name
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="lastName"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="dateOfBirth">
+                                Date of Birth
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dateOfBirth"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="gender">
+                                Gender
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="gender"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Gender
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="bloodGroup">
+                                Blood Group
+                            </label>
+
+                            <select id="bloodGroup">
+
+                                <option value="">
+                                    Select Blood Group
+                                </option>
+
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACADEMIC INFORMATION -->
+
+                <div class="edit-card">
+
+                    <div class="edit-card-header">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Academic Information
+                            </h3>
+
+                            <p>
+                                Update admission and class details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-field">
+
+                            <label for="admission">
+                                Admission Number
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="admission"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="roll">
+                                Roll Number
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="roll"
+                                min="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="className">
+                                Class
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="className"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Class
+                                </option>
+
+                                <option value="9-A">
+                                    9-A
+                                </option>
+
+                                <option value="9-B">
+                                    9-B
+                                </option>
+
+                                <option value="10-A">
+                                    10-A
+                                </option>
+
+                                <option value="10-B">
+                                    10-B
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="status">
+                                Student Status
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="status"
+                                required
+                            >
+
+                                <option value="active">
+                                    Active
+                                </option>
+
+                                <option value="inactive">
+                                    Inactive
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PARENT INFORMATION -->
+
+                <div class="edit-card">
+
+                    <div class="edit-card-header">
+
+                        <div class="section-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Parent / Guardian
+                            </h3>
+
+                            <p>
+                                Update parent contact information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-field">
+
+                            <label for="parent">
+                                Parent / Guardian Name
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="parent"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="relationship">
+                                Relationship
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="relationship"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Relationship
+                                </option>
+
+                                <option value="Father">
+                                    Father
+                                </option>
+
+                                <option value="Mother">
+                                    Mother
+                                </option>
+
+                                <option value="Guardian">
+                                    Guardian
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="phone">
+                                Phone Number
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                maxlength="10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ADDRESS -->
+
+                <div class="edit-card">
+
+                    <div class="edit-card-header">
+
+                        <div class="section-number">
+                            04
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Address
+                            </h3>
+
+                            <p>
+                                Update residential information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-field full-width">
+
+                            <label for="address">
+                                Address
+                                <span>*</span>
+                            </label>
+
+                            <textarea
+                                id="address"
+                                rows="3"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="city">
+                                City
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="state">
+                                State
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="state"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="pincode">
+                                PIN Code
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pincode"
+                                maxlength="6"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="edit-actions">
+
+                    <a
+                        href="students.html"
+                        class="cancel-button"
+                        id="cancelButton"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Changes
+                        <span>✓</span>
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE-SPECIFIC CSS
+===================================================== -->
+
+<style>
+
+    .edit-student-page {
+
+        max-width: 1100px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    /* Page heading */
+
+    .page-heading {
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -0.8px;
+
+    }
+
+
+    .page-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        margin-top: 4px;
+
+    }
+
+
+    /* Student summary */
+
+    .student-edit-summary {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 14px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 17px 20px;
+
+        margin-bottom: 16px;
+
+    }
+
+
+    .edit-avatar {
+
+        width: 52px;
+
+        height: 52px;
+
+        border-radius: 14px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 15px;
+
+        font-weight: 800;
+
+    }
+
+
+    .student-edit-summary span {
+
+        display: block;
+
+        color: var(--primary);
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        letter-spacing: 1px;
+
+    }
+
+
+    .student-edit-summary h3 {
+
+        font-size: 16px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .student-edit-summary p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 2px;
+
+    }
+
+
+    /* Cards */
+
+    .edit-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 14px;
+
+        padding: 23px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .edit-card-header {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        padding-bottom: 18px;
+
+        margin-bottom: 20px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .section-number {
+
+        width: 32px;
+
+        height: 32px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .edit-card-header h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .edit-card-header p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 3px;
+
+    }
+
+
+    /* Form */
+
+    .form-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 18px 16px;
+
+    }
+
+
+    .form-field {
+
+        min-width: 0;
+
+    }
+
+
+    .form-field.full-width {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .form-field label {
+
+        display: block;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .form-field label span {
+
+        color: var(--danger);
+
+    }
+
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+
+        width: 100%;
+
+        padding: 11px 12px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-size: 12px;
+
+        outline: none;
+
+        transition: .2s ease;
+
+    }
+
+
+    .form-field textarea {
+
+        resize: vertical;
+
+        min-height: 85px;
+
+    }
+
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+
+        border-color: var(--primary);
+
+        background: white;
+
+        box-shadow:
+            0 0 0 3px
+            rgba(37, 99, 235, .08);
+
+    }
+
+
+    /* Actions */
+
+    .edit-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 10px;
+
+        margin-top: 18px;
+
+    }
+
+
+    .cancel-button {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 11px 17px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+    }
+
+
+    .cancel-button:hover {
+
+        background: #f8fafc;
+
+    }
+
+
+    .edit-actions .primary-button {
+
+        min-width: 145px;
+
+        justify-content: center;
+
+    }
+
+
+    .form-message {
+
+        min-height: 20px;
+
+        text-align: right;
+
+        font-size: 11px;
+
+        margin-top: 8px;
+
+    }
+
+
+    .form-message.success {
+
+        color: var(--success);
+
+    }
+
+
+    .form-message.error {
+
+        color: var(--danger);
+
+    }
+
+
+    /* Responsive */
+
+    @media (max-width: 650px) {
+
+        .edit-student-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .form-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .form-field.full-width {
+
+            grid-column: auto;
+
+        }
+
+
+        .edit-card {
+
+            padding: 18px;
+
+        }
+
+
+        .edit-actions {
+
+            flex-direction: column-reverse;
+
+        }
+
+
+        .edit-actions a,
+        .edit-actions button {
+
+            width: 100%;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =====================================================
+     GLOBAL JS
+===================================================== -->
+
+<script src="../app.js"></script>
+
+
+<!-- =====================================================
+     PAGE JS
+===================================================== -->
+
+<script>
+
+    /* ==================================================
+       AUTHENTICATION
+    ================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* ==================================================
+       URL STUDENT ID
+    ================================================== */
+
+    const urlParams =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const studentId =
+        urlParams.get("id");
+
+
+
+    /* ==================================================
+       DEFAULT STUDENTS
+    ================================================== */
+
+    const defaultStudents = [
+
+        {
+            id: 1,
+            name: "Sample Student One",
+            admission: "ADM-2026-001",
+            className: "10-A",
+            roll: "12",
+            attendance: "94%",
+            performance: "88.8%",
+            status: "active",
+            parent: "Sample Parent One",
+            dateOfBirth: "",
+            gender: "Unspecified",
+            bloodGroup: "",
+            relationship: "Parent",
+            phone: "0000000000",
+            email: "parent.one@example.com",
+            address: "Example Address One",
+            city: "Example City",
+            state: "Example State",
+            pincode: "000000"
+        },
+
+
+        {
+            id: 2,
+            name: "Sample Student Two",
+            admission: "ADM-2026-002",
+            className: "10-A",
+            roll: "13",
+            attendance: "91%",
+            performance: "84.2%",
+            status: "active",
+            parent: "Sample Parent Two",
+            dateOfBirth: "",
+            gender: "Unspecified",
+            bloodGroup: "",
+            relationship: "Parent",
+            phone: "0000000000",
+            email: "parent.two@example.com",
+            address: "Example Address Two",
+            city: "Example City",
+            state: "Example State",
+            pincode: "000000"
+        },
+
+
+        {
+            id: 3,
+            name: "Sample Student Three",
+            admission: "ADM-2026-003",
+            className: "10-A",
+            roll: "14",
+            attendance: "97%",
+            performance: "92.4%",
+            status: "active",
+            parent: "Sample Parent Three",
+            dateOfBirth: "",
+            gender: "Unspecified",
+            bloodGroup: "",
+            relationship: "Parent",
+            phone: "0000000000",
+            email: "parent.three@example.com",
+            address: "Example Address Three",
+            city: "Example City",
+            state: "Example State",
+            pincode: "000000"
+        },
+
+
+        {
+            id: 4,
+            name: "Sample Student Four",
+            admission: "ADM-2026-004",
+            className: "10-B",
+            roll: "08",
+            attendance: "89%",
+            performance: "79.6%",
+            status: "active",
+            parent: "Sample Parent Four",
+            dateOfBirth: "",
+            gender: "Unspecified",
+            bloodGroup: "",
+            relationship: "Parent",
+            phone: "0000000000",
+            email: "parent.four@example.com",
+            address: "Example Address Four",
+            city: "Example City",
+            state: "Example State",
+            pincode: "000000"
+        }
+
+    ];
+
+
+
+    /* ==================================================
+       SAVED STUDENTS
+    ================================================== */
+
+    const savedStudents =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolStudents"
+            ) || "[]"
+        );
+
+
+
+    /* ==================================================
+       FIND STUDENT
+    ================================================== */
+
+    const allStudents = [
+        ...defaultStudents,
+        ...savedStudents
+    ];
+
+
+    const student =
+        allStudents.find(
+            item =>
+                String(item.id) ===
+                String(studentId)
+        );
+
+
+
+    /* ==================================================
+       INVALID STUDENT
+    ================================================== */
+
+    if (!student) {
+
+        document.body.innerHTML = `
+
+            <div style="
+                min-height:100vh;
+                display:grid;
+                place-items:center;
+                background:var(--background);
+                padding:20px;
+            ">
+
+                <div style="
+                    background:white;
+                    border:1px solid var(--border);
+                    border-radius:14px;
+                    padding:35px;
+                    text-align:center;
+                ">
+
+                    <h2>
+                        Student Not Found
+                    </h2>
+
+                    <p style="
+                        color:var(--text-secondary);
+                        margin:10px 0 20px;
+                    ">
+                        The student you are trying to edit
+                        could not be found.
+                    </p>
+
+                    <a
+                        href="students.html"
+                        class="primary-button"
+                    >
+                        ← Back to Students
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+
+    /* ==================================================
+       INITIALS
+    ================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+
+    /* ==================================================
+       INPUT HELPER
+    ================================================== */
+
+    function setValue(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(id);
+
+        if (element) {
+
+            element.value =
+                value || "";
+
+        }
+
+    }
+
+
+
+    /* ==================================================
+       SPLIT NAME
+    ================================================== */
+
+    if (student) {
+
+        const nameParts =
+            student.name.trim().split(" ");
+
+
+        const firstName =
+            nameParts.shift() || "";
+
+
+        const lastName =
+            nameParts.join(" ");
+
+
+
+        /* Header */
+
+        document.getElementById(
+            "editAvatar"
+        ).textContent =
+            getInitials(student.name);
+
+
+        document.getElementById(
+            "editStudentName"
+        ).textContent =
+            student.name;
+
+
+        document.getElementById(
+            "editStudentClass"
+        ).textContent =
+            `Class ${student.className} • Roll No. ${student.roll}`;
+
+
+
+        /* Personal */
+
+        setValue(
+            "firstName",
+            firstName
+        );
+
+
+        setValue(
+            "lastName",
+            lastName
+        );
+
+
+        setValue(
+            "dateOfBirth",
+            student.dateOfBirth
+        );
+
+
+        setValue(
+            "gender",
+            student.gender
+        );
+
+
+        setValue(
+            "bloodGroup",
+            student.bloodGroup
+        );
+
+
+
+        /* Academic */
+
+        setValue(
+            "admission",
+            student.admission
+        );
+
+
+        setValue(
+            "roll",
+            student.roll
+        );
+
+
+        setValue(
+            "className",
+            student.className
+        );
+
+
+        setValue(
+            "status",
+            student.status
+        );
+
+
+
+        /* Parent */
+
+        setValue(
+            "parent",
+            student.parent
+        );
+
+
+        setValue(
+            "relationship",
+            student.relationship
+        );
+
+
+        setValue(
+            "phone",
+            student.phone
+        );
+
+
+        setValue(
+            "email",
+            student.email
+        );
+
+
+
+        /* Address */
+
+        setValue(
+            "address",
+            student.address
+        );
+
+
+        setValue(
+            "city",
+            student.city
+        );
+
+
+        setValue(
+            "state",
+            student.state
+        );
+
+
+        setValue(
+            "pincode",
+            student.pincode
+        );
+
+    }
+
+
+
+    /* ==================================================
+       SAVE CHANGES
+    ================================================== */
+
+    const editForm =
+        document.getElementById(
+            "editStudentForm"
+        );
+
+
+    editForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            const phone =
+                document
+                    .getElementById("phone")
+                    .value
+                    .trim();
+
+
+            const pincode =
+                document
+                    .getElementById("pincode")
+                    .value
+                    .trim();
+
+
+
+            /* Phone validation */
+
+            if (
+                !/^[0-9]{10}$/.test(phone)
+            ) {
+
+                showMessage(
+                    "Please enter a valid 10-digit phone number.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+
+            /* PIN validation */
+
+            if (
+                !/^[0-9]{6}$/.test(pincode)
+            ) {
+
+                showMessage(
+                    "Please enter a valid 6-digit PIN code.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+
+            /* =================================================
+               UPDATED STUDENT
+            ================================================= */
+
+            const updatedStudent = {
+
+                ...student,
+
+                name:
+                    `${document
+                        .getElementById("firstName")
+                        .value
+                        .trim()} ${document
+                        .getElementById("lastName")
+                        .value
+                        .trim()}`,
+
+                admission:
+                    document
+                        .getElementById("admission")
+                        .value
+                        .trim(),
+
+                roll:
+                    document
+                        .getElementById("roll")
+                        .value,
+
+                className:
+                    document
+                        .getElementById("className")
+                        .value,
+
+                dateOfBirth:
+                    document
+                        .getElementById("dateOfBirth")
+                        .value,
+
+                gender:
+                    document
+                        .getElementById("gender")
+                        .value,
+
+                bloodGroup:
+                    document
+                        .getElementById("bloodGroup")
+                        .value,
+
+                status:
+                    document
+                        .getElementById("status")
+                        .value,
+
+                parent:
+                    document
+                        .getElementById("parent")
+                        .value
+                        .trim(),
+
+                relationship:
+                    document
+                        .getElementById("relationship")
+                        .value,
+
+                phone: phone,
+
+                email:
+                    document
+                        .getElementById("email")
+                        .value
+                        .trim(),
+
+                address:
+                    document
+                        .getElementById("address")
+                        .value
+                        .trim(),
+
+                city:
+                    document
+                        .getElementById("city")
+                        .value
+                        .trim(),
+
+                state:
+                    document
+                        .getElementById("state")
+                        .value
+                        .trim(),
+
+                pincode: pincode
+
+            };
+
+
+
+            /* =================================================
+               UPDATE STORAGE
+            ================================================= */
+
+            let students =
+                JSON.parse(
+                    localStorage.getItem(
+                        "schoolStudents"
+                    ) || "[]"
+                );
+
+
+
+            /*
+             * If this student exists in localStorage,
+             * update it there.
+             */
+
+            const savedIndex =
+                students.findIndex(
+                    item =>
+                        String(item.id) ===
+                        String(student.id)
+                );
+
+
+            if (savedIndex !== -1) {
+
+                students[savedIndex] =
+                    updatedStudent;
+
+            } else {
+
+                /*
+                 * Default students are not originally
+                 * stored in localStorage.
+                 *
+                 * When we edit one of them,
+                 * store the updated version.
+                 */
+
+                students.push(
+                    updatedStudent
+                );
+
+            }
+
+
+
+            localStorage.setItem(
+                "schoolStudents",
+                JSON.stringify(students)
+            );
+
+
+
+            /* =================================================
+               SUCCESS
+            ================================================= */
+
+            showMessage(
+                "Student information updated successfully.",
+                "success"
+            );
+
+
+            /*
+             * Wait briefly so admin can see
+             * the success message.
+             */
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        `student-profile.html?id=${student.id}`;
+
+                },
+                800
+            );
+
+        }
+    );
+
+
+
+    /* ==================================================
+       SHOW MESSAGE
+    ================================================== */
+
+    function showMessage(
+        message,
+        type
+    ) {
+
+        const messageElement =
+            document.getElementById(
+                "formMessage"
+            );
+
+
+        messageElement.textContent =
+            message;
+
+
+        messageElement.className =
+            "form-message " + type;
+
+    }
+
+
+
+    /* ==================================================
+       LOGOUT
+    ================================================== */
+
+    document
+        .getElementById("logoutButton")
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* ==================================================
+       MOBILE MENU
+    ================================================== */
+
+    document
+        .getElementById("menuButton")
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById("sidebar")
+                    .classList.toggle("open");
+
+            }
+        );
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+# Local environment and application secrets
+.env
+.env.*
+!.env.example
+**/application-*.properties
+!**/application-*.example.properties
+**/secrets/
+**/credentials/
+**/secrets.*
+**/credentials.*
+**/*service-account*.json
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Generated build and frontend dependencies
+**/target/
+Frontend/node_modules/
+Frontend/dist/

@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Notice Details</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+            <a href="homework.html" class="nav-link">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+            <a
+                href="notices.html"
+                class="nav-link active"
+            >
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Principal
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1 id="pageTitle">
+                        Notice Details
+                    </h1>
+
+                    <span id="pageSubtitle">
+                        View school announcement
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Principal
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="notice-details-page">
+
+
+            <!-- ACTION BAR -->
+
+            <div class="action-bar">
+
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="backButton"
+                >
+                    ← Back to Notices
+                </button>
+
+
+                <div class="action-group">
+
+
+                    <!-- PRINT ONLY IN VIEW MODE -->
+
+                    <button
+                        type="button"
+                        class="print-button"
+                        id="printButton"
+                    >
+                        🖨 Print Notice
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="editButton"
+                    >
+                        ✎ Edit
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="saveButton"
+                    >
+                        ✓ Save Notice
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NOTICE CARD
+            ================================================== -->
+
+            <div
+                class="notice-detail-card"
+                id="noticeDetailCard"
+            >
+
+
+                <!-- VIEW MODE -->
+
+                <div id="viewMode">
+
+
+                    <div class="notice-header">
+
+
+                        <div class="notice-main-icon">
+                            ♢
+                        </div>
+
+
+                        <div class="notice-header-content">
+
+                            <div class="badge-row">
+
+                                <span
+                                    class="badge"
+                                    id="viewPriority"
+                                >
+                                    Medium
+                                </span>
+
+
+                                <span
+                                    class="badge"
+                                    id="viewStatus"
+                                >
+                                    Published
+                                </span>
+
+                            </div>
+
+
+                            <h2 id="viewTitle">
+                                Notice Title
+                            </h2>
+
+
+                            <div class="notice-meta">
+
+                                <span id="viewDate">
+                                    ◷ -
+                                </span>
+
+                                <span id="viewAudience">
+                                    ♙ -
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="notice-divider"></div>
+
+
+
+                    <div class="notice-body">
+
+                        <h3>
+                            Notice
+                        </h3>
+
+
+                        <p id="viewDescription">
+                            Notice content will appear here.
+                        </p>
+
+                    </div>
+
+
+
+                    <div
+                        class="specific-class-box"
+                        id="specificClassBox"
+                        style="display:none;"
+                    >
+
+                        <span>
+                            Applicable Class
+                        </span>
+
+                        <strong id="viewClass">
+                            -
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="notice-footer">
+
+
+                        <div>
+
+                            <span>
+                                Issued by
+                            </span>
+
+                            <strong>
+                                Principal / Administrator
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                EduSphere School
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EDIT / CREATE MODE
+                ================================================== -->
+
+                <div
+                    id="formMode"
+                    style="display:none;"
+                >
+
+
+                    <div class="form-heading">
+
+                        <div class="notice-main-icon">
+                            ♢
+                        </div>
+
+                        <div>
+
+                            <h2 id="formHeading">
+                                Create Notice
+                            </h2>
+
+                            <p>
+                                Fill in the details below.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <form
+                        id="noticeForm"
+                        autocomplete="off"
+                    >
+
+
+                        <!-- TITLE -->
+
+                        <div class="form-group full">
+
+                            <label for="noticeTitle">
+                                Notice Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="noticeTitle"
+                                placeholder="Enter notice title"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full">
+
+                            <label for="noticeDescription">
+                                Notice Content
+                            </label>
+
+                            <textarea
+                                id="noticeDescription"
+                                rows="8"
+                                placeholder="Write the complete notice..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+
+                        <!-- AUDIENCE -->
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label for="noticeAudience">
+                                    Audience
+                                </label>
+
+                                <select
+                                    id="noticeAudience"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select Audience
+                                    </option>
+
+                                    <option value="All Students">
+                                        All Students
+                                    </option>
+
+                                    <option value="All Teachers">
+                                        All Teachers
+                                    </option>
+
+                                    <option value="Students & Teachers">
+                                        Students & Teachers
+                                    </option>
+
+                                    <option value="Specific Class">
+                                        Specific Class
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <!-- CLASS -->
+
+                            <div
+                                class="form-group"
+                                id="classGroup"
+                                style="display:none;"
+                            >
+
+                                <label for="noticeClass">
+                                    Class
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="noticeClass"
+                                    placeholder="Example: 10-A"
+                                >
+
+                            </div>
+
+
+
+                            <!-- PRIORITY -->
+
+                            <div class="form-group">
+
+                                <label for="noticePriority">
+                                    Priority
+                                </label>
+
+                                <select
+                                    id="noticePriority"
+                                    required
+                                >
+
+                                    <option value="High">
+                                        High
+                                    </option>
+
+                                    <option
+                                        value="Medium"
+                                        selected
+                                    >
+                                        Medium
+                                    </option>
+
+                                    <option value="Low">
+                                        Low
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label for="noticeStatus">
+                                    Status
+                                </label>
+
+                                <select
+                                    id="noticeStatus"
+                                    required
+                                >
+
+                                    <option value="Published">
+                                        Published
+                                    </option>
+
+                                    <option value="Draft">
+                                        Draft
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label for="noticeDate">
+                                    Notice Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="noticeDate"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            class="form-message"
+                            id="formMessage"
+                        ></div>
+
+
+                    </form>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     CSS
+====================================================== -->
+
+<style>
+
+
+    .notice-details-page {
+
+        max-width: 1050px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+
+    /* =====================================================
+       ACTION BAR
+    ====================================================== */
+
+    .action-bar {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 15px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .action-group {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+    }
+
+
+    .primary-button,
+    .secondary-button,
+    .print-button {
+
+        height: 36px;
+
+        padding: 0 13px;
+
+        border-radius: 7px;
+
+        font-family: inherit;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        white-space: nowrap;
+
+    }
+
+
+    .primary-button {
+
+        border: 0;
+
+        background: var(--primary);
+
+        color: white;
+
+    }
+
+
+    .secondary-button {
+
+        border: 1px solid var(--border);
+
+        background: white;
+
+        color: var(--text-secondary);
+
+    }
+
+
+    .print-button {
+
+        border: 1px solid var(--primary);
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+    }
+
+
+    .primary-button:hover,
+    .secondary-button:hover,
+    .print-button:hover {
+
+        opacity: .85;
+
+    }
+
+
+
+    /* =====================================================
+       DETAIL CARD
+    ====================================================== */
+
+    .notice-detail-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        overflow: hidden;
+
+    }
+
+
+
+    /* =====================================================
+       VIEW HEADER
+    ====================================================== */
+
+    .notice-header {
+
+        display: flex;
+
+        gap: 15px;
+
+        padding: 30px;
+
+    }
+
+
+    .notice-main-icon {
+
+        width: 48px;
+
+        height: 48px;
+
+        min-width: 48px;
+
+        border-radius: 12px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 15px;
+
+        font-weight: 800;
+
+    }
+
+
+    .notice-header-content {
+
+        flex: 1;
+
+    }
+
+
+    .badge-row {
+
+        display: flex;
+
+        gap: 6px;
+
+        margin-bottom: 8px;
+
+    }
+
+
+    .badge {
+
+        display: inline-flex;
+
+        padding: 4px 8px;
+
+        border-radius: 5px;
+
+        font-size: 6px;
+
+        font-weight: 800;
+
+        background: #f1f5f9;
+
+        color: #475569;
+
+    }
+
+
+    .badge.high {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .badge.medium {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .badge.low {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .badge.published {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .badge.draft {
+
+        background: #f1f5f9;
+
+        color: #475569;
+
+    }
+
+
+    .notice-header h2 {
+
+        font-size: 20px;
+
+        line-height: 1.3;
+
+    }
+
+
+    .notice-meta {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 14px;
+
+        margin-top: 8px;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .notice-divider {
+
+        height: 1px;
+
+        background: var(--border);
+
+    }
+
+
+
+    /* =====================================================
+       NOTICE BODY
+    ====================================================== */
+
+    .notice-body {
+
+        padding: 28px 30px;
+
+    }
+
+
+    .notice-body h3 {
+
+        margin-bottom: 12px;
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+
+        text-transform: uppercase;
+
+    }
+
+
+    .notice-body p {
+
+        color: var(--text);
+
+        font-size: 10px;
+
+        line-height: 1.9;
+
+        white-space: pre-wrap;
+
+    }
+
+
+    .specific-class-box {
+
+        margin: 0 30px 25px;
+
+        padding: 13px;
+
+        background: #f8fafc;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+    }
+
+
+    .specific-class-box span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+    .specific-class-box strong {
+
+        display: block;
+
+        margin-top: 4px;
+
+        font-size: 10px;
+
+    }
+
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .notice-footer {
+
+        display: flex;
+
+        align-items: flex-end;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+        margin: 0 30px;
+
+        padding: 20px 0 28px;
+
+        border-top: 1px solid var(--border);
+
+    }
+
+
+    .notice-footer span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+    .notice-footer strong {
+
+        display: block;
+
+        margin-top: 4px;
+
+        font-size: 8px;
+
+    }
+
+
+
+    /* =====================================================
+       FORM
+    ====================================================== */
+
+    #formMode {
+
+        padding: 28px 30px 35px;
+
+    }
+
+
+    .form-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        padding-bottom: 20px;
+
+        margin-bottom: 20px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .form-heading h2 {
+
+        font-size: 17px;
+
+    }
+
+
+    .form-heading p {
+
+        margin-top: 4px;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .form-row {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 13px;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .form-group {
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .form-group.full {
+
+        width: 100%;
+
+    }
+
+
+    .form-group label {
+
+        display: block;
+
+        margin-bottom: 6px;
+
+        color: var(--text);
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+    }
+
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+
+        width: 100%;
+
+        border: 1px solid var(--border);
+
+        border-radius: 7px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        outline: none;
+
+    }
+
+
+    .form-group input,
+    .form-group select {
+
+        height: 39px;
+
+        padding: 0 10px;
+
+    }
+
+
+    .form-group textarea {
+
+        padding: 10px;
+
+        resize: vertical;
+
+        line-height: 1.6;
+
+    }
+
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+
+        border-color: var(--primary);
+
+    }
+
+
+    .form-message {
+
+        min-height: 20px;
+
+        color: #dc2626;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+    }
+
+
+
+    /* =====================================================
+       PRINT
+    ====================================================== */
+
+    @media print {
+
+
+        @page {
+
+            size: A4;
+
+            margin: 15mm;
+
+        }
+
+
+        body {
+
+            background: white !important;
+
+        }
+
+
+        .sidebar,
+        .topbar,
+        .action-bar {
+
+            display: none !important;
+
+        }
+
+
+        .admin-layout {
+
+            display: block !important;
+
+        }
+
+
+        .admin-main {
+
+            margin: 0 !important;
+
+            width: 100% !important;
+
+        }
+
+
+        .notice-details-page {
+
+            max-width: none;
+
+            padding: 0;
+
+        }
+
+
+        .notice-detail-card {
+
+            border: 0;
+
+            box-shadow: none;
+
+            border-radius: 0;
+
+        }
+
+
+        .notice-header {
+
+            padding: 15px 0 20px;
+
+        }
+
+
+        .notice-body {
+
+            padding: 25px 0;
+
+        }
+
+
+        .specific-class-box {
+
+            margin-left: 0;
+
+            margin-right: 0;
+
+        }
+
+
+        .notice-footer {
+
+            margin-left: 0;
+
+            margin-right: 0;
+
+        }
+
+
+        #formMode {
+
+            display: none !important;
+
+        }
+
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 700px) {
+
+
+        .notice-details-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .action-bar {
+
+            align-items: stretch;
+
+            flex-direction: column;
+
+        }
+
+
+        .action-group {
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .action-group button {
+
+            flex: 1;
+
+        }
+
+
+        .notice-header {
+
+            padding: 22px;
+
+        }
+
+
+        .notice-body {
+
+            padding: 22px;
+
+        }
+
+
+        .notice-footer {
+
+            margin: 0 22px;
+
+        }
+
+
+        .form-row {
+
+            grid-template-columns: 1fr;
+
+            gap: 0;
+
+        }
+
+
+    }
+
+
+</style>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="../app.js"></script>
+
+
+<script>
+
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const viewMode =
+        document.getElementById(
+            "viewMode"
+        );
+
+
+    const formMode =
+        document.getElementById(
+            "formMode"
+        );
+
+
+    const editButton =
+        document.getElementById(
+            "editButton"
+        );
+
+
+    const saveButton =
+        document.getElementById(
+            "saveButton"
+        );
+
+
+    const printButton =
+        document.getElementById(
+            "printButton"
+        );
+
+
+    const form =
+        document.getElementById(
+            "noticeForm"
+        );
+
+
+    const audience =
+        document.getElementById(
+            "noticeAudience"
+        );
+
+
+    const classGroup =
+        document.getElementById(
+            "classGroup"
+        );
+
+
+
+    /* =====================================================
+       SELECTED NOTICE
+    ====================================================== */
+
+    const selectedNoticeId =
+        sessionStorage.getItem(
+            "selectedNoticeId"
+        );
+
+
+    const noticeEditMode =
+        sessionStorage.getItem(
+            "noticeEditMode"
+        );
+
+
+
+    /* =====================================================
+       DEMO NOTICES
+    ====================================================== */
+
+    const demoNotices = [
+
+        {
+
+            id: "notice001",
+
+            title:
+                "Annual Sports Day 2026",
+
+            description:
+                "The annual sports day will be conducted on 15 September 2026. All students are requested to participate actively.",
+
+            audience:
+                "All Students",
+
+            priority:
+                "High",
+
+            status:
+                "Published",
+
+            date:
+                "28 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice002",
+
+            title:
+                "Parent Teacher Meeting",
+
+            description:
+                "Parent Teacher Meeting will be held on Saturday. Parents are requested to attend the meeting as per the schedule.",
+
+            audience:
+                "Students & Teachers",
+
+            priority:
+                "Medium",
+
+            status:
+                "Published",
+
+            date:
+                "26 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice003",
+
+            title:
+                "Teacher Staff Meeting",
+
+            description:
+                "All teachers are requested to attend the staff meeting in the conference room at 2:00 PM.",
+
+            audience:
+                "All Teachers",
+
+            priority:
+                "Medium",
+
+            status:
+                "Published",
+
+            date:
+                "25 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice004",
+
+            title:
+                "Independence Day Holiday",
+
+            description:
+                "The school will remain closed on the occasion of Independence Day.",
+
+            audience:
+                "Students & Teachers",
+
+            priority:
+                "Low",
+
+            status:
+                "Published",
+
+            date:
+                "14 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice005",
+
+            title:
+                "Library Book Submission",
+
+            description:
+                "Students of Class 10 are requested to return all library books before the examination.",
+
+            audience:
+                "Specific Class",
+
+            className:
+                "10-A",
+
+            priority:
+                "Medium",
+
+            status:
+                "Draft",
+
+            date:
+                "12 Aug 2026"
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD SAVED NOTICES
+    ====================================================== */
+
+    const savedNotices =
+        JSON.parse(
+
+            localStorage.getItem(
+                "schoolNotices"
+            ) || "[]"
+
+        );
+
+
+    let notices = [
+
+        ...demoNotices,
+
+        ...savedNotices
+
+    ];
+
+
+
+    /* =====================================================
+       FIND NOTICE
+    ====================================================== */
+
+    let selectedNotice =
+        notices.find(
+            notice =>
+                String(notice.id) ===
+                String(selectedNoticeId)
+        );
+
+
+
+    /* =====================================================
+       FORMAT DATE
+    ====================================================== */
+
+    function formatDisplayDate(
+        date
+    ) {
+
+        if (!date) {
+
+            return "-";
+
+        }
+
+
+        /*
+         * Already formatted dates such as:
+         * 28 Aug 2026
+         */
+
+        if (
+            date.includes(" ")
+        ) {
+
+            return date;
+
+        }
+
+
+        const parsed =
+            new Date(date);
+
+
+        if (
+            Number.isNaN(
+                parsed.getTime()
+            )
+        ) {
+
+            return date;
+
+        }
+
+
+        return parsed.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       TODAY
+    ====================================================== */
+
+    function getToday() {
+
+        const date =
+            new Date();
+
+
+        const year =
+            date.getFullYear();
+
+
+        const month =
+            String(
+                date.getMonth() + 1
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const day =
+            String(
+                date.getDate()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+
+
+    /* =====================================================
+       VIEW NOTICE
+    ====================================================== */
+
+    function loadViewMode() {
+
+
+        if (!selectedNotice) {
+
+            document.getElementById(
+                "viewTitle"
+            ).textContent =
+                "Notice Not Found";
+
+
+            document.getElementById(
+                "viewDescription"
+            ).textContent =
+                "The selected notice could not be found.";
+
+
+            editButton.style.display =
+                "none";
+
+
+            printButton.style.display =
+                "none";
+
+
+            saveButton.style.display =
+                "none";
+
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "viewTitle"
+        ).textContent =
+            selectedNotice.title;
+
+
+        document.getElementById(
+            "viewDescription"
+        ).textContent =
+            selectedNotice.description;
+
+
+        document.getElementById(
+            "viewDate"
+        ).textContent =
+            "◷ " +
+            formatDisplayDate(
+                selectedNotice.date
+            );
+
+
+        let audienceText =
+            selectedNotice.audience;
+
+
+        if (
+            selectedNotice.audience ===
+            "Specific Class" &&
+            selectedNotice.className
+        ) {
+
+            audienceText +=
+                " • " +
+                selectedNotice.className;
+
+        }
+
+
+        document.getElementById(
+            "viewAudience"
+        ).textContent =
+            "♙ " +
+            audienceText;
+
+
+        const priorityElement =
+            document.getElementById(
+                "viewPriority"
+            );
+
+
+        priorityElement.textContent =
+            selectedNotice.priority;
+
+
+        priorityElement.className =
+            "badge " +
+            selectedNotice.priority
+                .toLowerCase();
+
+
+        const statusElement =
+            document.getElementById(
+                "viewStatus"
+            );
+
+
+        statusElement.textContent =
+            selectedNotice.status;
+
+
+        statusElement.className =
+            "badge " +
+            selectedNotice.status
+                .toLowerCase();
+
+
+        if (
+            selectedNotice.audience ===
+            "Specific Class"
+        ) {
+
+            document.getElementById(
+                "specificClassBox"
+            ).style.display =
+                "block";
+
+
+            document.getElementById(
+                "viewClass"
+            ).textContent =
+                selectedNotice.className ||
+                "-";
+
+        } else {
+
+            document.getElementById(
+                "specificClassBox"
+            ).style.display =
+                "none";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       LOAD FORM
+    ====================================================== */
+
+    function loadForm(
+        mode
+    ) {
+
+
+        viewMode.style.display =
+            "none";
+
+
+        formMode.style.display =
+            "block";
+
+
+        editButton.style.display =
+            "none";
+
+
+        printButton.style.display =
+            "none";
+
+
+        saveButton.style.display =
+            "inline-flex";
+
+
+        if (
+            mode ===
+            "create"
+        ) {
+
+
+            document.getElementById(
+                "pageTitle"
+            ).textContent =
+                "Create Notice";
+
+
+            document.getElementById(
+                "pageSubtitle"
+            ).textContent =
+                "Create a new school announcement";
+
+
+            document.getElementById(
+                "formHeading"
+            ).textContent =
+                "Create Notice";
+
+
+            form.reset();
+
+
+            document.getElementById(
+                "noticeDate"
+            ).value =
+                getToday();
+
+
+            document.getElementById(
+                "noticePriority"
+            ).value =
+                "Medium";
+
+
+            document.getElementById(
+                "noticeStatus"
+            ).value =
+                "Published";
+
+
+            updateClassField();
+
+
+            return;
+
+        }
+
+
+
+        if (
+            !selectedNotice
+        ) {
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "pageTitle"
+        ).textContent =
+            "Edit Notice";
+
+
+        document.getElementById(
+            "pageSubtitle"
+        ).textContent =
+            "Update school announcement";
+
+
+        document.getElementById(
+            "formHeading"
+        ).textContent =
+            "Edit Notice";
+
+
+        document.getElementById(
+            "noticeTitle"
+        ).value =
+            selectedNotice.title;
+
+
+        document.getElementById(
+            "noticeDescription"
+        ).value =
+            selectedNotice.description;
+
+
+        document.getElementById(
+            "noticeAudience"
+        ).value =
+            selectedNotice.audience;
+
+
+        document.getElementById(
+            "noticeClass"
+        ).value =
+            selectedNotice.className ||
+            "";
+
+
+        document.getElementById(
+            "noticePriority"
+        ).value =
+            selectedNotice.priority;
+
+
+        document.getElementById(
+            "noticeStatus"
+        ).value =
+            selectedNotice.status;
+
+
+        let dateValue =
+            selectedNotice.date;
+
+
+        if (
+            dateValue &&
+            dateValue.includes(" ")
+        ) {
+
+            const parsed =
+                new Date(dateValue);
+
+
+            if (
+                !Number.isNaN(
+                    parsed.getTime()
+                )
+            ) {
+
+                dateValue =
+                    parsed
+                        .toISOString()
+                        .split("T")[0];
+
+            }
+
+        }
+
+
+        document.getElementById(
+            "noticeDate"
+        ).value =
+            dateValue || getToday();
+
+
+        updateClassField();
+
+    }
+
+
+
+    /* =====================================================
+       AUDIENCE / CLASS
+    ====================================================== */
+
+    function updateClassField() {
+
+
+        if (
+            audience.value ===
+            "Specific Class"
+        ) {
+
+            classGroup.style.display =
+                "block";
+
+
+            document.getElementById(
+                "noticeClass"
+            ).required =
+                true;
+
+        } else {
+
+            classGroup.style.display =
+                "none";
+
+
+            document.getElementById(
+                "noticeClass"
+            ).required =
+                false;
+
+
+            document.getElementById(
+                "noticeClass"
+            ).value =
+                "";
+
+        }
+
+    }
+
+
+    audience.addEventListener(
+        "change",
+        updateClassField
+    );
+
+
+
+    /* =====================================================
+       SAVE NOTICE
+    ====================================================== */
+
+    function saveNotice() {
+
+
+        const title =
+            document.getElementById(
+                "noticeTitle"
+            ).value.trim();
+
+
+        const description =
+            document.getElementById(
+                "noticeDescription"
+            ).value.trim();
+
+
+        const audienceValue =
+            document.getElementById(
+                "noticeAudience"
+            ).value;
+
+
+        const className =
+            document.getElementById(
+                "noticeClass"
+            ).value.trim();
+
+
+        const priority =
+            document.getElementById(
+                "noticePriority"
+            ).value;
+
+
+        const status =
+            document.getElementById(
+                "noticeStatus"
+            ).value;
+
+
+        const date =
+            document.getElementById(
+                "noticeDate"
+            ).value;
+
+
+        const message =
+            document.getElementById(
+                "formMessage"
+            );
+
+
+        message.textContent =
+            "";
+
+
+        if (!title) {
+
+            message.textContent =
+                "Please enter a notice title.";
+
+            return;
+
+        }
+
+
+        if (!description) {
+
+            message.textContent =
+                "Please enter notice content.";
+
+            return;
+
+        }
+
+
+        if (!audienceValue) {
+
+            message.textContent =
+                "Please select the audience.";
+
+            return;
+
+        }
+
+
+        if (
+            audienceValue ===
+            "Specific Class" &&
+            !className
+        ) {
+
+            message.textContent =
+                "Please enter the class.";
+
+            return;
+
+        }
+
+
+        if (!date) {
+
+            message.textContent =
+                "Please select the notice date.";
+
+            return;
+
+        }
+
+
+        const noticeData = {
+
+            title:
+                title,
+
+            description:
+                description,
+
+            audience:
+                audienceValue,
+
+            className:
+                audienceValue ===
+                "Specific Class"
+                    ? className
+                    : "",
+
+            priority:
+                priority,
+
+            status:
+                status,
+
+            date:
+                date
+
+        };
+
+
+
+        /* ================================================
+           EDIT EXISTING NOTICE
+        ================================================= */
+
+        if (
+            selectedNotice &&
+            noticeEditMode ===
+            "true"
+        ) {
+
+
+            const index =
+                notices.findIndex(
+                    notice =>
+                        String(
+                            notice.id
+                        ) ===
+                        String(
+                            selectedNotice.id
+                        )
+                );
+
+
+            if (
+                index !== -1
+            ) {
+
+                notices[index] = {
+
+                    ...notices[index],
+
+                    ...noticeData
+
+                };
+
+            }
+
+        }
+
+        /* ================================================
+           CREATE NEW NOTICE
+        ================================================= */
+
+        else {
+
+
+            const newNotice = {
+
+                id:
+                    "notice-" +
+                    Date.now(),
+
+                ...noticeData
+
+            };
+
+
+            notices.push(
+                newNotice
+            );
+
+        }
+
+
+
+        saveNotices();
+
+
+        /*
+         * Clear mode so refresh does not
+         * accidentally create/edit again.
+         */
+
+        sessionStorage.removeItem(
+            "noticeEditMode"
+        );
+
+
+        /*
+         * Return to notices list.
+         */
+
+        window.location.href =
+            "notices.html";
+
+    }
+
+
+
+    /* =====================================================
+       SAVE LOCAL STORAGE
+    ====================================================== */
+
+    function saveNotices() {
+
+
+        /*
+         * Demo notices stay in the page.
+         * Only user-created/edited notices
+         * are stored in localStorage.
+         */
+
+        const customNotices =
+            notices.filter(
+                notice =>
+                    !demoNotices.some(
+                        demo =>
+                            String(
+                                demo.id
+                            ) ===
+                            String(
+                                notice.id
+                            )
+                    )
+            );
+
+
+        localStorage.setItem(
+
+            "schoolNotices",
+
+            JSON.stringify(
+                customNotices
+            )
+
+        );
+
+    }
+
+
+
+    /* =====================================================
+       EDIT BUTTON
+    ====================================================== */
+
+    editButton.addEventListener(
+        "click",
+        function () {
+
+
+            sessionStorage.setItem(
+                "noticeEditMode",
+                "true"
+            );
+
+
+            loadForm(
+                "edit"
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       SAVE BUTTON
+    ====================================================== */
+
+    saveButton.addEventListener(
+        "click",
+        function () {
+
+            if (
+                form.checkValidity()
+            ) {
+
+                saveNotice();
+
+            } else {
+
+                form.reportValidity();
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       PRINT NOTICE
+    ====================================================== */
+
+    printButton.addEventListener(
+        "click",
+        function () {
+
+            /*
+             * Print only the specific
+             * notice page.
+             */
+
+            window.print();
+
+        }
+    );
+
+
+
+    /* =====================================================
+       BACK BUTTON
+    ====================================================== */
+
+    document
+        .getElementById(
+            "backButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "notices.html";
+
+            }
+        );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIAL PAGE MODE
+    ====================================================== */
+
+    if (
+        noticeEditMode ===
+        "create"
+    ) {
+
+        loadForm(
+            "create"
+        );
+
+    }
+
+    else if (
+        noticeEditMode ===
+        "true"
+    ) {
+
+        loadForm(
+            "edit"
+        );
+
+    }
+
+    else {
+
+        loadViewMode();
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

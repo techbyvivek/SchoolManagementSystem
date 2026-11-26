@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Edit Class</title>
+
+    <link rel="stylesheet" href="../global.css">
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+            <a href="classes.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+            <a href="homework.html" class="nav-link">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+                <div>
+
+                    <h1>
+                        Edit Class
+                    </h1>
+
+                    <span>
+                        Class Management
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE -->
+
+        <section class="edit-class-page">
+
+
+            <div class="page-heading">
+
+                <a
+                    href="classes.html"
+                    class="back-link"
+                >
+                    ← Back to Classes
+                </a>
+
+                <p class="page-eyebrow">
+                    ACADEMIC MANAGEMENT
+                </p>
+
+                <h2>
+                    Edit Class
+                </h2>
+
+                <p>
+                    Update class information, teacher and subjects.
+                </p>
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form id="editClassForm">
+
+
+                <!-- CLASS INFORMATION -->
+
+                <div class="form-card">
+
+                    <div class="form-card-header">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Class Information
+                            </h3>
+
+                            <p>
+                                Update basic class information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-field">
+
+                            <label for="grade">
+                                Class / Grade
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="grade"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Class
+                                </option>
+
+                                <option value="1">
+                                    Class 1
+                                </option>
+
+                                <option value="2">
+                                    Class 2
+                                </option>
+
+                                <option value="3">
+                                    Class 3
+                                </option>
+
+                                <option value="4">
+                                    Class 4
+                                </option>
+
+                                <option value="5">
+                                    Class 5
+                                </option>
+
+                                <option value="6">
+                                    Class 6
+                                </option>
+
+                                <option value="7">
+                                    Class 7
+                                </option>
+
+                                <option value="8">
+                                    Class 8
+                                </option>
+
+                                <option value="9">
+                                    Class 9
+                                </option>
+
+                                <option value="10">
+                                    Class 10
+                                </option>
+
+                                <option value="11">
+                                    Class 11
+                                </option>
+
+                                <option value="12">
+                                    Class 12
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="section">
+                                Section
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="section"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Section
+                                </option>
+
+                                <option value="A">
+                                    Section A
+                                </option>
+
+                                <option value="B">
+                                    Section B
+                                </option>
+
+                                <option value="C">
+                                    Section C
+                                </option>
+
+                                <option value="D">
+                                    Section D
+                                </option>
+
+                                <option value="E">
+                                    Section E
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="stream">
+                                Stream
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="stream"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Stream
+                                </option>
+
+                                <option value="General">
+                                    General
+                                </option>
+
+                                <option value="Science">
+                                    Science
+                                </option>
+
+                                <option value="Commerce">
+                                    Commerce
+                                </option>
+
+                                <option value="Arts">
+                                    Arts
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="academicYear">
+                                Academic Year
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="academicYear"
+                                required
+                            >
+
+                                <option value="2026-27">
+                                    2026-27
+                                </option>
+
+                                <option value="2027-28">
+                                    2027-28
+                                </option>
+
+                                <option value="2028-29">
+                                    2028-29
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="capacity">
+                                Student Capacity
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="capacity"
+                                min="1"
+                                max="200"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="students">
+                                Current Students
+                            </label>
+
+                            <input
+                                type="number"
+                                id="students"
+                                min="0"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="roomNumber">
+                                Room Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="roomNumber"
+                                placeholder="e.g. Room 204"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CLASS TEACHER -->
+
+                <div class="form-card">
+
+                    <div class="form-card-header">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Class Teacher
+                            </h3>
+
+                            <p>
+                                Assign the teacher responsible for this class.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+
+                            <label for="classTeacher">
+                                Class Teacher
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="classTeacher"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Class Teacher
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SUBJECTS -->
+
+                <div class="form-card">
+
+                    <div class="form-card-header">
+
+                        <div class="section-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Subjects
+                            </h3>
+
+                            <p>
+                                Select subjects taught in this class.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-checkbox-grid">
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Mathematics"
+                            >
+
+                            <span>
+                                Mathematics
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Science"
+                            >
+
+                            <span>
+                                Science
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="English"
+                            >
+
+                            <span>
+                                English
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Social Science"
+                            >
+
+                            <span>
+                                Social Science
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Computer Science"
+                            >
+
+                            <span>
+                                Computer Science
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Hindi"
+                            >
+
+                            <span>
+                                Hindi
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Physics"
+                            >
+
+                            <span>
+                                Physics
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Chemistry"
+                            >
+
+                            <span>
+                                Chemistry
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Accountancy"
+                            >
+
+                            <span>
+                                Accountancy
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Business Studies"
+                            >
+
+                            <span>
+                                Business Studies
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Economics"
+                            >
+
+                            <span>
+                                Economics
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="History"
+                            >
+
+                            <span>
+                                History
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Political Science"
+                            >
+
+                            <span>
+                                Political Science
+                            </span>
+
+                        </label>
+
+
+                        <label class="subject-check">
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="Geography"
+                            >
+
+                            <span>
+                                Geography
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="classes.html"
+                        class="cancel-button"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Changes
+                        <span>✓</span>
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    .edit-class-page {
+
+        max-width: 1100px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    .page-heading {
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+        margin-bottom: 13px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .page-heading > p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        margin-top: 5px;
+
+    }
+
+
+    .form-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 14px;
+
+        padding: 23px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .form-card-header {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        padding-bottom: 18px;
+
+        margin-bottom: 20px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .section-number {
+
+        width: 32px;
+
+        height: 32px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .form-card-header h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .form-card-header p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .form-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 18px 16px;
+
+    }
+
+
+    .form-field label {
+
+        display: block;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .form-field label span {
+
+        color: var(--danger);
+
+    }
+
+
+    .form-field input,
+
+    .form-field select {
+
+        width: 100%;
+
+        padding: 11px 12px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-size: 12px;
+
+        outline: none;
+
+    }
+
+
+    .form-field input:focus,
+
+    .form-field select:focus {
+
+        border-color: var(--primary);
+
+        background: white;
+
+        box-shadow:
+            0 0 0 3px
+            rgba(37, 99, 235, .08);
+
+    }
+
+
+    .subject-checkbox-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 10px;
+
+    }
+
+
+    .subject-check {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        padding: 12px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        cursor: pointer;
+
+        background: #fcfcfd;
+
+        font-size: 10px;
+
+        font-weight: 600;
+
+    }
+
+
+    .subject-check:hover {
+
+        border-color: var(--primary);
+
+        background: var(--primary-light);
+
+    }
+
+
+    .subject-check input {
+
+        accent-color: var(--primary);
+
+    }
+
+
+    .form-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 10px;
+
+        margin-top: 18px;
+
+    }
+
+
+    .cancel-button {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 11px 17px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+    }
+
+
+    .form-actions .primary-button {
+
+        min-width: 140px;
+
+        justify-content: center;
+
+    }
+
+
+    .form-message {
+
+        min-height: 20px;
+
+        text-align: right;
+
+        font-size: 11px;
+
+        margin-top: 8px;
+
+    }
+
+
+    .form-message.success {
+
+        color: var(--success);
+
+    }
+
+
+    .form-message.error {
+
+        color: var(--danger);
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .edit-class-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .form-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .subject-checkbox-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .form-card {
+
+            padding: 18px;
+
+        }
+
+
+        .form-actions {
+
+            flex-direction: column-reverse;
+
+        }
+
+
+        .form-actions a,
+
+        .form-actions button {
+
+            width: 100%;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       GET CLASS ID
+    ====================================================== */
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    const classId =
+        params.get("id");
+
+
+
+    /* =====================================================
+       DEFAULT CLASSES
+    ====================================================== */
+
+    const defaultClasses = [
+
+        {
+            id: 1,
+            name: "9-A",
+            grade: "9",
+            section: "A",
+            stream: "General",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Two",
+            teacherId: 2,
+            capacity: 40,
+            students: 32,
+            roomNumber: "101",
+            subjects: [
+                "Mathematics",
+                "Science",
+                "English",
+                "Social Science",
+                "Hindi"
+            ]
+        },
+
+        {
+            id: 2,
+            name: "9-B",
+            grade: "9",
+            section: "B",
+            stream: "General",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Three",
+            teacherId: 3,
+            capacity: 40,
+            students: 30,
+            roomNumber: "102",
+            subjects: [
+                "Mathematics",
+                "Science",
+                "English",
+                "Social Science",
+                "Hindi"
+            ]
+        },
+
+        {
+            id: 3,
+            name: "10-A",
+            grade: "10",
+            section: "A",
+            stream: "General",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher One",
+            teacherId: 1,
+            capacity: 40,
+            students: 35,
+            roomNumber: "201",
+            subjects: [
+                "Mathematics",
+                "Science",
+                "English",
+                "Social Science",
+                "Computer Science"
+            ]
+        },
+
+        {
+            id: 4,
+            name: "10-B",
+            grade: "10",
+            section: "B",
+            stream: "General",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Four",
+            teacherId: 4,
+            capacity: 40,
+            students: 33,
+            roomNumber: "202",
+            subjects: [
+                "Mathematics",
+                "Science",
+                "English",
+                "Social Science",
+                "Computer Science"
+            ]
+        },
+
+        {
+            id: 5,
+            name: "11-A",
+            grade: "11",
+            section: "A",
+            stream: "Science",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Five",
+            teacherId: 5,
+            capacity: 40,
+            students: 28,
+            roomNumber: "301",
+            subjects: [
+                "Physics",
+                "Chemistry",
+                "Mathematics",
+                "Computer Science",
+                "English"
+            ]
+        },
+
+        {
+            id: 6,
+            name: "11-B",
+            grade: "11",
+            section: "B",
+            stream: "Commerce",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Four",
+            teacherId: 4,
+            capacity: 40,
+            students: 26,
+            roomNumber: "302",
+            subjects: [
+                "Accountancy",
+                "Business Studies",
+                "Economics",
+                "Mathematics",
+                "English"
+            ]
+        },
+
+        {
+            id: 7,
+            name: "12-A",
+            grade: "12",
+            section: "A",
+            stream: "Science",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Five",
+            teacherId: 5,
+            capacity: 40,
+            students: 30,
+            roomNumber: "401",
+            subjects: [
+                "Physics",
+                "Chemistry",
+                "Mathematics",
+                "Computer Science",
+                "English"
+            ]
+        },
+
+        {
+            id: 8,
+            name: "12-B",
+            grade: "12",
+            section: "B",
+            stream: "Arts",
+            academicYear: "2026-27",
+            classTeacher: "Sample Teacher Three",
+            teacherId: 3,
+            capacity: 40,
+            students: 27,
+            roomNumber: "402",
+            subjects: [
+                "History",
+                "Political Science",
+                "Geography",
+                "English",
+                "Hindi"
+            ]
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD SAVED CLASSES
+    ====================================================== */
+
+    const savedClasses =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolClasses"
+            ) || "[]"
+        );
+
+
+
+    /* =====================================================
+       FIND CLASS
+    ====================================================== */
+
+    let selectedClass =
+        savedClasses.find(
+            item =>
+                String(item.id) ===
+                String(classId)
+        );
+
+
+    /*
+     * If it is a demo class, use the
+     * default class data.
+     */
+
+    if (!selectedClass) {
+
+        selectedClass =
+            defaultClasses.find(
+                item =>
+                    String(item.id) ===
+                    String(classId)
+            );
+
+    }
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const form =
+        document.getElementById(
+            "editClassForm"
+        );
+
+
+    const teacherSelect =
+        document.getElementById(
+            "classTeacher"
+        );
+
+
+    const message =
+        document.getElementById(
+            "formMessage"
+        );
+
+
+
+    /* =====================================================
+       TEACHERS
+    ====================================================== */
+
+    const defaultTeachers = [
+
+        {
+            id: 1,
+            name: "Sample Teacher One",
+            subject: "Mathematics"
+        },
+
+        {
+            id: 2,
+            name: "Sample Teacher Two",
+            subject: "Science"
+        },
+
+        {
+            id: 3,
+            name: "Sample Teacher Three",
+            subject: "English"
+        },
+
+        {
+            id: 4,
+            name: "Sample Teacher Four",
+            subject: "Social Science"
+        },
+
+        {
+            id: 5,
+            name: "Sample Teacher Five",
+            subject: "Computer Science"
+        }
+
+    ];
+
+
+    const savedTeachers =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolTeachers"
+            ) || "[]"
+        );
+
+
+    const teachers = [
+
+        ...defaultTeachers,
+
+        ...savedTeachers
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD TEACHERS
+    ====================================================== */
+
+    teachers.forEach(
+        teacher => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                teacher.id;
+
+            option.textContent =
+                `${teacher.name} — ${teacher.subject}`;
+
+            teacherSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       CLASS NOT FOUND
+    ====================================================== */
+
+    if (!selectedClass) {
+
+        message.textContent =
+            "Class not found.";
+
+        message.className =
+            "form-message error";
+
+        form.style.display =
+            "none";
+
+    }
+
+
+
+    /* =====================================================
+       LOAD CLASS DATA
+    ====================================================== */
+
+    if (selectedClass) {
+
+        document.getElementById(
+            "grade"
+        ).value =
+            selectedClass.grade || "";
+
+
+        document.getElementById(
+            "section"
+        ).value =
+            selectedClass.section || "";
+
+
+        document.getElementById(
+            "stream"
+        ).value =
+            selectedClass.stream || "General";
+
+
+        document.getElementById(
+            "academicYear"
+        ).value =
+            selectedClass.academicYear ||
+            "2026-27";
+
+
+        document.getElementById(
+            "capacity"
+        ).value =
+            selectedClass.capacity || 40;
+
+
+        document.getElementById(
+            "students"
+        ).value =
+            selectedClass.students || 0;
+
+
+        document.getElementById(
+            "roomNumber"
+        ).value =
+            selectedClass.roomNumber || "";
+
+
+        teacherSelect.value =
+            selectedClass.teacherId || "";
+
+
+
+        /* Subjects */
+
+        const selectedSubjects =
+            selectedClass.subjects || [];
+
+
+        document
+            .querySelectorAll(
+                'input[name="subjects"]'
+            )
+            .forEach(
+                checkbox => {
+
+                    checkbox.checked =
+                        selectedSubjects.includes(
+                            checkbox.value
+                        );
+
+                }
+            );
+
+    }
+
+
+
+    /* =====================================================
+       SAVE CHANGES
+    ====================================================== */
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            if (!selectedClass) {
+
+                return;
+
+            }
+
+
+
+            const grade =
+                document.getElementById(
+                    "grade"
+                ).value;
+
+
+            const section =
+                document.getElementById(
+                    "section"
+                ).value;
+
+
+            const stream =
+                document.getElementById(
+                    "stream"
+                ).value;
+
+
+            const academicYear =
+                document.getElementById(
+                    "academicYear"
+                ).value;
+
+
+            const capacity =
+                Number(
+                    document.getElementById(
+                        "capacity"
+                    ).value
+                );
+
+
+            const students =
+                Number(
+                    document.getElementById(
+                        "students"
+                    ).value
+                );
+
+
+            const teacherId =
+                Number(
+                    teacherSelect.value
+                );
+
+
+            const roomNumber =
+                document.getElementById(
+                    "roomNumber"
+                ).value.trim();
+
+
+
+            /* VALIDATION */
+
+            if (students > capacity) {
+
+                message.textContent =
+                    "Current students cannot be greater than capacity.";
+
+                message.className =
+                    "form-message error";
+
+                return;
+
+            }
+
+
+            const selectedSubjects =
+                Array.from(
+                    document.querySelectorAll(
+                        'input[name="subjects"]:checked'
+                    )
+                )
+                .map(
+                    checkbox =>
+                        checkbox.value
+                );
+
+
+            if (
+                selectedSubjects.length === 0
+            ) {
+
+                message.textContent =
+                    "Please select at least one subject.";
+
+                message.className =
+                    "form-message error";
+
+                return;
+
+            }
+
+
+
+            const teacher =
+                teachers.find(
+                    item =>
+                        Number(item.id) ===
+                        teacherId
+                );
+
+
+            if (!teacher) {
+
+                message.textContent =
+                    "Please select a class teacher.";
+
+                message.className =
+                    "form-message error";
+
+                return;
+
+            }
+
+
+
+            /* NEW CLASS NAME */
+
+            const newName =
+                `${grade}-${section}`;
+
+
+
+            /* =================================================
+               SAVED DATA
+            ================================================== */
+
+            let saved =
+                JSON.parse(
+                    localStorage.getItem(
+                        "schoolClasses"
+                    ) || "[]"
+                );
+
+
+
+            /*
+             * Demo classes don't originally
+             * exist in localStorage.
+             *
+             * We create a local copy when
+             * they are edited.
+             */
+
+            const index =
+                saved.findIndex(
+                    item =>
+                        String(item.id) ===
+                        String(selectedClass.id)
+                );
+
+
+
+            const updatedClass = {
+
+                ...selectedClass,
+
+                id:
+                    selectedClass.id,
+
+                name:
+                    newName,
+
+                grade:
+                    grade,
+
+                section:
+                    section,
+
+                stream:
+                    stream,
+
+                academicYear:
+                    academicYear,
+
+                classTeacher:
+                    teacher.name,
+
+                teacherId:
+                    teacher.id,
+
+                capacity:
+                    capacity,
+
+                students:
+                    students,
+
+                roomNumber:
+                    roomNumber,
+
+                subjects:
+                    selectedSubjects,
+
+                updatedAt:
+                    new Date()
+                        .toISOString()
+
+            };
+
+
+
+            if (index !== -1) {
+
+                saved[index] =
+                    updatedClass;
+
+            } else {
+
+                saved.push(
+                    updatedClass
+                );
+
+            }
+
+
+
+            /* SAVE */
+
+            localStorage.setItem(
+                "schoolClasses",
+                JSON.stringify(
+                    saved
+                )
+            );
+
+
+
+            /* SUCCESS */
+
+            message.textContent =
+                "Class updated successfully.";
+
+            message.className =
+                "form-message success";
+
+
+
+            /*
+             * Return to class profile
+             * after a short delay.
+             */
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        `class-profile.html?id=${selectedClass.id}`;
+
+                },
+                800
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+</script>
+
+</body>
+
+</html>

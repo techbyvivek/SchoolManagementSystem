@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Homework</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .student-page {
+            padding: 28px 30px 45px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .homework-summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .summary-card {
+
+            padding: 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .summary-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 11px;
+
+            border-radius: 8px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 12px;
+
+        }
+
+
+        .summary-label {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .5px;
+
+        }
+
+
+        .summary-number {
+
+            display: block;
+
+            margin-top: 9px;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+        }
+
+
+        .summary-description {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           HOMEWORK CARD
+        ====================================================== */
+
+        .homework-card {
+
+            padding: 20px;
+
+            margin-bottom: 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .homework-card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .homework-card-header h2 {
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+        }
+
+
+        .homework-card-header p {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .homework-filter {
+
+            padding: 8px 10px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 7px;
+
+            background: white;
+
+            color: var(--text);
+
+            font-size: 8px;
+
+            outline: none;
+
+        }
+
+
+
+        /* =====================================================
+           HOMEWORK LIST
+        ====================================================== */
+
+        .homework-list {
+
+            display: grid;
+
+            gap: 10px;
+
+        }
+
+
+        .homework-item {
+
+            padding: 15px;
+
+            border: 1px solid #eef0f4;
+
+            border-radius: 10px;
+
+        }
+
+
+        .homework-item-top {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+        }
+
+
+        .homework-title {
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+        }
+
+
+        .homework-subject {
+
+            display: inline-block;
+
+            margin-top: 5px;
+
+            color: var(--primary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+        }
+
+
+        .homework-description {
+
+            margin-top: 12px;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .homework-meta {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 13px;
+
+            padding-top: 11px;
+
+            border-top: 1px solid #eef0f4;
+
+        }
+
+
+        .homework-meta-item {
+
+            font-size: 7px;
+
+            color: var(--text-secondary);
+
+        }
+
+
+        .homework-meta-item strong {
+
+            color: var(--text);
+
+        }
+
+
+        .homework-status {
+
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+        }
+
+
+        .homework-status.pending {
+
+            background: #fffbeb;
+
+            color: #b45309;
+
+        }
+
+
+        .homework-status.completed {
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+        }
+
+
+        .homework-status.overdue {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+        }
+
+
+        .homework-status.default {
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+        }
+
+
+
+        /* =====================================================
+           VIEW BUTTON
+        ====================================================== */
+
+        .view-homework-btn {
+
+            margin-top: 13px;
+
+            padding: 7px 11px;
+
+            border: 0;
+
+            border-radius: 6px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+
+            padding: 40px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .homework-modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(15, 23, 42, .55);
+
+        }
+
+
+        .homework-modal.show {
+
+            display: flex;
+
+        }
+
+
+        .homework-modal-box {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            padding: 24px;
+
+            border-radius: 14px;
+
+            background: white;
+
+        }
+
+
+        .modal-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .modal-header h2 {
+
+            font-size: 15px;
+
+        }
+
+
+        .close-modal {
+
+            width: 30px;
+
+            height: 30px;
+
+            border: 0;
+
+            border-radius: 7px;
+
+            background: #f1f5f9;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+        }
+
+
+        .detail-subject {
+
+            color: var(--primary);
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+        }
+
+
+        .detail-description {
+
+            margin-top: 15px;
+
+            padding: 15px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+            color: var(--text);
+
+            font-size: 9px;
+
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+
+        }
+
+
+        .detail-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 14px;
+
+            margin-top: 18px;
+
+        }
+
+
+        .detail-item label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .detail-item strong {
+
+            font-size: 9px;
+
+        }
+
+
+
+        /* =====================================================
+           READ ONLY
+        ====================================================== */
+
+        .readonly-message {
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: flex-start;
+
+            padding: 11px 12px;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .homework-summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .homework-card-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .homework-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .detail-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Homework
+                    </h1>
+
+                    <span>
+                        View homework assigned to you
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                    onclick="window.location.href='notices.html'"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="homework-summary">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ▱
+                    </div>
+
+                    <span class="summary-label">
+                        Total Homework
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="totalHomework"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Assigned to you
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        !
+                    </div>
+
+                    <span class="summary-label">
+                        Pending
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="pendingHomework"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Awaiting completion
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Completed
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="completedHomework"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Completed homework
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        !
+                    </div>
+
+                    <span class="summary-label">
+                        Overdue
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="overdueHomework"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Past due date
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HOMEWORK LIST
+            ================================================== -->
+
+            <div class="homework-card">
+
+
+                <div class="homework-card-header">
+
+
+                    <div>
+
+                        <h2>
+                            Assigned Homework
+                        </h2>
+
+                        <p>
+                            Homework published by your teachers
+                        </p>
+
+                    </div>
+
+
+                    <select
+                        id="subjectFilter"
+                        class="homework-filter"
+                    >
+
+                        <option value="all">
+                            All Subjects
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div
+                    class="homework-list"
+                    id="homeworkList"
+                >
+
+                    <div class="empty-state">
+                        No homework available.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 READ ONLY NOTICE
+            ================================================== -->
+
+            <div class="homework-card">
+
+                <div class="readonly-message">
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <span>
+                        Homework is managed by teachers.
+                        Students can view assigned homework but
+                        cannot add, edit or delete homework.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     HOMEWORK DETAILS MODAL
+========================================================== -->
+
+<div
+    class="homework-modal"
+    id="homeworkModal"
+>
+
+
+    <div class="homework-modal-box">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="detailTitle">
+                    Homework Details
+                </h2>
+
+                <span
+                    class="detail-subject"
+                    id="detailSubject"
+                >
+                    —
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <div
+            class="detail-description"
+            id="detailDescription"
+        >
+            —
+        </div>
+
+
+
+        <div class="detail-grid">
+
+
+            <div class="detail-item">
+
+                <label>
+                    Assigned Date
+                </label>
+
+                <strong id="detailAssignedDate">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <label>
+                    Due Date
+                </label>
+
+                <strong id="detailDueDate">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <label>
+                    Teacher
+                </label>
+
+                <strong id="detailTeacher">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <label>
+                    Status
+                </label>
+
+                <strong id="detailStatus">
+                    —
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        String(
+            currentUser.role || ""
+        ).toUpperCase() !== "STUDENT"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE
+    ====================================================== */
+
+    function readStorage(
+        key,
+        fallback
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                value === null
+            ) {
+
+                return fallback;
+
+            }
+
+
+            return JSON.parse(
+                value
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key,
+                error
+            );
+
+            return fallback;
+
+        }
+
+    }
+
+
+    function getArray(
+        keys
+    ) {
+
+        for (
+            const key of keys
+        ) {
+
+            const data =
+                readStorage(
+                    key,
+                    null
+                );
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        }
+
+
+        return [];
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                value ?? "—";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       FIND STUDENT
+    ====================================================== */
+
+    function getStudent() {
+
+        const students =
+            getArray([
+                "schoolStudents",
+                "students",
+                "studentData"
+            ]);
+
+
+        if (
+            !students.length
+        ) {
+
+            return null;
+
+        }
+
+
+        const studentId =
+            currentUser.studentId ||
+            currentUser.id ||
+            currentUser.userId;
+
+
+        if (
+            studentId
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.studentId ??
+                            student.id ??
+                            ""
+                        ) ===
+                        String(
+                            studentId
+                        )
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        if (
+            currentUser.email
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    const student =
+        getStudent();
+
+
+
+    /* =====================================================
+       STUDENT HEADER
+    ====================================================== */
+
+    function getStudentName() {
+
+        if (!student) {
+
+            return (
+                currentUser.name ||
+                "Student"
+            );
+
+        }
+
+
+        const firstName =
+            student.firstName ||
+            "";
+
+
+        const lastName =
+            student.lastName ||
+            "";
+
+
+        return (
+            student.name ||
+            student.fullName ||
+            `${firstName} ${lastName}`.trim() ||
+            currentUser.name ||
+            "Student"
+        );
+
+    }
+
+
+    function getInitials(
+        name
+    ) {
+
+        return String(
+            name
+        )
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(
+                word =>
+                    word.charAt(0).toUpperCase()
+            )
+            .join("") ||
+            "ST";
+
+    }
+
+
+    function loadHeader() {
+
+        const name =
+            getStudentName();
+
+
+        const className =
+            student
+                ? (
+                    student.className ||
+                    student.class ||
+                    student.standard ||
+                    student.grade ||
+                    "Student"
+                )
+                : "Student";
+
+
+        const section =
+            student
+                ? (
+                    student.section ||
+                    ""
+                )
+                : "";
+
+
+        const classDisplay =
+            section
+                ? `Class ${className}-${section}`
+                : `Class ${className}`;
+
+
+        const initials =
+            getInitials(
+                name
+            );
+
+
+        setText(
+            "sidebarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentClass",
+            classDisplay
+        );
+
+
+        setText(
+            "sidebarAvatar",
+            initials
+        );
+
+
+        setText(
+            "topbarAvatar",
+            initials
+        );
+
+    }
+
+
+
+    /* =====================================================
+       HOMEWORK DATA
+    ====================================================== */
+
+    function getAllHomework() {
+
+        return getArray([
+            "schoolHomework",
+            "homework",
+            "homeworkData",
+            "assignments"
+        ]);
+
+    }
+
+
+    function isForThisStudent(
+        homework
+    ) {
+
+        if (!student) {
+
+            return false;
+
+        }
+
+
+        /*
+         * If homework has an explicit student ID,
+         * match it.
+         */
+
+        const studentId =
+            student.studentId ||
+            student.id;
+
+
+        const assignedStudentId =
+            homework.studentId ||
+            homework.student_id ||
+            homework.assignedStudentId;
+
+
+        if (
+            assignedStudentId !==
+            undefined &&
+            assignedStudentId !==
+            null &&
+            assignedStudentId !== ""
+        ) {
+
+            return (
+                String(
+                    assignedStudentId
+                ) ===
+                String(
+                    studentId
+                )
+            );
+
+        }
+
+
+        /*
+         * Some systems assign homework to
+         * several students.
+         */
+
+        if (
+            Array.isArray(
+                homework.studentIds
+            )
+        ) {
+
+            return homework.studentIds
+                .map(
+                    id => String(id)
+                )
+                .includes(
+                    String(studentId)
+                );
+
+        }
+
+
+        if (
+            Array.isArray(
+                homework.students
+            )
+        ) {
+
+            return homework.students.some(
+                item => {
+
+                    const id =
+                        typeof item ===
+                        "object"
+                            ? (
+                                item.studentId ||
+                                item.id
+                            )
+                            : item;
+
+
+                    return (
+                        String(id) ===
+                        String(studentId)
+                    );
+
+                }
+            );
+
+        }
+
+
+        /*
+         * If homework is assigned by class/section,
+         * match the student's class and section.
+         */
+
+        const homeworkClass =
+            homework.className ||
+            homework.class ||
+            homework.standard ||
+            homework.grade;
+
+
+        const studentClass =
+            student.className ||
+            student.class ||
+            student.standard ||
+            student.grade;
+
+
+        const homeworkSection =
+            homework.section;
+
+
+        const studentSection =
+            student.section;
+
+
+        if (
+            homeworkClass &&
+            studentClass
+        ) {
+
+            const classMatches =
+                String(
+                    homeworkClass
+                ).toLowerCase() ===
+                String(
+                    studentClass
+                ).toLowerCase();
+
+
+            if (
+                !classMatches
+            ) {
+
+                return false;
+
+            }
+
+
+            if (
+                homeworkSection &&
+                studentSection
+            ) {
+
+                return (
+                    String(
+                        homeworkSection
+                    ).toLowerCase() ===
+                    String(
+                        studentSection
+                    ).toLowerCase()
+                );
+
+            }
+
+
+            return true;
+
+        }
+
+
+        /*
+         * If there is no student/class targeting
+         * information, do not expose the record.
+         */
+
+        return false;
+
+    }
+
+
+    function getStudentHomework() {
+
+        return getAllHomework()
+            .filter(
+                homework =>
+                    isForThisStudent(
+                        homework
+                    )
+            );
+
+    }
+
+
+
+    /* =====================================================
+       DATE HELPERS
+    ====================================================== */
+
+    function getDate(
+        value
+    ) {
+
+        if (!value) {
+
+            return null;
+
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return null;
+
+        }
+
+
+        return date;
+
+    }
+
+
+    function formatDate(
+        value
+    ) {
+
+        const date =
+            getDate(
+                value
+            );
+
+
+        if (!date) {
+
+            return "—";
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       STATUS
+    ====================================================== */
+
+    function getHomeworkStatus(
+        homework
+    ) {
+
+        const storedStatus =
+            String(
+                homework.status ||
+                ""
+            )
+                .trim()
+                .toLowerCase();
+
+
+        if (
+            storedStatus ===
+                "completed" ||
+            storedStatus ===
+                "done"
+        ) {
+
+            return "Completed";
+
+        }
+
+
+        if (
+            storedStatus ===
+                "overdue"
+        ) {
+
+            return "Overdue";
+
+        }
+
+
+        const dueDate =
+            getDate(
+                homework.dueDate ||
+                homework.due_date ||
+                homework.deadline
+            );
+
+
+        if (
+            dueDate &&
+            dueDate <
+            new Date()
+        ) {
+
+            return "Overdue";
+
+        }
+
+
+        if (
+            storedStatus
+        ) {
+
+            return (
+                homework.status
+            );
+
+        }
+
+
+        return "Pending";
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT
+    ====================================================== */
+
+    function getSubject(
+        homework
+    ) {
+
+        return (
+            homework.subject ||
+            homework.subjectName ||
+            homework.course ||
+            "General"
+        );
+
+    }
+
+
+    /* =====================================================
+       TITLE
+    ====================================================== */
+
+    function getTitle(
+        homework
+    ) {
+
+        return (
+            homework.title ||
+            homework.name ||
+            homework.topic ||
+            "Homework"
+        );
+
+    }
+
+
+    /* =====================================================
+       DESCRIPTION
+    ====================================================== */
+
+    function getDescription(
+        homework
+    ) {
+
+        return (
+            homework.description ||
+            homework.instructions ||
+            homework.details ||
+            "No instructions provided."
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SUMMARY
+    ====================================================== */
+
+    function loadSummary(
+        homework
+    ) {
+
+        let pending = 0;
+
+        let completed = 0;
+
+        let overdue = 0;
+
+
+        homework.forEach(
+            item => {
+
+                const status =
+                    getHomeworkStatus(
+                        item
+                    ).toLowerCase();
+
+
+                if (
+                    status ===
+                    "completed"
+                ) {
+
+                    completed++;
+
+                } else if (
+                    status ===
+                    "overdue"
+                ) {
+
+                    overdue++;
+
+                } else {
+
+                    pending++;
+
+                }
+
+            }
+        );
+
+
+        setText(
+            "totalHomework",
+            homework.length
+        );
+
+
+        setText(
+            "pendingHomework",
+            pending
+        );
+
+
+        setText(
+            "completedHomework",
+            completed
+        );
+
+
+        setText(
+            "overdueHomework",
+            overdue
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT FILTER
+    ====================================================== */
+
+    function loadSubjectFilter(
+        homework
+    ) {
+
+        const filter =
+            document.getElementById(
+                "subjectFilter"
+            );
+
+
+        if (!filter) {
+
+            return;
+
+        }
+
+
+        const subjects =
+            new Set();
+
+
+        homework.forEach(
+            item => {
+
+                subjects.add(
+                    getSubject(
+                        item
+                    )
+                );
+
+            }
+        );
+
+
+        subjects.forEach(
+            subject => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    subject;
+
+
+                option.textContent =
+                    subject;
+
+
+                filter.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+        filter.addEventListener(
+            "change",
+            function() {
+
+                renderHomework(
+                    homework
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER HOMEWORK
+    ====================================================== */
+
+    function renderHomework(
+        allHomework
+    ) {
+
+        const container =
+            document.getElementById(
+                "homeworkList"
+            );
+
+
+        const filter =
+            document.getElementById(
+                "subjectFilter"
+            );
+
+
+        if (!container) {
+
+            return;
+
+        }
+
+
+        const selectedSubject =
+            filter
+                ? filter.value
+                : "all";
+
+
+        let homework =
+            allHomework.slice();
+
+
+        if (
+            selectedSubject !==
+            "all"
+        ) {
+
+            homework =
+                homework.filter(
+                    item =>
+                        getSubject(
+                            item
+                        ) ===
+                        selectedSubject
+                );
+
+        }
+
+
+        homework.sort(
+            (a, b) => {
+
+                const dateA =
+                    getDate(
+                        a.dueDate ||
+                        a.due_date ||
+                        a.deadline
+                    );
+
+
+                const dateB =
+                    getDate(
+                        b.dueDate ||
+                        b.due_date ||
+                        b.deadline
+                    );
+
+
+                if (
+                    !dateA &&
+                    !dateB
+                ) {
+
+                    return 0;
+
+                }
+
+
+                if (!dateA) {
+
+                    return 1;
+
+                }
+
+
+                if (!dateB) {
+
+                    return -1;
+
+                }
+
+
+                return dateA - dateB;
+
+            }
+        );
+
+
+        container.innerHTML = "";
+
+
+        if (
+            !homework.length
+        ) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+                    No homework available.
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        homework.forEach(
+            item => {
+
+                const status =
+                    getHomeworkStatus(
+                        item
+                    );
+
+
+                const statusClass =
+                    status
+                        .toLowerCase()
+                        .replace(
+                            /\s+/g,
+                            "-"
+                        );
+
+
+                const article =
+                    document.createElement(
+                        "article"
+                    );
+
+
+                article.className =
+                    "homework-item";
+
+
+                article.innerHTML = `
+
+                    <div class="homework-item-top">
+
+                        <div>
+
+                            <div class="homework-title">
+                                ${escapeHtml(
+                                    getTitle(item)
+                                )}
+                            </div>
+
+                            <span class="homework-subject">
+                                ${escapeHtml(
+                                    getSubject(item)
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <span
+                            class="homework-status ${escapeHtml(
+                                statusClass
+                            )}"
+                        >
+                            ${escapeHtml(status)}
+                        </span>
+
+                    </div>
+
+
+                    <div class="homework-description">
+                        ${escapeHtml(
+                            getDescription(item)
+                        )}
+                    </div>
+
+
+                    <div class="homework-meta">
+
+                        <span class="homework-meta-item">
+                            Assigned:
+                            <strong>
+                                ${escapeHtml(
+                                    formatDate(
+                                        item.assignedDate ||
+                                        item.assigned_date ||
+                                        item.createdAt
+                                    )
+                                )}
+                            </strong>
+                        </span>
+
+
+                        <span class="homework-meta-item">
+                            Due:
+                            <strong>
+                                ${escapeHtml(
+                                    formatDate(
+                                        item.dueDate ||
+                                        item.due_date ||
+                                        item.deadline
+                                    )
+                                )}
+                            </strong>
+                        </span>
+
+
+                        <span class="homework-meta-item">
+                            Teacher:
+                            <strong>
+                                ${escapeHtml(
+                                    item.teacherName ||
+                                    item.teacher ||
+                                    "—"
+                                )}
+                            </strong>
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="view-homework-btn"
+                    >
+                        View Details
+                    </button>
+
+                `;
+
+
+                article
+                    .querySelector(
+                        ".view-homework-btn"
+                    )
+                    .addEventListener(
+                        "click",
+                        function() {
+
+                            openHomework(
+                                item
+                            );
+
+                        }
+                    );
+
+
+                container.appendChild(
+                    article
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       OPEN HOMEWORK DETAILS
+    ====================================================== */
+
+    function openHomework(
+        homework
+    ) {
+
+        setText(
+            "detailTitle",
+            getTitle(
+                homework
+            )
+        );
+
+
+        setText(
+            "detailSubject",
+            getSubject(
+                homework
+            )
+        );
+
+
+        setText(
+            "detailDescription",
+            getDescription(
+                homework
+            )
+        );
+
+
+        setText(
+            "detailAssignedDate",
+            formatDate(
+                homework.assignedDate ||
+                homework.assigned_date ||
+                homework.createdAt
+            )
+        );
+
+
+        setText(
+            "detailDueDate",
+            formatDate(
+                homework.dueDate ||
+                homework.due_date ||
+                homework.deadline
+            )
+        );
+
+
+        setText(
+            "detailTeacher",
+            homework.teacherName ||
+            homework.teacher ||
+            "—"
+        );
+
+
+        setText(
+            "detailStatus",
+            getHomeworkStatus(
+                homework
+            )
+        );
+
+
+        document
+            .getElementById(
+                "homeworkModal"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+
+
+    /* =====================================================
+       CLOSE MODAL
+    ====================================================== */
+
+    function closeHomeworkModal() {
+
+        document
+            .getElementById(
+                "homeworkModal"
+            )
+            .classList.remove(
+                "show"
+            );
+
+    }
+
+
+    document
+        .getElementById(
+            "closeModal"
+        )
+        .addEventListener(
+            "click",
+            closeHomeworkModal
+        );
+
+
+    document
+        .getElementById(
+            "homeworkModal"
+        )
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target ===
+                    this
+                ) {
+
+                    closeHomeworkModal();
+
+                }
+
+            }
+        );
+
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ?? ""
+        )
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    const logoutButton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener(
+            "click",
+            logoutUser
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const menuButton =
+        document.getElementById(
+            "menuButton"
+        );
+
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+
+    if (
+        menuButton &&
+        sidebar
+    ) {
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+                sidebar.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    const studentHomework =
+        getStudentHomework();
+
+
+    loadHeader();
+
+    loadSummary(
+        studentHomework
+    );
+
+    loadSubjectFilter(
+        studentHomework
+    );
+
+    renderHomework(
+        studentHomework
+    );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Login</title>
+
+    <link
+        rel="stylesheet"
+        href="global.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="login-page">
+
+
+        <!-- =================================================
+             LEFT SIDE
+        ================================================== -->
+
+        <section class="login-intro">
+
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    ES
+                </div>
+
+                <div>
+
+                    <h2>
+                        EduSphere
+                    </h2>
+
+                    <p>
+                        School Management System
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="intro-content">
+
+                <span class="intro-label">
+                    SCHOOL MANAGEMENT PORTAL
+                </span>
+
+                <h1>
+
+                    Manage your school
+                    <span>smarter.</span>
+
+                </h1>
+
+                <p>
+
+                    A centralized platform for administrators,
+                    teachers, students and librarians to manage
+                    academic information, attendance, results,
+                    homework, library resources and more.
+
+                </p>
+
+            </div>
+
+
+            <div class="intro-footer">
+
+                <span>
+                    Secure
+                </span>
+
+                <span>
+                    •
+                </span>
+
+                <span>
+                    Simple
+                </span>
+
+                <span>
+                    •
+                </span>
+
+                <span>
+                    Connected
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             RIGHT SIDE
+        ================================================== -->
+
+        <section class="login-section">
+
+
+            <div class="login-card">
+
+
+                <!-- MOBILE BRAND -->
+
+                <div class="mobile-brand">
+
+                    <div class="brand-logo">
+                        ES
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            EduSphere
+                        </h2>
+
+                        <p>
+                            School Management
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LOGIN HEADING -->
+
+                <div class="login-heading">
+
+                    <span class="small-label">
+                        WELCOME BACK
+                    </span>
+
+                    <h1>
+                        Sign in
+                    </h1>
+
+                    <p>
+                        Sign in with your school account
+                        to continue.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LOGIN FORM
+                ================================================== -->
+
+                <form id="loginForm">
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+
+                        <div class="label-row">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+
+                            <button
+                                type="button"
+                                id="showPassword"
+                                class="show-password"
+                            >
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="password-input">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ERROR -->
+
+                    <div
+                        id="loginError"
+                        class="login-error"
+                        aria-live="polite"
+                    ></div>
+
+
+
+                    <!-- SIGN IN -->
+
+                    <button
+                        type="submit"
+                        class="login-button"
+                    >
+
+                        <span>
+                            Sign In
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+
+
+                <p class="login-note">
+                    Sign in with an account configured for your school.
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

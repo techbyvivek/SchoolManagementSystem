@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Librarian Settings</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        .librarian-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card {
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .card-header {
+            margin-bottom: 17px;
+        }
+
+        .card-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 7px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 6px;
+            font-weight: 800;
+        }
+
+        .password-help {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 6px;
+            line-height: 1.5;
+        }
+
+        .save-button {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .save-button:hover {
+            opacity: 0.9;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-text strong {
+            display: block;
+            font-size: 8px;
+        }
+
+        .setting-text span {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 6px;
+            line-height: 1.5;
+        }
+
+        .toggle {
+            position: relative;
+            width: 38px;
+            height: 21px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .toggle-slider::before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            left: 3px;
+            top: 3px;
+            border-radius: 50%;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: var(--primary);
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(17px);
+        }
+
+        .security-note {
+            margin-top: 15px;
+            padding: 11px;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: var(--text-secondary);
+            font-size: 6px;
+            line-height: 1.6;
+        }
+
+        .message {
+            display: none;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .account-info {
+            margin-top: 16px;
+        }
+
+        .account-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .account-item:last-child {
+            border-bottom: none;
+        }
+
+        .account-item span {
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .account-item strong {
+            font-size: 7px;
+            text-align: right;
+        }
+
+        @media (max-width: 850px) {
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .librarian-page {
+                padding: 18px 14px 30px;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+            .setting-row {
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Librarian Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="books.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Books
+
+            </a>
+
+
+            <a
+                href="issue-return.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ↔
+                </span>
+
+                Issue / Return
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                USERS
+            </p>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Students
+
+            </a>
+
+
+            <a
+                href="teachers.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Teachers
+
+            </a>
+
+
+            <a
+                href="admins.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    AD
+                </span>
+
+                Admins
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="fines.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fines
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                Profile
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="student-mini-profile">
+
+                <div class="student-avatar">
+                    LB
+                </div>
+
+                <div class="student-mini-info">
+
+                    <strong>
+                        Librarian
+                    </strong>
+
+                    <span>
+                        Library Staff
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <span>
+                        Manage your librarian account
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-profile">
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        LB
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarName">
+                            Librarian
+                        </strong>
+
+                        <span>
+                            Library Staff
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="librarian-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    Account Settings
+                </h2>
+
+                <p>
+                    Manage your password and personal preferences.
+                </p>
+
+            </div>
+
+
+            <div
+                class="message"
+                id="message"
+            ></div>
+
+
+
+            <div class="settings-grid">
+
+
+                <!-- =================================================
+                     PASSWORD
+                ================================================== -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            Change Password
+                        </h3>
+
+                        <p>
+                            Update the password used to access your account.
+                        </p>
+
+                    </div>
+
+
+                    <form
+                        id="passwordForm"
+                    >
+
+
+                        <div class="form-group">
+
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="currentPassword"
+                                    placeholder="Enter current password"
+                                    required
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    data-target="currentPassword"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="newPassword">
+                                New Password
+                            </label>
+
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="newPassword"
+                                    placeholder="Enter new password"
+                                    required
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    data-target="newPassword"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+
+                            <div class="password-help">
+
+                                Password should contain at least
+                                8 characters.
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm New Password
+                            </label>
+
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Confirm new password"
+                                    required
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    data-target="confirmPassword"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <button
+                            type="submit"
+                            class="save-button"
+                        >
+
+                            Change Password
+
+                        </button>
+
+
+                    </form>
+
+
+                    <div class="security-note">
+
+                        <strong>
+                            Security:
+                        </strong>
+
+                        Your role, employee ID and access permissions
+                        cannot be changed from this page.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PREFERENCES
+                ================================================== -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            Preferences
+                        </h3>
+
+                        <p>
+                            Customize basic account preferences.
+                        </p>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+
+                        <div class="setting-text">
+
+                            <strong>
+                                Email Notifications
+                            </strong>
+
+                            <span>
+                                Receive important library notifications.
+                            </span>
+
+                        </div>
+
+
+                        <label class="toggle">
+
+                            <input
+                                type="checkbox"
+                                id="emailNotifications"
+                            >
+
+                            <span
+                                class="toggle-slider"
+                            ></span>
+
+                        </label>
+
+
+                    </div>
+
+
+
+                    <div class="setting-row">
+
+
+                        <div class="setting-text">
+
+                            <strong>
+                                Due Date Reminders
+                            </strong>
+
+                            <span>
+                                Receive reminders about overdue books.
+                            </span>
+
+                        </div>
+
+
+                        <label class="toggle">
+
+                            <input
+                                type="checkbox"
+                                id="dueReminders"
+                            >
+
+                            <span
+                                class="toggle-slider"
+                            ></span>
+
+                        </label>
+
+
+                    </div>
+
+
+
+                    <div class="setting-row">
+
+
+                        <div class="setting-text">
+
+                            <strong>
+                                Notice Alerts
+                            </strong>
+
+                            <span>
+                                Show alerts when new notices are published.
+                            </span>
+
+                        </div>
+
+
+                        <label class="toggle">
+
+                            <input
+                                type="checkbox"
+                                id="noticeAlerts"
+                            >
+
+                            <span
+                                class="toggle-slider"
+                            ></span>
+
+                        </label>
+
+
+                    </div>
+
+
+
+                    <div class="account-info">
+
+
+                        <div class="account-item">
+
+                            <span>
+                                Account Role
+                            </span>
+
+                            <strong>
+                                Librarian
+                            </strong>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <span>
+                                Account Status
+                            </span>
+
+                            <strong>
+                                Active
+                            </strong>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <span>
+                                Access Level
+                            </span>
+
+                            <strong>
+                                Library Management
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   LIBRARIAN → SETTINGS
+========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+========================================================= */
+
+let currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "LIBRARIAN"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. ELEMENTS
+========================================================= */
+
+const passwordForm =
+    document.getElementById(
+        "passwordForm"
+    );
+
+
+const currentPassword =
+    document.getElementById(
+        "currentPassword"
+    );
+
+
+const newPassword =
+    document.getElementById(
+        "newPassword"
+    );
+
+
+const confirmPassword =
+    document.getElementById(
+        "confirmPassword"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const emailNotifications =
+    document.getElementById(
+        "emailNotifications"
+    );
+
+
+const dueReminders =
+    document.getElementById(
+        "dueReminders"
+    );
+
+
+const noticeAlerts =
+    document.getElementById(
+        "noticeAlerts"
+    );
+
+
+
+/* =========================================================
+   3. STORAGE KEYS
+========================================================= */
+
+const USER_KEY =
+    "currentUser";
+
+
+const SETTINGS_KEY =
+    "librarianSettings";
+
+
+
+/* =========================================================
+   4. GET PASSWORD
+========================================================= */
+
+function getStoredPassword() {
+
+    return (
+        currentUser.password ||
+        currentUser.passcode ||
+        currentUser.userPassword ||
+        ""
+    );
+
+}
+
+
+
+/* =========================================================
+   5. LOAD SETTINGS
+========================================================= */
+
+function loadSettings() {
+
+    let settings = {
+
+        emailNotifications: true,
+
+        dueReminders: true,
+
+        noticeAlerts: true
+
+    };
+
+
+    try {
+
+        const stored =
+            JSON.parse(
+                localStorage.getItem(
+                    SETTINGS_KEY
+                ) || "null"
+            );
+
+
+        if (
+            stored &&
+            typeof stored === "object"
+        ) {
+
+            settings = {
+                ...settings,
+                ...stored
+            };
+
+        }
+
+    }
+    catch (
+        error
+    ) {
+
+        console.warn(
+            "Could not load settings."
+        );
+
+    }
+
+
+    emailNotifications.checked =
+        settings.emailNotifications;
+
+
+    dueReminders.checked =
+        settings.dueReminders;
+
+
+    noticeAlerts.checked =
+        settings.noticeAlerts;
+
+}
+
+
+loadSettings();
+
+
+
+/* =========================================================
+   6. SAVE PREFERENCES
+========================================================= */
+
+function savePreferences() {
+
+    const settings = {
+
+        emailNotifications:
+            emailNotifications.checked,
+
+        dueReminders:
+            dueReminders.checked,
+
+        noticeAlerts:
+            noticeAlerts.checked
+
+    };
+
+
+    localStorage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify(
+            settings
+        )
+    );
+
+}
+
+
+
+/* =========================================================
+   7. PREFERENCE EVENTS
+========================================================= */
+
+emailNotifications.addEventListener(
+    "change",
+    function () {
+
+        savePreferences();
+
+        showMessage(
+            "Notification preferences updated.",
+            "success"
+        );
+
+    }
+);
+
+
+dueReminders.addEventListener(
+    "change",
+    function () {
+
+        savePreferences();
+
+        showMessage(
+            "Due-date reminder preference updated.",
+            "success"
+        );
+
+    }
+);
+
+
+noticeAlerts.addEventListener(
+    "change",
+    function () {
+
+        savePreferences();
+
+        showMessage(
+            "Notice alert preference updated.",
+            "success"
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   8. CHANGE PASSWORD
+========================================================= */
+
+passwordForm.addEventListener(
+    "submit",
+    function (
+        event
+    ) {
+
+        event.preventDefault();
+
+
+        const oldPassword =
+            currentPassword.value;
+
+
+        const password =
+            newPassword.value;
+
+
+        const confirmation =
+            confirmPassword.value;
+
+
+        const storedPassword =
+            getStoredPassword();
+
+
+
+        /* ---------------------------------------------
+           VALIDATE CURRENT PASSWORD
+        ---------------------------------------------- */
+
+        if (
+            storedPassword &&
+            oldPassword !==
+            storedPassword
+        ) {
+
+            showMessage(
+                "Current password is incorrect.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /*
+         * If the existing project does not
+         * store a password in currentUser,
+         * don't block the demo unnecessarily.
+         */
+
+        if (
+            !storedPassword &&
+            !oldPassword
+        ) {
+
+            showMessage(
+                "Please enter your current password.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           PASSWORD LENGTH
+        ---------------------------------------------- */
+
+        if (
+            password.length < 8
+        ) {
+
+            showMessage(
+                "New password must contain at least 8 characters.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           CONFIRM PASSWORD
+        ---------------------------------------------- */
+
+        if (
+            password !==
+            confirmation
+        ) {
+
+            showMessage(
+                "New passwords do not match.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           PREVENT SAME PASSWORD
+        ---------------------------------------------- */
+
+        if (
+            storedPassword &&
+            password ===
+            storedPassword
+        ) {
+
+            showMessage(
+                "New password must be different from the current password.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           UPDATE PASSWORD
+        ---------------------------------------------- */
+
+        currentUser.password =
+            password;
+
+
+        /*
+         * Keep compatibility with
+         * projects that use another
+         * password property.
+         */
+
+        if (
+            currentUser.passcode !==
+            undefined
+        ) {
+
+            currentUser.passcode =
+                password;
+
+        }
+
+
+        if (
+            currentUser.userPassword !==
+            undefined
+        ) {
+
+            currentUser.userPassword =
+                password;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           SAVE USER
+        ---------------------------------------------- */
+
+        localStorage.setItem(
+            USER_KEY,
+            JSON.stringify(
+                currentUser
+            )
+        );
+
+
+
+        /* ---------------------------------------------
+           UPDATE LIBRARIAN RECORD
+        ---------------------------------------------- */
+
+        updateLibrarianRecord(
+            password
+        );
+
+
+
+        /* ---------------------------------------------
+           CLEAR FORM
+        ---------------------------------------------- */
+
+        passwordForm.reset();
+
+
+
+        /* ---------------------------------------------
+           SHOW MESSAGE
+        ---------------------------------------------- */
+
+        showMessage(
+            "Password changed successfully.",
+            "success"
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   9. UPDATE LIBRARIAN RECORD
+========================================================= */
+
+function updateLibrarianRecord(
+    password
+) {
+
+    const possibleKeys = [
+
+        "librarians",
+
+        "schoolLibrarians",
+
+        "libraryStaff"
+
+    ];
+
+
+    for (
+        const key of possibleKeys
+    ) {
+
+        try {
+
+            const data =
+                JSON.parse(
+                    localStorage.getItem(
+                        key
+                    ) || "[]"
+                );
+
+
+            if (
+                !Array.isArray(
+                    data
+                )
+            ) {
+
+                continue;
+
+            }
+
+
+            const currentId =
+                currentUser.employeeId ||
+                currentUser.staffId ||
+                currentUser.id ||
+                currentUser.email;
+
+
+            const index =
+                data.findIndex(
+                    user => {
+
+                        const id =
+                            user.employeeId ||
+                            user.staffId ||
+                            user.id ||
+                            user.email;
+
+
+                        return String(
+                            id
+                        ) ===
+                        String(
+                            currentId
+                        );
+
+                    }
+                );
+
+
+            if (
+                index !== -1
+            ) {
+
+                data[index].password =
+                    password;
+
+
+                if (
+                    data[index].passcode !==
+                    undefined
+                ) {
+
+                    data[index].passcode =
+                        password;
+
+                }
+
+
+                if (
+                    data[index].userPassword !==
+                    undefined
+                ) {
+
+                    data[index].userPassword =
+                        password;
+
+                }
+
+
+                localStorage.setItem(
+                    key,
+                    JSON.stringify(
+                        data
+                    )
+                );
+
+            }
+
+        }
+        catch (
+            error
+        ) {
+
+            console.warn(
+                "Could not update:",
+                key
+            );
+
+        }
+
+    }
+
+}
+
+
+
+/* =========================================================
+   10. SHOW / HIDE PASSWORD
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".show-password"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const target =
+                        document.getElementById(
+                            button.dataset.target
+                        );
+
+
+                    if (
+                        target.type ===
+                        "password"
+                    ) {
+
+                        target.type =
+                            "text";
+
+
+                        button.textContent =
+                            "Hide";
+
+                    }
+                    else {
+
+                        target.type =
+                            "password";
+
+
+                        button.textContent =
+                            "Show";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+
+/* =========================================================
+   11. MESSAGE
+========================================================= */
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    message.className =
+        `message show ${type}`;
+
+
+    setTimeout(
+        () => {
+
+            message.className =
+                "message";
+
+        },
+        3500
+    );
+
+}
+
+
+
+/* =========================================================
+   12. TOPBAR USER
+========================================================= */
+
+function getUserName() {
+
+    return (
+        currentUser.name ||
+        currentUser.fullName ||
+        (
+            `${currentUser.firstName || ""} ${
+                currentUser.lastName || ""
+            }`
+        ).trim() ||
+        "Librarian"
+    );
+
+}
+
+
+function getInitials(
+    name
+) {
+
+    const parts =
+        name
+            .trim()
+            .split(
+                /\s+/
+            )
+            .filter(
+                Boolean
+            );
+
+
+    if (
+        parts.length === 1
+    ) {
+
+        return parts[0]
+            .substring(
+                0,
+                2
+            )
+            .toUpperCase();
+
+    }
+
+
+    return (
+        parts[0][0] +
+        parts[
+            parts.length - 1
+        ][0]
+    ).toUpperCase();
+
+}
+
+
+const userName =
+    getUserName();
+
+
+const initials =
+    getInitials(
+        userName
+    );
+
+
+document
+    .getElementById(
+        "topbarName"
+    )
+    .textContent =
+    userName;
+
+
+document
+    .getElementById(
+        "topbarAvatar"
+    )
+    .textContent =
+    initials;
+
+
+
+/* =========================================================
+   13. LOGOUT
+========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   14. MOBILE MENU
+========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

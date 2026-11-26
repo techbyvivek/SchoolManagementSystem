@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Result Details</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a href="results.html" class="nav-link active">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Result Details
+                    </h1>
+
+                    <span>
+                        Student examination result
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="result-details-page">
+
+
+            <a
+                href="results.html"
+                class="back-link"
+            >
+                ← Back to Results
+            </a>
+
+
+            <!-- RESULT HEADER -->
+
+            <div class="result-header-card">
+
+                <div class="student-main-info">
+
+                    <div
+                        class="large-avatar"
+                        id="studentAvatar"
+                    >
+                        ?
+                    </div>
+
+
+                    <div>
+
+                        <p class="page-eyebrow">
+                            STUDENT RESULT
+                        </p>
+
+                        <h2 id="studentName">
+                            Loading...
+                        </h2>
+
+                        <p id="studentBasicInfo">
+                            Loading student information...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-status-box">
+
+                    <span>
+                        Result Status
+                    </span>
+
+                    <strong
+                        id="resultStatus"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EXAM DETAILS -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        ▣
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Examination Details
+                        </h3>
+
+                        <p>
+                            Examination and subject information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-grid">
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Examination
+                        </span>
+
+                        <strong id="examName">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Class
+                        </span>
+
+                        <strong id="className">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Subject
+                        </span>
+
+                        <strong id="subjectName">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Maximum Marks
+                        </span>
+
+                        <strong id="maxMarks">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MARKS -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        %
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Academic Performance
+                        </h3>
+
+                        <p>
+                            Marks and calculated performance
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="performance-grid">
+
+
+                    <div class="performance-box">
+
+                        <span>
+                            Obtained Marks
+                        </span>
+
+                        <strong id="obtainedMarks">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="performance-box">
+
+                        <span>
+                            Percentage
+                        </span>
+
+                        <strong
+                            id="percentage"
+                            class="percentage-value"
+                        >
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="performance-box">
+
+                        <span>
+                            Grade
+                        </span>
+
+                        <strong
+                            id="grade"
+                            class="grade-value"
+                        >
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="performance-box">
+
+                        <span>
+                            Status
+                        </span>
+
+                        <strong id="status">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROGRESS -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        ◷
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Performance
+                        </h3>
+
+                        <p>
+                            Marks percentage
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-section">
+
+                    <div class="progress-label">
+
+                        <span>
+                            Overall Score
+                        </span>
+
+                        <strong id="progressPercentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="progressFill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REMARKS -->
+
+            <div class="details-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        ☰
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Remarks
+                        </h3>
+
+                        <p>
+                            Teacher or administrator remarks
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="remarks-box"
+                    id="remarksBox"
+                >
+                    No remarks available.
+                </div>
+
+            </div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="page-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="backButton"
+                >
+                    ← Back
+                </button>
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="printButton"
+                >
+                    Print Result
+                    <span>▣</span>
+                </button>
+
+            </div>
+
+
+            <div
+                class="error-message"
+                id="errorMessage"
+            ></div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    .result-details-page {
+
+        max-width: 1050px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    /* =====================================================
+       BACK
+    ====================================================== */
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 14px;
+
+    }
+
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .result-header-card {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding: 22px;
+
+        margin-bottom: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+    }
+
+
+    .student-main-info {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 14px;
+
+    }
+
+
+    .large-avatar {
+
+        width: 65px;
+
+        height: 65px;
+
+        border-radius: 15px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 17px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.3px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .student-main-info h2 {
+
+        font-size: 22px;
+
+        letter-spacing: -.5px;
+
+    }
+
+
+    .student-main-info p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 4px;
+
+    }
+
+
+    .result-status-box {
+
+        text-align: right;
+
+        padding: 10px 15px;
+
+        border-radius: 9px;
+
+        background: #ecfdf3;
+
+    }
+
+
+    .result-status-box span {
+
+        display: block;
+
+        color: #15803d;
+
+        font-size: 8px;
+
+    }
+
+
+    .result-status-box strong {
+
+        display: block;
+
+        color: #15803d;
+
+        font-size: 17px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       CARD
+    ====================================================== */
+
+    .details-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 20px;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .card-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding-bottom: 16px;
+
+        margin-bottom: 16px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .card-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+    }
+
+
+    .card-heading h3 {
+
+        font-size: 13px;
+
+    }
+
+
+    .card-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       DETAILS
+    ====================================================== */
+
+    .details-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 10px;
+
+    }
+
+
+    .detail-item {
+
+        padding: 13px;
+
+        border-radius: 9px;
+
+        background: #f8fafc;
+
+    }
+
+
+    .detail-item span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .detail-item strong {
+
+        display: block;
+
+        font-size: 10px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       PERFORMANCE
+    ====================================================== */
+
+    .performance-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 10px;
+
+    }
+
+
+    .performance-box {
+
+        padding: 17px;
+
+        text-align: center;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+    }
+
+
+    .performance-box span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .performance-box strong {
+
+        display: block;
+
+        font-size: 21px;
+
+        margin-top: 6px;
+
+    }
+
+
+    .percentage-value {
+
+        color: var(--primary);
+
+    }
+
+
+    .grade-value {
+
+        color: #7c3aed;
+
+    }
+
+
+
+    /* =====================================================
+       PROGRESS
+    ====================================================== */
+
+    .progress-label {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .progress-label span {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+    }
+
+
+    .progress-label strong {
+
+        font-size: 10px;
+
+    }
+
+
+    .progress-bar {
+
+        width: 100%;
+
+        height: 10px;
+
+        background: #eef0f4;
+
+        border-radius: 20px;
+
+        overflow: hidden;
+
+    }
+
+
+    .progress-fill {
+
+        width: 0%;
+
+        height: 100%;
+
+        background: var(--primary);
+
+        border-radius: 20px;
+
+        transition: width .5s ease;
+
+    }
+
+
+
+    /* =====================================================
+       REMARKS
+    ====================================================== */
+
+    .remarks-box {
+
+        padding: 14px;
+
+        background: #f8fafc;
+
+        border-radius: 9px;
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        line-height: 1.6;
+
+    }
+
+
+
+    /* =====================================================
+       ACTIONS
+    ====================================================== */
+
+    .page-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 9px;
+
+        margin-top: 18px;
+
+    }
+
+
+    .secondary-button {
+
+        padding: 10px 16px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .secondary-button:hover {
+
+        border-color: var(--primary);
+
+        color: var(--primary);
+
+    }
+
+
+    .error-message {
+
+        color: #dc2626;
+
+        text-align: right;
+
+        font-size: 10px;
+
+        margin-top: 8px;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 750px) {
+
+        .result-details-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .result-header-card {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+        }
+
+
+        .result-status-box {
+
+            width: 100%;
+
+            text-align: left;
+
+        }
+
+
+        .details-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .performance-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 500px) {
+
+        .details-grid,
+
+        .performance-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .page-actions {
+
+            flex-direction: column-reverse;
+
+        }
+
+
+        .page-actions button {
+
+            width: 100%;
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       PRINT
+    ====================================================== */
+
+    @media print {
+
+        .sidebar,
+
+        .topbar,
+
+        .back-link,
+
+        .page-actions {
+
+            display: none !important;
+
+        }
+
+
+        .admin-main {
+
+            margin: 0 !important;
+
+            width: 100% !important;
+
+        }
+
+
+        .result-details-page {
+
+            max-width: 100%;
+
+            padding: 0;
+
+        }
+
+
+        .details-card,
+
+        .result-header-card {
+
+            box-shadow: none;
+
+            break-inside: avoid;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       GET SELECTED RESULT
+    ====================================================== */
+
+    const selectedResultId =
+        sessionStorage.getItem(
+            "selectedResultId"
+        );
+
+
+    const results =
+        JSON.parse(
+
+            localStorage.getItem(
+                "schoolResults"
+            ) || "[]"
+
+        );
+
+
+
+    /* =====================================================
+       DEMO RESULTS
+    ====================================================== */
+
+    const demoResults = [
+
+        {
+            id: "demo1",
+
+            studentId: 1,
+
+            examId: "halfyearly",
+
+            subjectId: 1,
+
+            marks: 87,
+
+            maxMarks: 100,
+
+            percentage: 87,
+
+            grade: "A",
+
+            status: "Pass",
+
+            remarks:
+                "Good performance. Keep working consistently."
+
+        },
+
+        {
+            id: "demo2",
+
+            studentId: 2,
+
+            examId: "halfyearly",
+
+            subjectId: 1,
+
+            marks: 76,
+
+            maxMarks: 100,
+
+            percentage: 76,
+
+            grade: "B+",
+
+            status: "Pass",
+
+            remarks:
+                "Good effort. Improve problem-solving practice."
+
+        },
+
+        {
+            id: "demo3",
+
+            studentId: 3,
+
+            examId: "halfyearly",
+
+            subjectId: 1,
+
+            marks: 94,
+
+            maxMarks: 100,
+
+            percentage: 94,
+
+            grade: "A+",
+
+            status: "Pass",
+
+            remarks:
+                "Excellent performance."
+
+        },
+
+        {
+            id: "demo4",
+
+            studentId: 4,
+
+            examId: "halfyearly",
+
+            subjectId: 2,
+
+            marks: 68,
+
+            maxMarks: 100,
+
+            percentage: 68,
+
+            grade: "B",
+
+            status: "Pass",
+
+            remarks:
+                "Satisfactory performance."
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       ALL DATA
+    ====================================================== */
+
+    const allResults = [
+
+        ...demoResults,
+
+        ...results
+
+    ];
+
+
+
+    /* =====================================================
+       STUDENTS
+    ====================================================== */
+
+    const demoStudents = [
+
+        {
+            id: 1,
+            name: "Sample Student One",
+            roll: "12",
+            className: "10-A"
+        },
+
+        {
+            id: 2,
+            name: "Sample Student Two",
+            roll: "13",
+            className: "10-A"
+        },
+
+        {
+            id: 3,
+            name: "Sample Student Three",
+            roll: "14",
+            className: "10-A"
+        },
+
+        {
+            id: 4,
+            name: "Sample Student Four",
+            roll: "08",
+            className: "10-B"
+        },
+
+        {
+            id: 5,
+            name: "Sample Student Five",
+            roll: "05",
+            className: "9-A"
+        },
+
+        {
+            id: 6,
+            name: "Sample Student Six",
+            roll: "07",
+            className: "9-A"
+        },
+
+        {
+            id: 7,
+            name: "Sample Student Seven",
+            roll: "11",
+            className: "11-A"
+        },
+
+        {
+            id: 8,
+            name: "Sample Student Eight",
+            roll: "03",
+            className: "12-A"
+        },
+
+        {
+            id: 9,
+            name: "Sample Student Nine",
+            roll: "16",
+            className: "11-B"
+        },
+
+        {
+            id: 10,
+            name: "Sample Student Ten",
+            roll: "21",
+            className: "12-B"
+        }
+
+    ];
+
+
+    const savedStudents =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolStudents"
+            ) || "[]"
+        );
+
+
+    const students = [
+
+        ...demoStudents,
+
+        ...savedStudents
+
+    ];
+
+
+
+    /* =====================================================
+       EXAMS
+    ====================================================== */
+
+    const exams = [
+
+        {
+            id: "unit1",
+            name: "Unit Test 1"
+        },
+
+        {
+            id: "halfyearly",
+            name: "Half Yearly Examination"
+        },
+
+        {
+            id: "unit2",
+            name: "Unit Test 2"
+        },
+
+        {
+            id: "annual",
+            name: "Annual Examination"
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       SUBJECTS
+    ====================================================== */
+
+    const subjects = [
+
+        {
+            id: 1,
+            name: "Mathematics"
+        },
+
+        {
+            id: 2,
+            name: "Science"
+        },
+
+        {
+            id: 3,
+            name: "English"
+        },
+
+        {
+            id: 4,
+            name: "Social Science"
+        },
+
+        {
+            id: 5,
+            name: "Computer Science"
+        },
+
+        {
+            id: 6,
+            name: "Physics"
+        },
+
+        {
+            id: 7,
+            name: "Chemistry"
+        },
+
+        {
+            id: 8,
+            name: "Hindi"
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       HELPERS
+    ====================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+    function getStudent(id) {
+
+        return students.find(
+            student =>
+                String(
+                    student.id
+                ) ===
+                String(id)
+        );
+
+    }
+
+
+    function getExamName(id) {
+
+        const exam =
+            exams.find(
+                item =>
+                    item.id ===
+                    id
+            );
+
+
+        return exam
+            ? exam.name
+            : "Unknown Examination";
+
+    }
+
+
+    function getSubjectName(id) {
+
+        const subject =
+            subjects.find(
+                item =>
+                    String(
+                        item.id
+                    ) ===
+                    String(id)
+            );
+
+
+        return subject
+            ? subject.name
+            : "Unknown Subject";
+
+    }
+
+
+
+    /* =====================================================
+       LOAD RESULT
+    ====================================================== */
+
+    function loadResult() {
+
+        if (
+            !selectedResultId
+        ) {
+
+            showError(
+                "No result was selected."
+            );
+
+            return;
+
+        }
+
+
+        const result =
+            allResults.find(
+                item =>
+                    String(
+                        item.id
+                    ) ===
+                    String(
+                        selectedResultId
+                    )
+            );
+
+
+        if (!result) {
+
+            showError(
+                "The selected result could not be found."
+            );
+
+            return;
+
+        }
+
+
+        const student =
+            getStudent(
+                result.studentId
+            );
+
+
+        if (!student) {
+
+            showError(
+                "The student associated with this result could not be found."
+            );
+
+            return;
+
+        }
+
+
+        const maxMarks =
+            Number(
+                result.maxMarks ||
+                100
+            );
+
+
+        const obtained =
+            Number(
+                result.marks ||
+                0
+            );
+
+
+        const calculatedPercentage =
+            result.percentage !== undefined
+                ? Number(
+                    result.percentage
+                )
+                : Math.round(
+                    (
+                        obtained /
+                        maxMarks
+                    ) *
+                    100
+                );
+
+
+
+        /* Student */
+
+        document.getElementById(
+            "studentAvatar"
+        ).textContent =
+            getInitials(
+                student.name
+            );
+
+
+        document.getElementById(
+            "studentName"
+        ).textContent =
+            student.name;
+
+
+        document.getElementById(
+            "studentBasicInfo"
+        ).textContent =
+            `Roll No. ${student.roll || "-"} · ${student.className || "-"}`;
+
+
+
+        /* Examination */
+
+        document.getElementById(
+            "examName"
+        ).textContent =
+            getExamName(
+                result.examId
+            );
+
+
+        document.getElementById(
+            "className"
+        ).textContent =
+            student.className || "-";
+
+
+        document.getElementById(
+            "subjectName"
+        ).textContent =
+            getSubjectName(
+                result.subjectId
+            );
+
+
+        document.getElementById(
+            "maxMarks"
+        ).textContent =
+            maxMarks;
+
+
+
+        /* Marks */
+
+        document.getElementById(
+            "obtainedMarks"
+        ).textContent =
+            `${obtained}/${maxMarks}`;
+
+
+        document.getElementById(
+            "percentage"
+        ).textContent =
+            `${calculatedPercentage}%`;
+
+
+        document.getElementById(
+            "grade"
+        ).textContent =
+            result.grade || "-";
+
+
+        document.getElementById(
+            "status"
+        ).textContent =
+            result.status || "-";
+
+
+        document.getElementById(
+            "resultStatus"
+        ).textContent =
+            result.status || "-";
+
+
+
+        /* Status styling */
+
+        if (
+            result.status ===
+            "Fail"
+        ) {
+
+            document.getElementById(
+                "resultStatus"
+            ).style.background =
+                "#fef2f2";
+
+            document.getElementById(
+                "resultStatus"
+            ).style.color =
+                "#dc2626";
+
+        }
+
+
+
+        /* Progress */
+
+        document.getElementById(
+            "progressPercentage"
+        ).textContent =
+            `${calculatedPercentage}%`;
+
+
+        document.getElementById(
+            "progressFill"
+        ).style.width =
+            `${Math.min(
+                calculatedPercentage,
+                100
+            )}%`;
+
+
+
+        /* Remarks */
+
+        document.getElementById(
+            "remarksBox"
+        ).textContent =
+            result.remarks ||
+            "No remarks available.";
+
+    }
+
+
+
+    /* =====================================================
+       ERROR
+    ====================================================== */
+
+    function showError(
+        text
+    ) {
+
+        document.getElementById(
+            "errorMessage"
+        ).textContent =
+            text;
+
+    }
+
+
+
+    /* =====================================================
+       BACK
+    ====================================================== */
+
+    document
+        .getElementById(
+            "backButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "results.html";
+
+            }
+        );
+
+
+
+    /* =====================================================
+       PRINT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "printButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                window.print();
+
+            }
+        );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    loadResult();
+
+</script>
+
+
+</body>
+
+</html>

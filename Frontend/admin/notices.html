@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Notices</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a
+                href="teachers.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a
+                href="classes.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a
+                href="subjects.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link active"
+            >
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Principal
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Notices
+                    </h1>
+
+                    <span>
+                        Manage school announcements
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Principal
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="notices-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        ADMINISTRATION
+                    </p>
+
+                    <h2>
+                        School Notices
+                    </h2>
+
+                    <p>
+                        Create and manage announcements
+                        for students and teachers.
+                    </p>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="createNoticeButton"
+                >
+                    + Create Notice
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon total">
+                        ♢
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Notices
+                        </span>
+
+                        <strong id="totalNotices">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon published">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Published
+                        </span>
+
+                        <strong id="publishedNotices">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon draft">
+                        ✎
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Drafts
+                        </span>
+
+                        <strong id="draftNotices">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon urgent">
+                        !
+                    </div>
+
+                    <div>
+
+                        <span>
+                            High Priority
+                        </span>
+
+                        <strong id="highPriorityNotices">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FILTER CARD
+            ================================================== -->
+
+            <div class="filter-card">
+
+
+                <div class="search-box">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search notices..."
+                    >
+
+                </div>
+
+
+
+                <select id="audienceFilter">
+
+                    <option value="all">
+                        All Audiences
+                    </option>
+
+                    <option value="All Students">
+                        All Students
+                    </option>
+
+                    <option value="All Teachers">
+                        All Teachers
+                    </option>
+
+                    <option value="Students & Teachers">
+                        Students & Teachers
+                    </option>
+
+                    <option value="Specific Class">
+                        Specific Class
+                    </option>
+
+                </select>
+
+
+
+                <select id="priorityFilter">
+
+                    <option value="all">
+                        All Priorities
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                </select>
+
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Published">
+                        Published
+                    </option>
+
+                    <option value="Draft">
+                        Draft
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NOTICE LIST
+            ================================================== -->
+
+            <div class="notice-card">
+
+
+                <div class="card-heading">
+
+
+                    <div class="card-icon">
+                        ♢
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Notice List
+                        </h3>
+
+                        <p>
+                            All school announcements
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="notice-list"
+                    id="noticeList"
+                ></div>
+
+
+
+                <!-- EMPTY -->
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    style="display:none;"
+                >
+
+                    <div class="empty-icon">
+                        ♢
+                    </div>
+
+                    <strong>
+                        No notices found
+                    </strong>
+
+                    <span>
+                        Try changing your filters
+                        or create a new notice.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     CSS
+====================================================== -->
+
+<style>
+
+
+    .notices-page {
+
+        max-width: 1200px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+
+    /* =====================================================
+       PAGE HEADER
+    ====================================================== */
+
+    .page-header {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    .page-header h2 {
+
+        font-size: 21px;
+
+        letter-spacing: -.4px;
+
+    }
+
+
+    .page-header > div > p:last-child {
+
+        margin-top: 4px;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .primary-button {
+
+        padding: 10px 15px;
+
+        border: 0;
+
+        border-radius: 8px;
+
+        background: var(--primary);
+
+        color: white;
+
+        font-family: inherit;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        white-space: nowrap;
+
+    }
+
+
+    .primary-button:hover {
+
+        opacity: .9;
+
+    }
+
+
+
+    /* =====================================================
+       STATS
+    ====================================================== */
+
+    .stats-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 11px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .stat-card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 11px;
+
+    }
+
+
+    .stat-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+        border-radius: 9px;
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+    }
+
+
+    .stat-icon.total {
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+    }
+
+
+    .stat-icon.published {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .stat-icon.draft {
+
+        background: #f1f5f9;
+
+        color: #475569;
+
+    }
+
+
+    .stat-icon.urgent {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .stat-card span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+    .stat-card strong {
+
+        display: block;
+
+        margin-top: 3px;
+
+        font-size: 15px;
+
+    }
+
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    .filter-card {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(220px, 1fr)
+            170px
+            150px
+            150px;
+
+        gap: 9px;
+
+        padding: 13px;
+
+        margin-bottom: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 11px;
+
+    }
+
+
+    .search-box {
+
+        position: relative;
+
+    }
+
+
+    .search-box > span {
+
+        position: absolute;
+
+        left: 11px;
+
+        top: 50%;
+
+        transform:
+            translateY(-50%);
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+    }
+
+
+    .search-box input,
+
+    .filter-card select {
+
+        width: 100%;
+
+        height: 38px;
+
+        padding: 0 10px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 7px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 8px;
+
+        outline: none;
+
+    }
+
+
+    .search-box input {
+
+        padding-left: 30px;
+
+    }
+
+
+    .search-box input:focus,
+
+    .filter-card select:focus {
+
+        border-color: var(--primary);
+
+    }
+
+
+
+    /* =====================================================
+       NOTICE CARD
+    ====================================================== */
+
+    .notice-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        overflow: hidden;
+
+    }
+
+
+    .card-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        padding: 18px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .card-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+    }
+
+
+    .card-heading h3 {
+
+        font-size: 13px;
+
+    }
+
+
+    .card-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       NOTICE ITEM
+    ====================================================== */
+
+    .notice-item {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        padding: 15px 18px;
+
+        border-bottom: 1px solid #eef0f4;
+
+        transition:
+            background .15s ease;
+
+    }
+
+
+    .notice-item:last-child {
+
+        border-bottom: 0;
+
+    }
+
+
+    .notice-item:hover {
+
+        background: #fafbfc;
+
+    }
+
+
+    .notice-priority {
+
+        width: 4px;
+
+        min-width: 4px;
+
+        height: 48px;
+
+        border-radius: 10px;
+
+        background: #94a3b8;
+
+    }
+
+
+    .notice-priority.high {
+
+        background: #dc2626;
+
+    }
+
+
+    .notice-priority.medium {
+
+        background: #f59e0b;
+
+    }
+
+
+    .notice-priority.low {
+
+        background: #16a34a;
+
+    }
+
+
+    .notice-content {
+
+        flex: 1;
+
+        min-width: 0;
+
+    }
+
+
+    .notice-top {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .notice-title {
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        max-width: 430px;
+
+    }
+
+
+    .notice-badge {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        padding: 4px 7px;
+
+        border-radius: 5px;
+
+        font-size: 6px;
+
+        font-weight: 800;
+
+    }
+
+
+    .notice-badge.high {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .notice-badge.medium {
+
+        background: #fff7ed;
+
+        color: #c2410c;
+
+    }
+
+
+    .notice-badge.low {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .notice-badge.published {
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+    }
+
+
+    .notice-badge.draft {
+
+        background: #f1f5f9;
+
+        color: #475569;
+
+    }
+
+
+    .notice-description {
+
+        margin-top: 5px;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        max-width: 650px;
+
+    }
+
+
+    .notice-meta {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin-top: 6px;
+
+        color: var(--text-secondary);
+
+        font-size: 7px;
+
+    }
+
+
+
+    /* =====================================================
+       ACTIONS
+    ====================================================== */
+
+    .notice-actions {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 5px;
+
+    }
+
+
+    .action-button {
+
+        min-width: 31px;
+
+        height: 31px;
+
+        padding: 0 8px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 7px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-family: inherit;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .action-button:hover {
+
+        border-color: var(--primary);
+
+        color: var(--primary);
+
+    }
+
+
+    .action-button.delete:hover {
+
+        border-color: #dc2626;
+
+        color: #dc2626;
+
+        background: #fef2f2;
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY
+    ====================================================== */
+
+    .empty-state {
+
+        padding: 55px 20px;
+
+        text-align: center;
+
+    }
+
+
+    .empty-icon {
+
+        width: 48px;
+
+        height: 48px;
+
+        margin: auto;
+
+        border-radius: 12px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 15px;
+
+        font-weight: 800;
+
+    }
+
+
+    .empty-state strong {
+
+        display: block;
+
+        margin-top: 10px;
+
+        font-size: 11px;
+
+    }
+
+
+    .empty-state span {
+
+        display: block;
+
+        margin-top: 4px;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 900px) {
+
+        .stats-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .filter-card {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+        .notices-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .page-header {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+        }
+
+
+        .page-header .primary-button {
+
+            width: 100%;
+
+        }
+
+
+        .stats-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .filter-card {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .notice-item {
+
+            align-items: flex-start;
+
+        }
+
+
+        .notice-actions {
+
+            flex-direction: column;
+
+        }
+
+
+        .notice-title {
+
+            max-width: 230px;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="../app.js"></script>
+
+
+<script>
+
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       DEMO NOTICES
+    ====================================================== */
+
+    const demoNotices = [
+
+        {
+
+            id: "notice001",
+
+            title:
+                "Annual Sports Day 2026",
+
+            description:
+                "The annual sports day will be conducted on 15 September 2026. All students are requested to participate actively.",
+
+            audience:
+                "All Students",
+
+            priority:
+                "High",
+
+            status:
+                "Published",
+
+            date:
+                "28 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice002",
+
+            title:
+                "Parent Teacher Meeting",
+
+            description:
+                "Parent Teacher Meeting will be held on Saturday. Parents are requested to attend the meeting as per the schedule.",
+
+            audience:
+                "Students & Teachers",
+
+            priority:
+                "Medium",
+
+            status:
+                "Published",
+
+            date:
+                "26 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice003",
+
+            title:
+                "Teacher Staff Meeting",
+
+            description:
+                "All teachers are requested to attend the staff meeting in the conference room at 2:00 PM.",
+
+            audience:
+                "All Teachers",
+
+            priority:
+                "Medium",
+
+            status:
+                "Published",
+
+            date:
+                "25 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice004",
+
+            title:
+                "Independence Day Holiday",
+
+            description:
+                "The school will remain closed on the occasion of Independence Day.",
+
+            audience:
+                "Students & Teachers",
+
+            priority:
+                "Low",
+
+            status:
+                "Published",
+
+            date:
+                "14 Aug 2026"
+
+        },
+
+
+        {
+
+            id: "notice005",
+
+            title:
+                "Library Book Submission",
+
+            description:
+                "Students of Class 10 are requested to return all library books before the examination.",
+
+            audience:
+                "Specific Class",
+
+            className:
+                "10-A",
+
+            priority:
+                "Medium",
+
+            status:
+                "Draft",
+
+            date:
+                "12 Aug 2026"
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD LOCAL STORAGE
+    ====================================================== */
+
+    const savedNotices =
+        JSON.parse(
+
+            localStorage.getItem(
+                "schoolNotices"
+            ) || "[]"
+
+        );
+
+
+    let notices = [
+
+        ...demoNotices,
+
+        ...savedNotices
+
+    ];
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const noticeList =
+        document.getElementById(
+            "noticeList"
+        );
+
+
+    const emptyState =
+        document.getElementById(
+            "emptyState"
+        );
+
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const audienceFilter =
+        document.getElementById(
+            "audienceFilter"
+        );
+
+
+    const priorityFilter =
+        document.getElementById(
+            "priorityFilter"
+        );
+
+
+    const statusFilter =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+
+    /* =====================================================
+       UPDATE STATISTICS
+    ====================================================== */
+
+    function updateStatistics() {
+
+        document.getElementById(
+            "totalNotices"
+        ).textContent =
+            notices.length;
+
+
+        document.getElementById(
+            "publishedNotices"
+        ).textContent =
+
+            notices.filter(
+                notice =>
+                    notice.status ===
+                    "Published"
+            ).length;
+
+
+        document.getElementById(
+            "draftNotices"
+        ).textContent =
+
+            notices.filter(
+                notice =>
+                    notice.status ===
+                    "Draft"
+            ).length;
+
+
+        document.getElementById(
+            "highPriorityNotices"
+        ).textContent =
+
+            notices.filter(
+                notice =>
+                    notice.priority ===
+                    "High"
+            ).length;
+
+    }
+
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHTML(
+        value
+    ) {
+
+        return String(
+            value || ""
+        )
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER NOTICES
+    ====================================================== */
+
+    function renderNotices() {
+
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        const audience =
+            audienceFilter.value;
+
+
+        const priority =
+            priorityFilter.value;
+
+
+        const status =
+            statusFilter.value;
+
+
+        const filteredNotices =
+            notices.filter(
+                notice => {
+
+
+                    const matchesSearch =
+
+                        !search ||
+
+                        notice.title
+                            .toLowerCase()
+                            .includes(search) ||
+
+                        notice.description
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    const matchesAudience =
+
+                        audience ===
+                        "all" ||
+
+                        notice.audience ===
+                        audience;
+
+
+                    const matchesPriority =
+
+                        priority ===
+                        "all" ||
+
+                        notice.priority ===
+                        priority;
+
+
+                    const matchesStatus =
+
+                        status ===
+                        "all" ||
+
+                        notice.status ===
+                        status;
+
+
+                    return (
+
+                        matchesSearch &&
+
+                        matchesAudience &&
+
+                        matchesPriority &&
+
+                        matchesStatus
+
+                    );
+
+                }
+            );
+
+
+        noticeList.innerHTML =
+            "";
+
+
+        if (
+            filteredNotices.length ===
+            0
+        ) {
+
+            emptyState.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        filteredNotices.forEach(
+            notice => {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "notice-item";
+
+
+                const priorityClass =
+                    notice.priority
+                        .toLowerCase();
+
+
+                const statusClass =
+                    notice.status
+                        .toLowerCase();
+
+
+                const audienceText =
+
+                    notice.audience ===
+                    "Specific Class" &&
+
+                    notice.className
+
+                        ? `${notice.audience} • ${notice.className}`
+
+                        : notice.audience;
+
+
+                item.innerHTML = `
+
+                    <div
+                        class="notice-priority ${priorityClass}"
+                    ></div>
+
+
+                    <div class="notice-content">
+
+                        <div class="notice-top">
+
+                            <strong
+                                class="notice-title"
+                                title="${escapeHTML(notice.title)}"
+                            >
+                                ${escapeHTML(notice.title)}
+                            </strong>
+
+
+                            <span
+                                class="notice-badge ${priorityClass}"
+                            >
+                                ${escapeHTML(notice.priority)}
+                            </span>
+
+
+                            <span
+                                class="notice-badge ${statusClass}"
+                            >
+                                ${escapeHTML(notice.status)}
+                            </span>
+
+                        </div>
+
+
+                        <p class="notice-description">
+                            ${escapeHTML(notice.description)}
+                        </p>
+
+
+                        <div class="notice-meta">
+
+                            <span>
+                                ♙ ${escapeHTML(audienceText)}
+                            </span>
+
+                            <span>
+                                ◷ ${escapeHTML(notice.date)}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notice-actions">
+
+
+                        <button
+                            type="button"
+                            class="action-button view-button"
+                            data-id="${escapeHTML(notice.id)}"
+                            title="View Notice"
+                        >
+                            👁 View
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="action-button edit-button"
+                            data-id="${escapeHTML(notice.id)}"
+                            title="Edit Notice"
+                        >
+                            ✎ Edit
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="action-button delete delete-button"
+                            data-id="${escapeHTML(notice.id)}"
+                            title="Delete Notice"
+                        >
+                            🗑 Delete
+                        </button>
+
+
+                    </div>
+
+                `;
+
+
+                noticeList.appendChild(
+                    item
+                );
+
+            }
+        );
+
+
+        attachActionEvents();
+
+    }
+
+
+
+    /* =====================================================
+       ACTION EVENTS
+    ====================================================== */
+
+    function attachActionEvents() {
+
+
+        document
+            .querySelectorAll(
+                ".view-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const id =
+                                this.dataset.id;
+
+
+                            sessionStorage.setItem(
+                                "selectedNoticeId",
+                                id
+                            );
+
+
+                            window.location.href =
+                                "notice-details.html";
+
+                        }
+                    );
+
+                }
+            );
+
+
+
+        document
+            .querySelectorAll(
+                ".edit-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const id =
+                                this.dataset.id;
+
+
+                            sessionStorage.setItem(
+                                "selectedNoticeId",
+                                id
+                            );
+
+
+                            sessionStorage.setItem(
+                                "noticeEditMode",
+                                "true"
+                            );
+
+
+                            window.location.href =
+                                "notice-details.html";
+
+                        }
+                    );
+
+                }
+            );
+
+
+
+        document
+            .querySelectorAll(
+                ".delete-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+
+                            const id =
+                                this.dataset.id;
+
+
+                            const notice =
+                                notices.find(
+                                    item =>
+                                        String(
+                                            item.id
+                                        ) ===
+                                        String(id)
+                                );
+
+
+                            if (!notice) {
+
+                                return;
+
+                            }
+
+
+                            const confirmed =
+                                confirm(
+
+                                    `Are you sure you want to delete "${notice.title}"?`
+
+                                );
+
+
+                            if (!confirmed) {
+
+                                return;
+
+                            }
+
+
+                            notices =
+                                notices.filter(
+                                    item =>
+                                        String(
+                                            item.id
+                                        ) !==
+                                        String(id)
+                                );
+
+
+                            saveNotices();
+
+
+                            updateStatistics();
+
+
+                            renderNotices();
+
+                        }
+                    );
+
+                }
+            );
+
+    }
+
+
+
+    /* =====================================================
+       SAVE NOTICES
+    ====================================================== */
+
+    function saveNotices() {
+
+
+        localStorage.setItem(
+
+            "schoolNotices",
+
+            JSON.stringify(
+                notices.filter(
+                    notice =>
+
+                        !demoNotices.some(
+                            demo =>
+                                demo.id ===
+                                notice.id
+                        )
+                )
+            )
+
+        );
+
+    }
+
+
+
+    /* =====================================================
+       CREATE NOTICE
+    ====================================================== */
+
+    document
+        .getElementById(
+            "createNoticeButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+
+                sessionStorage.removeItem(
+                    "selectedNoticeId"
+                );
+
+
+                sessionStorage.setItem(
+                    "noticeEditMode",
+                    "create"
+                );
+
+
+                window.location.href =
+                    "notice-details.html";
+
+            }
+        );
+
+
+
+    /* =====================================================
+       FILTER EVENTS
+    ====================================================== */
+
+    searchInput
+        .addEventListener(
+            "input",
+            renderNotices
+        );
+
+
+    audienceFilter
+        .addEventListener(
+            "change",
+            renderNotices
+        );
+
+
+    priorityFilter
+        .addEventListener(
+            "change",
+            renderNotices
+        );
+
+
+    statusFilter
+        .addEventListener(
+            "change",
+            renderNotices
+        );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    updateStatistics();
+
+    renderNotices();
+
+
+</script>
+
+
+</body>
+
+</html>

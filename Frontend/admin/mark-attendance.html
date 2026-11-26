@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Mark Attendance</title>
+
+    <link rel="stylesheet" href="../global.css">
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link active">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Mark Attendance
+                    </h1>
+
+                    <span>
+                        Record student attendance
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="mark-attendance-page">
+
+
+            <a
+                href="attendance.html"
+                class="back-link"
+            >
+                ← Back to Attendance
+            </a>
+
+
+            <div class="page-heading">
+
+                <p class="page-eyebrow">
+                    ATTENDANCE MANAGEMENT
+                </p>
+
+                <h2>
+                    Mark Attendance
+                </h2>
+
+                <p>
+                    Select the class and subject, then mark attendance for students.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SESSION DETAILS
+            ================================================== -->
+
+            <div class="session-card">
+
+                <div class="session-heading">
+
+                    <div class="session-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Attendance Details
+                        </h3>
+
+                        <p>
+                            Choose the attendance session.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="session-fields">
+
+
+                    <div class="form-field">
+
+                        <label for="attendanceDate">
+
+                            Date
+                            <span>*</span>
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="attendanceDate"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-field">
+
+                        <label for="classSelect">
+
+                            Class
+                            <span>*</span>
+
+                        </label>
+
+                        <select id="classSelect">
+
+                            <option value="">
+                                Select Class
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-field">
+
+                        <label for="subjectSelect">
+
+                            Subject
+                            <span>*</span>
+
+                        </label>
+
+                        <select id="subjectSelect">
+
+                            <option value="">
+                                Select Subject
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="session-info"
+                    id="sessionInfo"
+                >
+                    Select class and subject to load students.
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENT ATTENDANCE
+            ================================================== -->
+
+            <div class="student-attendance-card">
+
+                <div class="student-card-header">
+
+                    <div>
+
+                        <h3>
+                            Student Attendance
+                        </h3>
+
+                        <p id="studentCountText">
+                            No students loaded
+                        </p>
+
+                    </div>
+
+
+                    <div class="bulk-actions">
+
+                        <button
+                            type="button"
+                            class="bulk-button present-button"
+                            id="markAllPresent"
+                        >
+                            ✓ All Present
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="bulk-button absent-button"
+                            id="markAllAbsent"
+                        >
+                            × All Absent
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="bulk-button leave-button"
+                            id="markAllLeave"
+                        >
+                            L All Leave
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SUMMARY -->
+
+                <div class="attendance-summary">
+
+                    <div>
+
+                        <span>
+                            Present
+                        </span>
+
+                        <strong
+                            id="presentCount"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Absent
+                        </span>
+
+                        <strong
+                            id="absentCount"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Leave
+                        </span>
+
+                        <strong
+                            id="leaveCount"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong
+                            id="totalCount"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STUDENTS -->
+
+                <div
+                    class="students-container"
+                    id="studentsContainer"
+                >
+
+                    <div class="students-empty">
+
+                        <div>
+                            ♙
+                        </div>
+
+                        <h3>
+                            Select a class
+                        </h3>
+
+                        <p>
+                            Choose a class above to load students.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ACTIONS
+            ================================================== -->
+
+            <div class="page-actions">
+
+                <a
+                    href="attendance.html"
+                    class="cancel-button"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="saveAttendanceButton"
+                >
+                    Save Attendance
+                    <span>✓</span>
+                </button>
+
+            </div>
+
+
+            <div
+                id="message"
+                class="message"
+            ></div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    .mark-attendance-page {
+
+        max-width: 1200px;
+
+        margin: auto;
+
+        padding: 25px 30px 45px;
+
+    }
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .page-heading {
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .page-heading p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       SESSION CARD
+    ====================================================== */
+
+    .session-card,
+
+    .student-attendance-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .session-card {
+
+        padding: 20px;
+
+    }
+
+
+    .session-heading {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 11px;
+
+        padding-bottom: 17px;
+
+        margin-bottom: 18px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .session-number {
+
+        width: 32px;
+
+        height: 32px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+    }
+
+
+    .session-heading h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .session-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .session-fields {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 15px;
+
+    }
+
+
+    .form-field label {
+
+        display: block;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        margin-bottom: 6px;
+
+    }
+
+
+    .form-field label span {
+
+        color: var(--danger);
+
+    }
+
+
+    .form-field input,
+
+    .form-field select {
+
+        width: 100%;
+
+        padding: 11px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 10px;
+
+        outline: none;
+
+    }
+
+
+    .form-field input:focus,
+
+    .form-field select:focus {
+
+        border-color: var(--primary);
+
+        box-shadow:
+            0 0 0 3px
+            rgba(37, 99, 235, .07);
+
+    }
+
+
+    .session-info {
+
+        margin-top: 15px;
+
+        padding: 10px 12px;
+
+        border-radius: 8px;
+
+        background: #f8fafc;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT CARD
+    ====================================================== */
+
+    .student-attendance-card {
+
+        overflow: hidden;
+
+    }
+
+
+    .student-card-header {
+
+        padding: 17px 18px;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        gap: 15px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .student-card-header h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .student-card-header p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .bulk-actions {
+
+        display: flex;
+
+        gap: 6px;
+
+        flex-wrap: wrap;
+
+        justify-content: flex-end;
+
+    }
+
+
+    .bulk-button {
+
+        border: 1px solid var(--border);
+
+        background: white;
+
+        border-radius: 7px;
+
+        padding: 7px 9px;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .bulk-button:hover {
+
+        border-color: var(--primary);
+
+    }
+
+
+    .present-button {
+
+        color: #15803d;
+
+    }
+
+
+    .absent-button {
+
+        color: #dc2626;
+
+    }
+
+
+    .leave-button {
+
+        color: #c2410c;
+
+    }
+
+
+
+    /* =====================================================
+       SUMMARY
+    ====================================================== */
+
+    .attendance-summary {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .attendance-summary > div {
+
+        padding: 13px 17px;
+
+        border-right: 1px solid var(--border);
+
+    }
+
+
+    .attendance-summary > div:last-child {
+
+        border-right: 0;
+
+    }
+
+
+    .attendance-summary span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+    }
+
+
+    .attendance-summary strong {
+
+        display: block;
+
+        font-size: 18px;
+
+        margin-top: 3px;
+
+    }
+
+
+    #presentCount {
+
+        color: #15803d;
+
+    }
+
+
+    #absentCount {
+
+        color: #dc2626;
+
+    }
+
+
+    #leaveCount {
+
+        color: #c2410c;
+
+    }
+
+
+
+    /* =====================================================
+       STUDENT ROW
+    ====================================================== */
+
+    .students-container {
+
+        padding: 8px 17px 15px;
+
+    }
+
+
+    .student-row {
+
+        display: grid;
+
+        grid-template-columns:
+            1.5fr .6fr 1fr 1.5fr;
+
+        align-items: center;
+
+        gap: 15px;
+
+        padding: 11px 5px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .student-row:last-child {
+
+        border-bottom: 0;
+
+    }
+
+
+    .student-information {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+    }
+
+
+    .student-avatar {
+
+        width: 35px;
+
+        height: 35px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .student-information strong {
+
+        display: block;
+
+        font-size: 10px;
+
+    }
+
+
+    .student-information span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 2px;
+
+    }
+
+
+    .student-roll {
+
+        font-size: 9px;
+
+        color: var(--text-secondary);
+
+    }
+
+
+    .student-class {
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+    }
+
+
+    /* =====================================================
+       ATTENDANCE OPTIONS
+    ====================================================== */
+
+    .status-options {
+
+        display: flex;
+
+        gap: 5px;
+
+    }
+
+
+    .status-option {
+
+        position: relative;
+
+    }
+
+
+    .status-option input {
+
+        position: absolute;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+    }
+
+
+    .status-option label {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        min-width: 62px;
+
+        padding: 7px 9px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 7px;
+
+        background: white;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: .2s;
+
+    }
+
+
+    .status-option label:hover {
+
+        border-color: var(--primary);
+
+    }
+
+
+    .status-option input:checked + label.present {
+
+        background: #ecfdf3;
+
+        border-color: #86efac;
+
+        color: #15803d;
+
+    }
+
+
+    .status-option input:checked + label.absent {
+
+        background: #fef2f2;
+
+        border-color: #fecaca;
+
+        color: #dc2626;
+
+    }
+
+
+    .status-option input:checked + label.leave {
+
+        background: #fff7ed;
+
+        border-color: #fed7aa;
+
+        color: #c2410c;
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY
+    ====================================================== */
+
+    .students-empty {
+
+        text-align: center;
+
+        padding: 55px 20px;
+
+    }
+
+
+    .students-empty > div {
+
+        width: 50px;
+
+        height: 50px;
+
+        border-radius: 13px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        margin: auto;
+
+        font-size: 18px;
+
+    }
+
+
+    .students-empty h3 {
+
+        margin-top: 11px;
+
+        font-size: 13px;
+
+    }
+
+
+    .students-empty p {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 4px;
+
+    }
+
+
+
+    /* =====================================================
+       ACTIONS
+    ====================================================== */
+
+    .page-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 9px;
+
+        margin-top: 18px;
+
+    }
+
+
+    .cancel-button {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 10px 16px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 8px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+    }
+
+
+    .page-actions .primary-button {
+
+        min-width: 160px;
+
+        justify-content: center;
+
+    }
+
+
+    .message {
+
+        text-align: right;
+
+        min-height: 20px;
+
+        margin-top: 8px;
+
+        font-size: 10px;
+
+    }
+
+
+    .message.success {
+
+        color: #15803d;
+
+    }
+
+
+    .message.error {
+
+        color: #dc2626;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 950px) {
+
+        .student-row {
+
+            grid-template-columns:
+                1.5fr .5fr 1fr;
+
+        }
+
+
+        .status-options {
+
+            grid-column: 1 / -1;
+
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .mark-attendance-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .session-fields {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .student-card-header {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+        }
+
+
+        .bulk-actions {
+
+            justify-content: flex-start;
+
+        }
+
+
+        .attendance-summary {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .attendance-summary > div:nth-child(2) {
+
+            border-right: 0;
+
+        }
+
+
+        .attendance-summary > div:nth-child(-n+2) {
+
+            border-bottom: 1px solid var(--border);
+
+        }
+
+
+        .student-row {
+
+            grid-template-columns: 1fr;
+
+            gap: 8px;
+
+            padding: 15px 5px;
+
+        }
+
+
+        .status-options {
+
+            grid-column: auto;
+
+        }
+
+
+        .page-actions {
+
+            flex-direction: column-reverse;
+
+        }
+
+
+        .page-actions a,
+
+        .page-actions button {
+
+            width: 100%;
+
+        }
+
+    }
+
+</style>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const dateInput =
+        document.getElementById(
+            "attendanceDate"
+        );
+
+
+    const classSelect =
+        document.getElementById(
+            "classSelect"
+        );
+
+
+    const subjectSelect =
+        document.getElementById(
+            "subjectSelect"
+        );
+
+
+    const studentsContainer =
+        document.getElementById(
+            "studentsContainer"
+        );
+
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+
+    /* =====================================================
+       DATE
+    ====================================================== */
+
+    const now =
+        new Date();
+
+
+    dateInput.value =
+        now.toISOString()
+            .split("T")[0];
+
+
+
+    /* =====================================================
+       CLASSES
+    ====================================================== */
+
+    const defaultClasses = [
+
+        "9-A",
+        "9-B",
+        "10-A",
+        "10-B",
+        "11-A",
+        "11-B",
+        "12-A",
+        "12-B"
+
+    ];
+
+
+    const storedClasses =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolClasses"
+            ) || "[]"
+        );
+
+
+    const classes = [
+
+        ...defaultClasses,
+
+        ...storedClasses
+            .map(
+                item =>
+                    item.name
+            )
+
+    ].filter(
+        (
+            value,
+            index,
+            array
+        ) =>
+            array.indexOf(
+                value
+            ) === index
+    );
+
+
+    classes.forEach(
+        className => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                className;
+
+            option.textContent =
+                className;
+
+            classSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       SUBJECTS
+    ====================================================== */
+
+    const defaultSubjects = [
+
+        {
+            id: 1,
+            name: "Mathematics"
+        },
+
+        {
+            id: 2,
+            name: "Science"
+        },
+
+        {
+            id: 3,
+            name: "English"
+        },
+
+        {
+            id: 4,
+            name: "Social Science"
+        },
+
+        {
+            id: 5,
+            name: "Computer Science"
+        },
+
+        {
+            id: 6,
+            name: "Physics"
+        },
+
+        {
+            id: 7,
+            name: "Chemistry"
+        },
+
+        {
+            id: 8,
+            name: "Hindi"
+        }
+
+    ];
+
+
+    const storedSubjects =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolSubjects"
+            ) || "[]"
+        );
+
+
+    const subjects = [
+
+        ...defaultSubjects,
+
+        ...storedSubjects
+
+    ].filter(
+        (
+            value,
+            index,
+            array
+        ) =>
+            array.findIndex(
+                item =>
+                    item.name ===
+                    value.name
+            ) === index
+    );
+
+
+    subjects.forEach(
+        subject => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                subject.id;
+
+            option.textContent =
+                subject.name;
+
+            subjectSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       STUDENTS
+    ====================================================== */
+
+    const demoStudents = [
+
+        {
+            id: 1,
+            name: "Sample Student One",
+            roll: "12",
+            className: "10-A"
+        },
+
+        {
+            id: 2,
+            name: "Sample Student Two",
+            roll: "13",
+            className: "10-A"
+        },
+
+        {
+            id: 3,
+            name: "Sample Student Three",
+            roll: "14",
+            className: "10-A"
+        },
+
+        {
+            id: 4,
+            name: "Sample Student Four",
+            roll: "08",
+            className: "10-B"
+        },
+
+        {
+            id: 5,
+            name: "Sample Student Five",
+            roll: "05",
+            className: "9-A"
+        },
+
+        {
+            id: 6,
+            name: "Sample Student Six",
+            roll: "07",
+            className: "9-A"
+        },
+
+        {
+            id: 7,
+            name: "Sample Student Seven",
+            roll: "11",
+            className: "11-A"
+        },
+
+        {
+            id: 8,
+            name: "Sample Student Eight",
+            roll: "03",
+            className: "12-A"
+        },
+
+        {
+            id: 9,
+            name: "Sample Student Nine",
+            roll: "16",
+            className: "11-B"
+        },
+
+        {
+            id: 10,
+            name: "Sample Student Ten",
+            roll: "21",
+            className: "12-B"
+        }
+
+    ];
+
+
+    const storedStudents =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolStudents"
+            ) || "[]"
+        );
+
+
+    const students = [
+
+        ...demoStudents,
+
+        ...storedStudents
+
+    ];
+
+
+
+    /* =====================================================
+       INITIALS
+    ====================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE KEY
+    ====================================================== */
+
+    function getStorageKey() {
+
+        return (
+            "attendance_" +
+            dateInput.value +
+            "_" +
+            classSelect.value +
+            "_" +
+            subjectSelect.value
+        );
+
+    }
+
+
+
+    /* =====================================================
+       LOAD EXISTING ATTENDANCE
+    ====================================================== */
+
+    function getSavedAttendance() {
+
+        return JSON.parse(
+
+            localStorage.getItem(
+                getStorageKey()
+            ) || "{}"
+
+        );
+
+    }
+
+
+
+    /* =====================================================
+       LOAD STUDENTS
+    ====================================================== */
+
+    function loadStudents() {
+
+        const className =
+            classSelect.value;
+
+
+        if (!className) {
+
+            showEmpty(
+                "Select a class",
+                "Choose a class above to load students."
+            );
+
+            updateSummary();
+
+            return;
+
+        }
+
+
+        const filteredStudents =
+            students.filter(
+                student =>
+                    student.className ===
+                    className
+            );
+
+
+        /*
+         * If no student has been added
+         * to this class yet.
+         */
+
+        if (
+            filteredStudents.length === 0
+        ) {
+
+            showEmpty(
+                "No students found",
+                `There are no students assigned to ${className}.`
+            );
+
+            updateSummary();
+
+            return;
+
+        }
+
+
+        renderStudents(
+            filteredStudents
+        );
+
+    }
+
+
+
+    /* =====================================================
+       EMPTY STATE
+    ====================================================== */
+
+    function showEmpty(
+        title,
+        text
+    ) {
+
+        studentsContainer.innerHTML = `
+
+            <div class="students-empty">
+
+                <div>
+                    ♙
+                </div>
+
+                <h3>
+                    ${title}
+                </h3>
+
+                <p>
+                    ${text}
+                </p>
+
+            </div>
+
+        `;
+
+        document.getElementById(
+            "studentCountText"
+        ).textContent =
+            "No students loaded";
+
+    }
+
+
+
+    /* =====================================================
+       RENDER STUDENTS
+    ====================================================== */
+
+    function renderStudents(
+        studentList
+    ) {
+
+        const saved =
+            getSavedAttendance();
+
+
+        studentsContainer.innerHTML = "";
+
+
+        document.getElementById(
+            "studentCountText"
+        ).textContent =
+            `${studentList.length} students`;
+
+
+
+        studentList.forEach(
+            student => {
+
+                const savedStatus =
+                    saved[
+                        student.id
+                    ] || "Present";
+
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "student-row";
+
+
+                row.innerHTML = `
+
+                    <div class="student-information">
+
+                        <div class="student-avatar">
+
+                            ${getInitials(
+                                student.name
+                            )}
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                ${student.name}
+                            </strong>
+
+                            <span>
+                                Student
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-roll">
+
+                        Roll:
+                        ${student.roll || "-"}
+
+                    </div>
+
+
+                    <div class="student-class">
+
+                        Class:
+                        ${student.className}
+
+                    </div>
+
+
+                    <div class="status-options">
+
+
+                        <div class="status-option">
+
+                            <input
+                                type="radio"
+                                name="status-${student.id}"
+                                id="present-${student.id}"
+                                value="Present"
+                                ${savedStatus === "Present"
+                                    ? "checked"
+                                    : ""}
+                            >
+
+                            <label
+                                for="present-${student.id}"
+                                class="present"
+                            >
+                                ✓ Present
+                            </label>
+
+                        </div>
+
+
+
+                        <div class="status-option">
+
+                            <input
+                                type="radio"
+                                name="status-${student.id}"
+                                id="absent-${student.id}"
+                                value="Absent"
+                                ${savedStatus === "Absent"
+                                    ? "checked"
+                                    : ""}
+                            >
+
+                            <label
+                                for="absent-${student.id}"
+                                class="absent"
+                            >
+                                × Absent
+                            </label>
+
+                        </div>
+
+
+
+                        <div class="status-option">
+
+                            <input
+                                type="radio"
+                                name="status-${student.id}"
+                                id="leave-${student.id}"
+                                value="Leave"
+                                ${savedStatus === "Leave"
+                                    ? "checked"
+                                    : ""}
+                            >
+
+                            <label
+                                for="leave-${student.id}"
+                                class="leave"
+                            >
+                                L Leave
+                            </label>
+
+                        </div>
+
+
+                    </div>
+
+                `;
+
+
+                studentsContainer.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+        /*
+         * Update summary when a radio
+         * button is changed.
+         */
+
+        document
+            .querySelectorAll(
+                '.status-option input'
+            )
+            .forEach(
+                input => {
+
+                    input.addEventListener(
+                        "change",
+                        updateSummary
+                    );
+
+                }
+            );
+
+
+        updateSummary();
+
+    }
+
+
+
+    /* =====================================================
+       GET CURRENT STATUS
+    ====================================================== */
+
+    function getCurrentStatus(
+        studentId
+    ) {
+
+        const input =
+            document.querySelector(
+                `input[name="status-${studentId}"]:checked`
+            );
+
+
+        return input
+            ? input.value
+            : "Present";
+
+    }
+
+
+
+    /* =====================================================
+       UPDATE SUMMARY
+    ====================================================== */
+
+    function updateSummary() {
+
+        const inputs =
+            document.querySelectorAll(
+                '.status-option input:checked'
+            );
+
+
+        let present = 0;
+
+        let absent = 0;
+
+        let leave = 0;
+
+
+        inputs.forEach(
+            input => {
+
+                if (
+                    input.value ===
+                    "Present"
+                ) {
+
+                    present++;
+
+                }
+
+
+                if (
+                    input.value ===
+                    "Absent"
+                ) {
+
+                    absent++;
+
+                }
+
+
+                if (
+                    input.value ===
+                    "Leave"
+                ) {
+
+                    leave++;
+
+                }
+
+            }
+        );
+
+
+        document.getElementById(
+            "presentCount"
+        ).textContent =
+            present;
+
+
+        document.getElementById(
+            "absentCount"
+        ).textContent =
+            absent;
+
+
+        document.getElementById(
+            "leaveCount"
+        ).textContent =
+            leave;
+
+
+        document.getElementById(
+            "totalCount"
+        ).textContent =
+            present +
+            absent +
+            leave;
+
+    }
+
+
+
+    /* =====================================================
+       MARK ALL
+    ====================================================== */
+
+    function markAll(
+        status
+    ) {
+
+        const rows =
+            document.querySelectorAll(
+                ".student-row"
+            );
+
+
+        rows.forEach(
+            row => {
+
+                const radio =
+                    row.querySelector(
+                        `input[value="${status}"]`
+                    );
+
+
+                if (radio) {
+
+                    radio.checked =
+                        true;
+
+                }
+
+            }
+        );
+
+
+        updateSummary();
+
+    }
+
+
+
+    document
+        .getElementById(
+            "markAllPresent"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                markAll("Present");
+
+            }
+        );
+
+
+    document
+        .getElementById(
+            "markAllAbsent"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                markAll("Absent");
+
+            }
+        );
+
+
+    document
+        .getElementById(
+            "markAllLeave"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                markAll("Leave");
+
+            }
+        );
+
+
+
+    /* =====================================================
+       FILTER EVENTS
+    ====================================================== */
+
+    classSelect.addEventListener(
+        "change",
+        loadStudents
+    );
+
+
+    subjectSelect.addEventListener(
+        "change",
+        function () {
+
+            loadStudents();
+
+        }
+    );
+
+
+    dateInput.addEventListener(
+        "change",
+        function () {
+
+            if (
+                classSelect.value
+            ) {
+
+                loadStudents();
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       SAVE ATTENDANCE
+    ====================================================== */
+
+    document
+        .getElementById(
+            "saveAttendanceButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                message.textContent = "";
+
+                message.className =
+                    "message";
+
+
+                if (
+                    !dateInput.value
+                ) {
+
+                    showError(
+                        "Please select a date."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    !classSelect.value
+                ) {
+
+                    showError(
+                        "Please select a class."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    !subjectSelect.value
+                ) {
+
+                    showError(
+                        "Please select a subject."
+                    );
+
+                    return;
+
+                }
+
+
+                const rows =
+                    document.querySelectorAll(
+                        ".student-row"
+                    );
+
+
+                if (
+                    rows.length === 0
+                ) {
+
+                    showError(
+                        "There are no students to mark."
+                    );
+
+                    return;
+
+                }
+
+
+                const attendance = {};
+
+
+                rows.forEach(
+                    row => {
+
+                        const radio =
+                            row.querySelector(
+                                "input:checked"
+                            );
+
+
+                        if (!radio) {
+
+                            return;
+
+                        }
+
+
+                        const studentId =
+                            radio.name.replace(
+                                "status-",
+                                ""
+                            );
+
+
+                        attendance[
+                            studentId
+                        ] =
+                            radio.value;
+
+                    }
+                );
+
+
+                localStorage.setItem(
+
+                    getStorageKey(),
+
+                    JSON.stringify(
+                        attendance
+                    )
+
+                );
+
+
+                /*
+                 * Also store metadata.
+                 */
+
+                const metadataKey =
+                    `attendanceMeta_${getStorageKey()}`;
+
+
+                const metadata = {
+
+                    date:
+                        dateInput.value,
+
+                    className:
+                        classSelect.value,
+
+                    subjectId:
+                        subjectSelect.value,
+
+                    markedBy:
+                        currentUser.name,
+
+                    savedAt:
+                        new Date()
+                            .toISOString()
+
+                };
+
+
+                localStorage.setItem(
+
+                    metadataKey,
+
+                    JSON.stringify(
+                        metadata
+                    )
+
+                );
+
+
+                showSuccess(
+                    "Attendance saved successfully."
+                );
+
+
+                /*
+                 * Update session information.
+                 */
+
+                document.getElementById(
+                    "sessionInfo"
+                ).textContent =
+                    `Attendance saved for ${classSelect.value}. Marked by ${currentUser.name}.`;
+
+
+
+                /*
+                 * Redirect after a short delay.
+                 */
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "attendance.html";
+
+                    },
+                    1000
+                );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       MESSAGE HELPERS
+    ====================================================== */
+
+    function showError(text) {
+
+        message.textContent =
+            text;
+
+        message.className =
+            "message error";
+
+    }
+
+
+    function showSuccess(text) {
+
+        message.textContent =
+            text;
+
+        message.className =
+            "message success";
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+</script>
+
+
+</body>
+
+</html>

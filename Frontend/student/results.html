@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Results</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        .student-page {
+            padding: 28px 30px 45px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .result-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+
+        .summary-card {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .summary-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 11px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .summary-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .summary-number {
+            display: block;
+            margin-top: 9px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .summary-description {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        /* =====================================================
+           RESULT CARD
+        ====================================================== */
+
+        .result-card {
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .result-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .result-card-header h2 {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .result-card-header p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .exam-filter {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 8px;
+            outline: none;
+        }
+
+        /* =====================================================
+           RESULTS TABLE
+        ====================================================== */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .results-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        .results-table th {
+            padding: 10px;
+            background: #f8fafc;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .results-table td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #eef0f4;
+            color: var(--text);
+            font-size: 8px;
+        }
+
+        .results-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .view-result-btn {
+            border: 0;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 7px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+            padding: 40px 15px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .result-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, .55);
+        }
+
+        .result-modal.show {
+            display: flex;
+        }
+
+        .result-modal-box {
+            width: 100%;
+            max-width: 760px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            border-radius: 14px;
+            background: white;
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-top h2 {
+            font-size: 16px;
+        }
+
+        .close-modal {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 7px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .result-heading {
+            text-align: center;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-heading h2 {
+            font-size: 17px;
+        }
+
+        .result-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+        .student-result-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 20px;
+            padding: 17px 0;
+        }
+
+        .result-info-item label {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .result-info-item strong {
+            font-size: 9px;
+        }
+
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+
+        .modal-table th,
+        .modal-table td {
+            padding: 9px;
+            border: 1px solid #e5e7eb;
+            font-size: 8px;
+            text-align: left;
+        }
+
+        .modal-table th {
+            background: #f8fafc;
+            font-weight: 800;
+        }
+
+        .result-total {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid var(--border);
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            border: 0;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .print-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .close-btn {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        /* =====================================================
+           READ ONLY
+        ====================================================== */
+
+        .readonly-message {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 11px 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: var(--text-secondary);
+            font-size: 8px;
+            line-height: 1.5;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .result-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .result-card-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .student-result-info {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .student-page {
+                padding: 18px 14px 30px;
+            }
+
+            .result-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+        }
+
+        /* =====================================================
+           PRINT
+        ====================================================== */
+
+        @media print {
+
+            body * {
+                visibility: hidden;
+            }
+
+            #printResult,
+            #printResult * {
+                visibility: visible;
+            }
+
+            #printResult {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: white;
+            }
+
+            .print-hide {
+                display: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">♙</span>
+                My Profile
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+            <a
+                href="results.html"
+                class="nav-link active"
+            >
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">▤</span>
+                Library
+            </a>
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+                <div>
+
+                    <h1>
+                        Results
+                    </h1>
+
+                    <span>
+                        View your examination results
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                    onclick="window.location.href='notices.html'"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <section class="student-page">
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="result-summary">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        %
+                    </div>
+
+                    <span class="summary-label">
+                        Overall Percentage
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="overallPercentage"
+                    >
+                        0%
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="percentageDescription"
+                    >
+                        No result records
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ★
+                    </div>
+
+                    <span class="summary-label">
+                        Overall Grade
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="overallGrade"
+                    >
+                        —
+                    </strong>
+
+                    <span class="summary-description">
+                        Based on published results
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        #
+                    </div>
+
+                    <span class="summary-label">
+                        Exams
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="examCount"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Published examinations
+                    </span>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Subjects
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="subjectCount"
+                    >
+                        0
+                    </strong>
+
+                    <span class="summary-description">
+                        Subjects with marks
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RESULT LIST
+            ================================================== -->
+
+            <div class="result-card">
+
+
+                <div class="result-card-header">
+
+                    <div>
+
+                        <h2>
+                            Examination Results
+                        </h2>
+
+                        <p>
+                            Results published by the school
+                        </p>
+
+                    </div>
+
+
+                    <select
+                        id="examFilter"
+                        class="exam-filter"
+                    >
+
+                        <option value="all">
+                            All Examinations
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Examination
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Total Marks
+                                </th>
+
+                                <th>
+                                    Percentage
+                                </th>
+
+                                <th>
+                                    Grade
+                                </th>
+
+                                <th>
+                                    Result
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="resultsTableBody"
+                        >
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    <div class="empty-state">
+                                        No results available.
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 READ ONLY
+            ================================================== -->
+
+            <div class="result-card">
+
+                <div class="readonly-message">
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <span>
+                        Results are managed and published by authorized
+                        school staff. Students can only view and print
+                        published results.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     RESULT DETAILS MODAL
+========================================================== -->
+
+<div
+    class="result-modal"
+    id="resultModal"
+>
+
+
+    <div
+        class="result-modal-box"
+        id="printResult"
+    >
+
+
+        <div class="modal-top print-hide">
+
+            <h2>
+                Result Details
+            </h2>
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="result-heading">
+
+            <h2>
+                EduSphere
+            </h2>
+
+            <p>
+                School Examination Result
+            </p>
+
+        </div>
+
+
+        <div class="student-result-info">
+
+
+            <div class="result-info-item">
+
+                <label>
+                    Student Name
+                </label>
+
+                <strong id="detailStudentName">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="result-info-item">
+
+                <label>
+                    Student ID
+                </label>
+
+                <strong id="detailStudentId">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="result-info-item">
+
+                <label>
+                    Class
+                </label>
+
+                <strong id="detailClass">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="result-info-item">
+
+                <label>
+                    Examination
+                </label>
+
+                <strong id="detailExam">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <table class="modal-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Maximum Marks
+                    </th>
+
+                    <th>
+                        Obtained
+                    </th>
+
+                    <th>
+                        Grade
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody
+                id="detailSubjectBody"
+            ></tbody>
+
+        </table>
+
+
+        <div class="result-total">
+
+            <span>
+                Total:
+                <strong id="detailTotal">
+                    0 / 0
+                </strong>
+            </span>
+
+            <span>
+                Percentage:
+                <strong id="detailPercentage">
+                    0%
+                </strong>
+            </span>
+
+            <span>
+                Grade:
+                <strong id="detailGrade">
+                    —
+                </strong>
+            </span>
+
+        </div>
+
+
+        <div class="modal-actions print-hide">
+
+            <button
+                type="button"
+                class="modal-btn close-btn"
+                id="closeModalButton"
+            >
+                Close
+            </button>
+
+
+            <button
+                type="button"
+                class="modal-btn print-btn"
+                id="printButton"
+            >
+                🖨 Print Result
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        String(
+            currentUser.role || ""
+        ).toUpperCase() !== "STUDENT"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       STORAGE
+    ====================================================== */
+
+    function readStorage(
+        key,
+        fallback
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                value === null
+            ) {
+
+                return fallback;
+
+            }
+
+
+            return JSON.parse(
+                value
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Storage error:",
+                key,
+                error
+            );
+
+            return fallback;
+
+        }
+
+    }
+
+
+    function getArray(
+        keys
+    ) {
+
+        for (
+            const key of keys
+        ) {
+
+            const data =
+                readStorage(
+                    key,
+                    null
+                );
+
+
+            if (
+                Array.isArray(data)
+            ) {
+
+                return data;
+
+            }
+
+        }
+
+
+        return [];
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                value ?? "—";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       FIND STUDENT
+    ====================================================== */
+
+    function getStudent() {
+
+        const students =
+            getArray([
+                "schoolStudents",
+                "students",
+                "studentData"
+            ]);
+
+
+        if (
+            !students.length
+        ) {
+
+            return null;
+
+        }
+
+
+        const studentId =
+            currentUser.studentId ||
+            currentUser.id ||
+            currentUser.userId;
+
+
+        if (
+            studentId
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.studentId ??
+                            student.id ??
+                            ""
+                        ) ===
+                        String(
+                            studentId
+                        )
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        if (
+            currentUser.email
+        ) {
+
+            const found =
+                students.find(
+                    student =>
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase() ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                );
+
+
+            if (found) {
+
+                return found;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    const student =
+        getStudent();
+
+
+
+    /* =====================================================
+       STUDENT NAME
+    ====================================================== */
+
+    function getStudentName() {
+
+        if (!student) {
+
+            return (
+                currentUser.name ||
+                "Student"
+            );
+
+        }
+
+
+        const firstName =
+            student.firstName ||
+            "";
+
+
+        const lastName =
+            student.lastName ||
+            "";
+
+
+        return (
+            student.name ||
+            student.fullName ||
+            `${firstName} ${lastName}`.trim() ||
+            currentUser.name ||
+            "Student"
+        );
+
+    }
+
+
+    function getInitials(
+        name
+    ) {
+
+        return String(
+            name
+        )
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(
+                word =>
+                    word.charAt(0).toUpperCase()
+            )
+            .join("") || "ST";
+
+    }
+
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    function loadHeader() {
+
+        const name =
+            getStudentName();
+
+
+        const className =
+            student
+                ? (
+                    student.className ||
+                    student.class ||
+                    student.standard ||
+                    student.grade ||
+                    "Student"
+                )
+                : "Student";
+
+
+        const section =
+            student
+                ? (
+                    student.section ||
+                    ""
+                )
+                : "";
+
+
+        const classDisplay =
+            section
+                ? `Class ${className}-${section}`
+                : `Class ${className}`;
+
+
+        const initials =
+            getInitials(
+                name
+            );
+
+
+        setText(
+            "sidebarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentName",
+            name
+        );
+
+
+        setText(
+            "topbarStudentClass",
+            classDisplay
+        );
+
+
+        setText(
+            "sidebarAvatar",
+            initials
+        );
+
+
+        setText(
+            "topbarAvatar",
+            initials
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RESULTS DATA
+       -----------------------------------------------------
+       Supports several common frontend structures.
+    ====================================================== */
+
+    function getAllResults() {
+
+        return getArray([
+            "schoolResults",
+            "results",
+            "resultData",
+            "studentResults"
+        ]);
+
+    }
+
+
+    function isThisStudent(
+        result
+    ) {
+
+        if (!student) {
+
+            return false;
+
+        }
+
+
+        const studentId =
+            student.studentId ||
+            student.id;
+
+
+        const resultStudentId =
+            result.studentId ||
+            result.student_id ||
+            result.student?.id;
+
+
+        if (
+            resultStudentId !==
+            undefined &&
+            resultStudentId !==
+            null &&
+            resultStudentId !== ""
+        ) {
+
+            return (
+                String(
+                    resultStudentId
+                ) ===
+                String(
+                    studentId
+                )
+            );
+
+        }
+
+
+        const resultEmail =
+            String(
+                result.email ||
+                result.student?.email ||
+                ""
+            ).toLowerCase();
+
+
+        if (
+            resultEmail &&
+            student.email
+        ) {
+
+            return (
+                resultEmail ===
+                String(
+                    student.email
+                ).toLowerCase()
+            );
+
+        }
+
+
+        return false;
+
+    }
+
+
+    function getStudentResults() {
+
+        return getAllResults()
+            .filter(
+                result =>
+                    isThisStudent(
+                        result
+                    )
+            );
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT DATA
+    ====================================================== */
+
+    function getSubjects(
+        result
+    ) {
+
+        /*
+         * Preferred structure:
+         *
+         * result.subjects = [
+         *   {
+         *      subject: "Maths",
+         *      maxMarks: 100,
+         *      marks: 85
+         *   }
+         * ]
+         */
+
+        if (
+            Array.isArray(
+                result.subjects
+            )
+        ) {
+
+            return result.subjects;
+
+        }
+
+
+        if (
+            Array.isArray(
+                result.marks
+            )
+        ) {
+
+            return result.marks;
+
+        }
+
+
+        /*
+         * If a result contains one subject only.
+         */
+
+        if (
+            result.subject ||
+            result.subjectName
+        ) {
+
+            return [
+
+                {
+
+                    subject:
+                        result.subject ||
+                        result.subjectName,
+
+                    maxMarks:
+                        Number(
+                            result.maxMarks ||
+                            result.maximumMarks ||
+                            result.totalMarks ||
+                            100
+                        ),
+
+                    marks:
+                        Number(
+                            result.marksObtained ??
+                            result.marks ??
+                            result.obtainedMarks ??
+                            0
+                        ),
+
+                    grade:
+                        result.grade
+
+                }
+
+            ];
+
+        }
+
+
+        return [];
+
+    }
+
+
+
+    /* =====================================================
+       MARKS
+    ====================================================== */
+
+    function getMaxMarks(
+        subject
+    ) {
+
+        return Number(
+            subject.maxMarks ||
+            subject.maximumMarks ||
+            subject.totalMarks ||
+            subject.max ||
+            100
+        );
+
+    }
+
+
+    function getObtainedMarks(
+        subject
+    ) {
+
+        return Number(
+            subject.marksObtained ??
+            subject.obtainedMarks ??
+            subject.marks ??
+            subject.score ??
+            0
+        );
+
+    }
+
+
+
+    /* =====================================================
+       GRADE
+    ====================================================== */
+
+    function calculateGrade(
+        percentage
+    ) {
+
+        const value =
+            Number(
+                percentage
+            );
+
+
+        if (
+            value >= 90
+        ) {
+
+            return "A+";
+
+        }
+
+        if (
+            value >= 80
+        ) {
+
+            return "A";
+
+        }
+
+        if (
+            value >= 70
+        ) {
+
+            return "B+";
+
+        }
+
+        if (
+            value >= 60
+        ) {
+
+            return "B";
+
+        }
+
+        if (
+            value >= 50
+        ) {
+
+            return "C";
+
+        }
+
+        if (
+            value >= 40
+        ) {
+
+            return "D";
+
+        }
+
+        return "F";
+
+    }
+
+
+
+    /* =====================================================
+       RESULT TOTAL
+    ====================================================== */
+
+    function getResultStats(
+        result
+    ) {
+
+        const subjects =
+            getSubjects(
+                result
+            );
+
+
+        let obtained = 0;
+
+        let maximum = 0;
+
+
+        subjects.forEach(
+            subject => {
+
+                obtained +=
+                    getObtainedMarks(
+                        subject
+                    );
+
+                maximum +=
+                    getMaxMarks(
+                        subject
+                    );
+
+            }
+        );
+
+
+        /*
+         * Support result-level totals if subjects
+         * are not available.
+         */
+
+        if (
+            maximum === 0
+        ) {
+
+            maximum =
+                Number(
+                    result.maxMarks ||
+                    result.maximumMarks ||
+                    result.totalMaximum ||
+                    result.totalMarks ||
+                    0
+                );
+
+
+            obtained =
+                Number(
+                    result.obtainedMarks ||
+                    result.marksObtained ||
+                    result.totalObtained ||
+                    0
+                );
+
+        }
+
+
+        const percentage =
+            maximum > 0
+                ? (
+                    obtained /
+                    maximum *
+                    100
+                )
+                : 0;
+
+
+        return {
+
+            obtained,
+
+            maximum,
+
+            percentage,
+
+            grade:
+                result.grade ||
+                calculateGrade(
+                    percentage
+                )
+
+        };
+
+    }
+
+
+
+    /* =====================================================
+       DATE
+    ====================================================== */
+
+    function getResultDate(
+        result
+    ) {
+
+        return (
+            result.date ||
+            result.examDate ||
+            result.resultDate ||
+            result.createdAt ||
+            null
+        );
+
+    }
+
+
+    function formatDate(
+        value
+    ) {
+
+        if (!value) {
+
+            return "—";
+
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return String(value);
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       EXAM NAME
+    ====================================================== */
+
+    function getExamName(
+        result
+    ) {
+
+        return (
+            result.examName ||
+            result.exam ||
+            result.examination ||
+            result.title ||
+            "Examination"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    function loadExamFilter(
+        results
+    ) {
+
+        const filter =
+            document.getElementById(
+                "examFilter"
+            );
+
+
+        if (!filter) {
+
+            return;
+
+        }
+
+
+        const names =
+            new Set();
+
+
+        results.forEach(
+            result => {
+
+                names.add(
+                    getExamName(
+                        result
+                    )
+                );
+
+            }
+        );
+
+
+        names.forEach(
+            name => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    name;
+
+
+                option.textContent =
+                    name;
+
+
+                filter.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+        filter.addEventListener(
+            "change",
+            function() {
+
+                renderResults(
+                    results
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       RENDER RESULTS
+    ====================================================== */
+
+    function renderResults(
+        allResults
+    ) {
+
+        const tbody =
+            document.getElementById(
+                "resultsTableBody"
+            );
+
+
+        const filter =
+            document.getElementById(
+                "examFilter"
+            );
+
+
+        let results =
+            allResults.slice();
+
+
+        const selectedExam =
+            filter
+                ? filter.value
+                : "all";
+
+
+        if (
+            selectedExam !==
+            "all"
+        ) {
+
+            results =
+                results.filter(
+                    result =>
+                        getExamName(
+                            result
+                        ) ===
+                        selectedExam
+                );
+
+        }
+
+
+        tbody.innerHTML = "";
+
+
+        if (
+            !results.length
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty-state">
+                            No results available.
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        results.forEach(
+            (result, index) => {
+
+                const stats =
+                    getResultStats(
+                        result
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const percentage =
+                    stats.percentage
+                        .toFixed(1);
+
+
+                const passed =
+                    stats.percentage >= 40;
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${escapeHtml(
+                            getExamName(result)
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            formatDate(
+                                getResultDate(result)
+                            )
+                        )}
+                    </td>
+
+                    <td>
+                        ${stats.obtained} /
+                        ${stats.maximum}
+                    </td>
+
+                    <td>
+                        ${percentage}%
+                    </td>
+
+                    <td>
+
+                        <span class="grade-badge">
+                            ${escapeHtml(
+                                stats.grade
+                            )}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ${passed
+                            ? "Passed"
+                            : "Needs Improvement"}
+                    </td>
+
+                    <td>
+
+                        <button
+                            type="button"
+                            class="view-result-btn"
+                            data-index="${index}"
+                        >
+                            View
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                /*
+                 * We attach the actual result rather than
+                 * trusting user-editable HTML data.
+                 */
+
+                row
+                    .querySelector(
+                        ".view-result-btn"
+                    )
+                    .addEventListener(
+                        "click",
+                        function() {
+
+                            openResult(
+                                result
+                            );
+
+                        }
+                    );
+
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SUMMARY
+    ====================================================== */
+
+    function loadSummary(
+        results
+    ) {
+
+        if (
+            !results.length
+        ) {
+
+            setText(
+                "overallPercentage",
+                "0%"
+            );
+
+            setText(
+                "overallGrade",
+                "—"
+            );
+
+            setText(
+                "examCount",
+                "0"
+            );
+
+            setText(
+                "subjectCount",
+                "0"
+            );
+
+            setText(
+                "percentageDescription",
+                "No result records"
+            );
+
+            return;
+
+        }
+
+
+        let totalObtained = 0;
+
+        let totalMaximum = 0;
+
+        const subjects =
+            new Set();
+
+
+        results.forEach(
+            result => {
+
+                const stats =
+                    getResultStats(
+                        result
+                    );
+
+
+                totalObtained +=
+                    stats.obtained;
+
+
+                totalMaximum +=
+                    stats.maximum;
+
+
+                getSubjects(
+                    result
+                )
+                .forEach(
+                    subject => {
+
+                        const name =
+                            subject.subject ||
+                            subject.subjectName;
+
+
+                        if (name) {
+
+                            subjects.add(
+                                name
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        const percentage =
+            totalMaximum > 0
+                ? (
+                    totalObtained /
+                    totalMaximum *
+                    100
+                )
+                : 0;
+
+
+        setText(
+            "overallPercentage",
+            `${percentage.toFixed(1)}%`
+        );
+
+
+        setText(
+            "overallGrade",
+            calculateGrade(
+                percentage
+            )
+        );
+
+
+        setText(
+            "examCount",
+            results.length
+        );
+
+
+        setText(
+            "subjectCount",
+            subjects.size
+        );
+
+
+        setText(
+            "percentageDescription",
+            `${totalObtained} / ${totalMaximum} marks`
+        );
+
+    }
+
+
+
+    /* =====================================================
+       OPEN RESULT
+    ====================================================== */
+
+    function openResult(
+        result
+    ) {
+
+        const modal =
+            document.getElementById(
+                "resultModal"
+            );
+
+
+        const name =
+            getStudentName();
+
+
+        const studentId =
+            student
+                ? (
+                    student.studentId ||
+                    student.id ||
+                    "—"
+                )
+                : (
+                    currentUser.studentId ||
+                    "—"
+                );
+
+
+        const className =
+            student
+                ? (
+                    student.className ||
+                    student.class ||
+                    student.standard ||
+                    student.grade ||
+                    "—"
+                )
+                : "—";
+
+
+        const stats =
+            getResultStats(
+                result
+            );
+
+
+        setText(
+            "detailStudentName",
+            name
+        );
+
+
+        setText(
+            "detailStudentId",
+            studentId
+        );
+
+
+        setText(
+            "detailClass",
+            className
+        );
+
+
+        setText(
+            "detailExam",
+            getExamName(
+                result
+            )
+        );
+
+
+        setText(
+            "detailTotal",
+            `${stats.obtained} / ${stats.maximum}`
+        );
+
+
+        setText(
+            "detailPercentage",
+            `${stats.percentage.toFixed(1)}%`
+        );
+
+
+        setText(
+            "detailGrade",
+            stats.grade
+        );
+
+
+        const tbody =
+            document.getElementById(
+                "detailSubjectBody"
+            );
+
+
+        tbody.innerHTML = "";
+
+
+        const subjects =
+            getSubjects(
+                result
+            );
+
+
+        if (
+            subjects.length
+        ) {
+
+            subjects.forEach(
+                subject => {
+
+                    const max =
+                        getMaxMarks(
+                            subject
+                        );
+
+
+                    const obtained =
+                        getObtainedMarks(
+                            subject
+                        );
+
+
+                    const percentage =
+                        max > 0
+                            ? obtained /
+                              max *
+                              100
+                            : 0;
+
+
+                    const grade =
+                        subject.grade ||
+                        calculateGrade(
+                            percentage
+                        );
+
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    row.innerHTML = `
+
+                        <td>
+                            ${escapeHtml(
+                                subject.subject ||
+                                subject.subjectName ||
+                                "Subject"
+                            )}
+                        </td>
+
+                        <td>
+                            ${max}
+                        </td>
+
+                        <td>
+                            ${obtained}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                grade
+                            )}
+                        </td>
+
+                    `;
+
+
+                    tbody.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        } else {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="4"
+                        style="text-align:center"
+                    >
+                        Subject-wise marks are not available.
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+
+        modal.classList.add(
+            "show"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       CLOSE MODAL
+    ====================================================== */
+
+    function closeResultModal() {
+
+        document
+            .getElementById(
+                "resultModal"
+            )
+            .classList.remove(
+                "show"
+            );
+
+    }
+
+
+    document
+        .getElementById(
+            "closeModal"
+        )
+        .addEventListener(
+            "click",
+            closeResultModal
+        );
+
+
+    document
+        .getElementById(
+            "closeModalButton"
+        )
+        .addEventListener(
+            "click",
+            closeResultModal
+        );
+
+
+    document
+        .getElementById(
+            "resultModal"
+        )
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target ===
+                    this
+                ) {
+
+                    closeResultModal();
+
+                }
+
+            }
+        );
+
+
+
+    /* =====================================================
+       PRINT RESULT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "printButton"
+        )
+        .addEventListener(
+            "click",
+            function() {
+
+                window.print();
+
+            }
+        );
+
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ?? ""
+        )
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    const logoutButton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener(
+            "click",
+            logoutUser
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const menuButton =
+        document.getElementById(
+            "menuButton"
+        );
+
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+
+    if (
+        menuButton &&
+        sidebar
+    ) {
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+                sidebar.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
+
+    const studentResults =
+        getStudentResults();
+
+
+    loadHeader();
+
+    loadSummary(
+        studentResults
+    );
+
+    loadExamFilter(
+        studentResults
+    );
+
+    renderResults(
+        studentResults
+    );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Add Subject</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="teachers.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                Teachers
+
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+
+                <span class="nav-icon">▦</span>
+
+                Classes
+
+            </a>
+
+
+            <a href="subjects.html" class="nav-link active">
+
+                <span class="nav-icon">▤</span>
+
+                Subjects
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link">
+
+                <span class="nav-icon">✓</span>
+
+                Attendance
+
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+
+                <span class="nav-icon">▥</span>
+
+                Results
+
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+
+                <span class="nav-icon">▱</span>
+
+                Homework
+
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+
+                <span class="nav-icon">◷</span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+
+                <span class="nav-icon">₹</span>
+
+                Fees
+
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+
+                <span class="nav-icon">♢</span>
+
+                Notices
+
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Add Subject
+                    </h1>
+
+                    <span>
+                        Subject Management
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <section class="add-subject-page">
+
+
+            <!-- HEADING -->
+
+            <div class="page-heading">
+
+                <a
+                    href="subjects.html"
+                    class="back-link"
+                >
+                    ← Back to Subjects
+                </a>
+
+
+                <p class="page-eyebrow">
+                    ACADEMIC MANAGEMENT
+                </p>
+
+
+                <h2>
+                    Add New Subject
+                </h2>
+
+
+                <p>
+                    Create a subject and assign it to teachers and classes.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FORM
+            ================================================== -->
+
+            <form id="addSubjectForm">
+
+
+                <!-- BASIC INFORMATION -->
+
+                <div class="form-card">
+
+                    <div class="form-card-header">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Basic Information
+                            </h3>
+
+                            <p>
+                                Enter the basic details of the subject.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- SUBJECT NAME -->
+
+                        <div class="form-field">
+
+                            <label for="subjectName">
+
+                                Subject Name
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="subjectName"
+                                placeholder="e.g. Mathematics"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- SUBJECT CODE -->
+
+                        <div class="form-field">
+
+                            <label for="subjectCode">
+
+                                Subject Code
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="subjectCode"
+                                placeholder="e.g. MAT101"
+                                maxlength="20"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="form-field">
+
+                            <label for="category">
+
+                                Category
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <select
+                                id="category"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                                <option value="Core">
+                                    Core
+                                </option>
+
+                                <option value="Science">
+                                    Science
+                                </option>
+
+                                <option value="Commerce">
+                                    Commerce
+                                </option>
+
+                                <option value="Arts">
+                                    Arts
+                                </option>
+
+                                <option value="Language">
+                                    Language
+                                </option>
+
+                                <option value="Computer">
+                                    Computer
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-field">
+
+                            <label for="status">
+
+                                Status
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <select
+                                id="status"
+                                required
+                            >
+
+                                <option value="Active">
+                                    Active
+                                </option>
+
+                                <option value="Inactive">
+                                    Inactive
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-field full-width">
+
+                            <label for="description">
+
+                                Description
+
+                            </label>
+
+
+                            <textarea
+                                id="description"
+                                rows="4"
+                                placeholder="Enter a short description about this subject..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TEACHER
+                ================================================== -->
+
+                <div class="form-card">
+
+                    <div class="form-card-header">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Assign Teacher
+                            </h3>
+
+
+                            <p>
+                                Select the teacher responsible for this subject.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-field">
+
+                            <label for="teacher">
+
+                                Subject Teacher
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <select
+                                id="teacher"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Teacher
+                                </option>
+
+                            </select>
+
+
+                            <small>
+                                The selected teacher will be shown on the subject profile.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CLASSES
+                ================================================== -->
+
+                <div class="form-card">
+
+                    <div class="form-card-header">
+
+                        <div class="section-number">
+                            03
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Assign Classes
+                            </h3>
+
+
+                            <p>
+                                Select the classes where this subject is taught.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="class-selection-grid"
+                        id="classSelectionGrid"
+                    >
+
+                        <!-- JavaScript will generate classes -->
+
+                    </div>
+
+
+                    <div class="selection-footer">
+
+                        <button
+                            type="button"
+                            id="selectAllClasses"
+                            class="text-button"
+                        >
+                            Select All
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="clearAllClasses"
+                            class="text-button"
+                        >
+                            Clear All
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ACTIONS
+                ================================================== -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="subjects.html"
+                        class="cancel-button"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+
+                        Save Subject
+
+                        <span>
+                            ✓
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    aria-live="polite"
+                ></div>
+
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    /* =====================================================
+       PAGE
+    ====================================================== */
+
+    .add-subject-page {
+
+        max-width: 1050px;
+
+        margin: auto;
+
+        padding: 28px 30px 45px;
+
+    }
+
+
+    .page-heading {
+
+        margin-bottom: 22px;
+
+    }
+
+
+    .back-link {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .page-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.4px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: 27px;
+
+        letter-spacing: -.8px;
+
+    }
+
+
+    .page-heading > p:last-child {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       FORM CARD
+    ====================================================== */
+
+    .form-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 14px;
+
+        padding: 23px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .form-card-header {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        padding-bottom: 18px;
+
+        margin-bottom: 20px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .section-number {
+
+        width: 32px;
+
+        height: 32px;
+
+        border-radius: 8px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .form-card-header h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .form-card-header p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       FORM GRID
+    ====================================================== */
+
+    .form-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 18px 16px;
+
+    }
+
+
+    .form-field.full-width {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .form-field label {
+
+        display: block;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .form-field label span {
+
+        color: var(--danger);
+
+    }
+
+
+    .form-field input,
+
+    .form-field select,
+
+    .form-field textarea {
+
+        width: 100%;
+
+        padding: 11px 12px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        background: #fcfcfd;
+
+        color: var(--text);
+
+        font-family: inherit;
+
+        font-size: 12px;
+
+        outline: none;
+
+        transition:
+            border-color .2s,
+            box-shadow .2s,
+            background .2s;
+
+    }
+
+
+    .form-field textarea {
+
+        resize: vertical;
+
+        min-height: 95px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .form-field input:focus,
+
+    .form-field select:focus,
+
+    .form-field textarea:focus {
+
+        border-color: var(--primary);
+
+        background: white;
+
+        box-shadow:
+            0 0 0 3px
+            rgba(37, 99, 235, .08);
+
+    }
+
+
+    .form-field small {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 5px;
+
+    }
+
+
+
+    /* =====================================================
+       CLASS SELECTION
+    ====================================================== */
+
+    .class-selection-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 9px;
+
+    }
+
+
+    .class-selection-item {
+
+        position: relative;
+
+    }
+
+
+    .class-selection-item input {
+
+        position: absolute;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+    }
+
+
+    .class-selection-item label {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 8px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        padding: 12px;
+
+        background: #fcfcfd;
+
+        cursor: pointer;
+
+        transition:
+            border-color .2s,
+            background .2s;
+
+    }
+
+
+    .class-selection-item label:hover {
+
+        border-color: var(--primary);
+
+        background: var(--primary-light);
+
+    }
+
+
+    .class-selection-item input:checked + label {
+
+        border-color: var(--primary);
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+    }
+
+
+    .class-name {
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+    }
+
+
+    .class-check {
+
+        width: 18px;
+
+        height: 18px;
+
+        border-radius: 5px;
+
+        border: 1px solid var(--border);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 9px;
+
+        color: white;
+
+    }
+
+
+    .class-selection-item input:checked + label .class-check {
+
+        background: var(--primary);
+
+        border-color: var(--primary);
+
+    }
+
+
+    .selection-footer {
+
+        display: flex;
+
+        gap: 12px;
+
+        margin-top: 14px;
+
+        padding-top: 13px;
+
+        border-top: 1px solid #eef0f4;
+
+    }
+
+
+    .text-button {
+
+        border: 0;
+
+        background: transparent;
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        padding: 3px;
+
+    }
+
+
+    .text-button:hover {
+
+        text-decoration: underline;
+
+    }
+
+
+
+    /* =====================================================
+       ACTIONS
+    ====================================================== */
+
+    .form-actions {
+
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 10px;
+
+        margin-top: 18px;
+
+    }
+
+
+    .cancel-button {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 11px 17px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 9px;
+
+        background: white;
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+    }
+
+
+    .form-actions .primary-button {
+
+        min-width: 145px;
+
+        justify-content: center;
+
+    }
+
+
+    .form-message {
+
+        min-height: 20px;
+
+        text-align: right;
+
+        font-size: 11px;
+
+        margin-top: 8px;
+
+    }
+
+
+    .form-message.success {
+
+        color: var(--success);
+
+    }
+
+
+    .form-message.error {
+
+        color: var(--danger);
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 850px) {
+
+        .class-selection-grid {
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .add-subject-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .form-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .form-field.full-width {
+
+            grid-column: auto;
+
+        }
+
+
+        .class-selection-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .form-card {
+
+            padding: 18px;
+
+        }
+
+
+        .form-actions {
+
+            flex-direction: column-reverse;
+
+        }
+
+
+        .form-actions a,
+
+        .form-actions button {
+
+            width: 100%;
+
+        }
+
+    }
+
+
+    @media (max-width: 450px) {
+
+        .class-selection-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =====================================================
+     GLOBAL JS
+===================================================== -->
+
+<script src="../app.js"></script>
+
+
+
+<!-- =====================================================
+     PAGE JS
+===================================================== -->
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const form =
+        document.getElementById(
+            "addSubjectForm"
+        );
+
+
+    const teacherSelect =
+        document.getElementById(
+            "teacher"
+        );
+
+
+    const classGrid =
+        document.getElementById(
+            "classSelectionGrid"
+        );
+
+
+    const message =
+        document.getElementById(
+            "formMessage"
+        );
+
+
+
+    /* =====================================================
+       TEACHERS
+    ====================================================== */
+
+    const defaultTeachers = [
+
+        {
+            id: 1,
+            name: "Sample Teacher One",
+            subject: "Mathematics"
+        },
+
+        {
+            id: 2,
+            name: "Sample Teacher Two",
+            subject: "Science"
+        },
+
+        {
+            id: 3,
+            name: "Sample Teacher Three",
+            subject: "English"
+        },
+
+        {
+            id: 4,
+            name: "Sample Teacher Four",
+            subject: "Social Science"
+        },
+
+        {
+            id: 5,
+            name: "Sample Teacher Five",
+            subject: "Computer Science"
+        }
+
+    ];
+
+
+    const savedTeachers =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolTeachers"
+            ) || "[]"
+        );
+
+
+    const teachers = [
+
+        ...defaultTeachers,
+
+        ...savedTeachers
+
+    ];
+
+
+
+    /* =====================================================
+       LOAD TEACHERS
+    ====================================================== */
+
+    teachers.forEach(
+        teacher => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                teacher.id;
+
+
+            option.textContent =
+                `${teacher.name} — ${teacher.subject}`;
+
+
+            teacherSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       CLASSES
+    ====================================================== */
+
+    const defaultClasses = [
+
+        {
+            id: 1,
+            name: "9-A"
+        },
+
+        {
+            id: 2,
+            name: "9-B"
+        },
+
+        {
+            id: 3,
+            name: "10-A"
+        },
+
+        {
+            id: 4,
+            name: "10-B"
+        },
+
+        {
+            id: 5,
+            name: "11-A"
+        },
+
+        {
+            id: 6,
+            name: "11-B"
+        },
+
+        {
+            id: 7,
+            name: "12-A"
+        },
+
+        {
+            id: 8,
+            name: "12-B"
+        }
+
+    ];
+
+
+    const savedClasses =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolClasses"
+            ) || "[]"
+        );
+
+
+    /*
+     * Merge classes.
+     */
+
+    const classes = [
+
+        ...defaultClasses,
+
+        ...savedClasses
+
+    ];
+
+
+
+    /* =====================================================
+       RENDER CLASSES
+    ====================================================== */
+
+    function renderClasses() {
+
+        classGrid.innerHTML = "";
+
+
+        /*
+         * Remove duplicate class names.
+         */
+
+        const uniqueClasses =
+            classes.filter(
+                (
+                    item,
+                    index,
+                    array
+                ) =>
+                    array.findIndex(
+                        existing =>
+                            existing.name ===
+                            item.name
+                    ) === index
+            );
+
+
+        uniqueClasses.forEach(
+            classItem => {
+
+                const wrapper =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                wrapper.className =
+                    "class-selection-item";
+
+
+                wrapper.innerHTML = `
+
+                    <input
+                        type="checkbox"
+                        id="class-${classItem.id}"
+                        name="classes"
+                        value="${classItem.name}"
+                    >
+
+
+                    <label
+                        for="class-${classItem.id}"
+                    >
+
+                        <span class="class-name">
+
+                            ${classItem.name}
+
+                        </span>
+
+
+                        <span class="class-check">
+
+                            ✓
+
+                        </span>
+
+                    </label>
+
+                `;
+
+
+                classGrid.appendChild(
+                    wrapper
+                );
+
+            }
+        );
+
+    }
+
+
+    renderClasses();
+
+
+
+    /* =====================================================
+       SELECT ALL CLASSES
+    ====================================================== */
+
+    document
+        .getElementById(
+            "selectAllClasses"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .querySelectorAll(
+                        'input[name="classes"]'
+                    )
+                    .forEach(
+                        checkbox => {
+
+                            checkbox.checked =
+                                true;
+
+                        }
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       CLEAR ALL CLASSES
+    ====================================================== */
+
+    document
+        .getElementById(
+            "clearAllClasses"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .querySelectorAll(
+                        'input[name="classes"]'
+                    )
+                    .forEach(
+                        checkbox => {
+
+                            checkbox.checked =
+                                false;
+
+                        }
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       SAVE SUBJECT
+    ====================================================== */
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+
+            /* ---------------------------------------------
+               GET VALUES
+            --------------------------------------------- */
+
+            const name =
+                document
+                    .getElementById(
+                        "subjectName"
+                    )
+                    .value
+                    .trim();
+
+
+            const code =
+                document
+                    .getElementById(
+                        "subjectCode"
+                    )
+                    .value
+                    .trim()
+                    .toUpperCase();
+
+
+            const category =
+                document
+                    .getElementById(
+                        "category"
+                    )
+                    .value;
+
+
+            const status =
+                document
+                    .getElementById(
+                        "status"
+                    )
+                    .value;
+
+
+            const description =
+                document
+                    .getElementById(
+                        "description"
+                    )
+                    .value
+                    .trim();
+
+
+            const teacherId =
+                Number(
+                    teacherSelect.value
+                );
+
+
+
+            /* ---------------------------------------------
+               SELECTED CLASSES
+            --------------------------------------------- */
+
+            const selectedClasses =
+                Array.from(
+                    document.querySelectorAll(
+                        'input[name="classes"]:checked'
+                    )
+                )
+                .map(
+                    checkbox =>
+                        checkbox.value
+                );
+
+
+
+            /* ---------------------------------------------
+               VALIDATION
+            --------------------------------------------- */
+
+            if (!name) {
+
+                showError(
+                    "Please enter the subject name."
+                );
+
+                return;
+
+            }
+
+
+            if (!code) {
+
+                showError(
+                    "Please enter the subject code."
+                );
+
+                return;
+
+            }
+
+
+            if (!category) {
+
+                showError(
+                    "Please select a category."
+                );
+
+                return;
+
+            }
+
+
+            if (!teacherId) {
+
+                showError(
+                    "Please select a subject teacher."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                selectedClasses.length === 0
+            ) {
+
+                showError(
+                    "Please select at least one class."
+                );
+
+                return;
+
+            }
+
+
+
+            /* ---------------------------------------------
+               GET TEACHER
+            --------------------------------------------- */
+
+            const teacher =
+                teachers.find(
+                    item =>
+                        Number(item.id) ===
+                        teacherId
+                );
+
+
+            if (!teacher) {
+
+                showError(
+                    "Selected teacher could not be found."
+                );
+
+                return;
+
+            }
+
+
+
+            /* ---------------------------------------------
+               GET EXISTING SUBJECTS
+            --------------------------------------------- */
+
+            let savedSubjects =
+                JSON.parse(
+                    localStorage.getItem(
+                        "schoolSubjects"
+                    ) || "[]"
+                );
+
+
+
+            /* ---------------------------------------------
+               CHECK DUPLICATE CODE
+            --------------------------------------------- */
+
+            const duplicate =
+                savedSubjects.some(
+                    subject =>
+                        subject.code
+                            .toLowerCase() ===
+                        code.toLowerCase()
+                );
+
+
+            if (duplicate) {
+
+                showError(
+                    "A subject with this code already exists."
+                );
+
+                return;
+
+            }
+
+
+
+            /* ---------------------------------------------
+               GENERATE ID
+            --------------------------------------------- */
+
+            const allExistingIds =
+                savedSubjects
+                    .map(
+                        subject =>
+                            Number(subject.id)
+                    )
+                    .filter(
+                        id =>
+                            !isNaN(id)
+                    );
+
+
+            const newId =
+                allExistingIds.length > 0
+                    ? Math.max(
+                        ...allExistingIds
+                    ) + 1
+                    : Date.now();
+
+
+
+            /* ---------------------------------------------
+               SUBJECT OBJECT
+            --------------------------------------------- */
+
+            const newSubject = {
+
+                id:
+                    newId,
+
+                name:
+                    name,
+
+                code:
+                    code,
+
+                category:
+                    category,
+
+                teacher:
+                    teacher.name,
+
+                teacherId:
+                    teacher.id,
+
+                classes:
+                    selectedClasses,
+
+                status:
+                    status,
+
+                description:
+                    description ||
+                    "School subject",
+
+                createdAt:
+                    new Date()
+                        .toISOString()
+
+            };
+
+
+
+            /* ---------------------------------------------
+               SAVE
+            --------------------------------------------- */
+
+            savedSubjects.push(
+                newSubject
+            );
+
+
+            localStorage.setItem(
+                "schoolSubjects",
+                JSON.stringify(
+                    savedSubjects
+                )
+            );
+
+
+
+            /* ---------------------------------------------
+               SUCCESS
+            --------------------------------------------- */
+
+            showSuccess(
+                "Subject created successfully."
+            );
+
+
+            /*
+             * Redirect after saving.
+             */
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "subjects.html";
+
+                },
+                900
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       ERROR MESSAGE
+    ====================================================== */
+
+    function showError(text) {
+
+        message.textContent =
+            text;
+
+        message.className =
+            "form-message error";
+
+    }
+
+
+
+    /* =====================================================
+       SUCCESS MESSAGE
+    ====================================================== */
+
+    function showSuccess(text) {
+
+        message.textContent =
+            text;
+
+        message.className =
+            "form-message success";
+
+    }
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Teacher Profile</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>EduSphere</h2>
+
+                <span>
+                    School Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+
+            <a href="teachers.html" class="nav-link active">
+                <span class="nav-icon">♙</span>
+                Teachers
+            </a>
+
+
+            <a href="classes.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Classes
+            </a>
+
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Subjects
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="attendance.html" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Results
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+                <span class="nav-icon">▱</span>
+                Homework
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Timetable
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ADMINISTRATION
+            </p>
+
+
+            <a href="fees.html" class="nav-link">
+                <span class="nav-icon">₹</span>
+                Fees
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+                <span class="nav-icon">♢</span>
+                Notices
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+                    AD
+                </div>
+
+                <div class="admin-mini-info">
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Teacher Profile
+                    </h1>
+
+                    <span>
+                        Teacher Management
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ⌕
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-icon"
+                >
+                    ♢
+                </button>
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        AD
+                    </div>
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             TEACHER PROFILE
+        ====================================================== -->
+
+        <section class="teacher-profile-page">
+
+
+            <!-- BACK -->
+
+            <a
+                href="teachers.html"
+                class="profile-back"
+            >
+                ← Back to Teachers
+            </a>
+
+
+
+            <!-- =================================================
+                 PROFILE HEADER
+            ================================================== -->
+
+            <div class="teacher-profile-header">
+
+                <div class="teacher-main-info">
+
+
+                    <div
+                        class="large-teacher-avatar"
+                        id="teacherAvatar"
+                    >
+                        --
+                    </div>
+
+
+                    <div>
+
+                        <span class="profile-eyebrow">
+                            TEACHER PROFILE
+                        </span>
+
+
+                        <h2 id="teacherName">
+                            Loading...
+                        </h2>
+
+
+                        <p id="teacherDesignation">
+                            Loading...
+                        </p>
+
+
+                        <div class="teacher-header-meta">
+
+                            <span id="teacherEmployeeId">
+                                Employee ID: -
+                            </span>
+
+                            <span id="teacherDepartment">
+                                Department: -
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="teacher-header-actions">
+
+
+                    <span
+                        id="teacherStatus"
+                        class="teacher-profile-status active"
+                    >
+                        ● Active
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="profile-action"
+                        id="editTeacherButton"
+                    >
+                        Edit Teacher
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABS
+            ================================================== -->
+
+            <div class="teacher-tabs">
+
+
+                <button
+                    type="button"
+                    class="teacher-tab active"
+                    data-tab="information"
+                >
+                    Information
+                </button>
+
+
+                <button
+                    type="button"
+                    class="teacher-tab"
+                    data-tab="subjects"
+                >
+                    Subjects
+                </button>
+
+
+                <button
+                    type="button"
+                    class="teacher-tab"
+                    data-tab="classes"
+                >
+                    Classes
+                </button>
+
+
+                <button
+                    type="button"
+                    class="teacher-tab"
+                    data-tab="students"
+                >
+                    Students
+                </button>
+
+
+                <button
+                    type="button"
+                    class="teacher-tab"
+                    data-tab="homework"
+                >
+                    Homework
+                </button>
+
+
+                <button
+                    type="button"
+                    class="teacher-tab"
+                    data-tab="timetable"
+                >
+                    Timetable
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 INFORMATION
+            ================================================== -->
+
+            <div
+                class="teacher-tab-content active"
+                id="information"
+            >
+
+                <div class="profile-grid">
+
+
+                    <!-- PERSONAL -->
+
+                    <div class="teacher-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h3>
+                                    Personal Information
+                                </h3>
+
+                                <p>
+                                    Basic teacher details
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Full Name
+                                </span>
+
+                                <strong id="infoName">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Gender
+                                </span>
+
+                                <strong id="infoGender">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Date of Birth
+                                </span>
+
+                                <strong id="infoDob">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Phone
+                                </span>
+
+                                <strong id="infoPhone">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Email
+                                </span>
+
+                                <strong id="infoEmail">
+                                    -
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PROFESSIONAL -->
+
+                    <div class="teacher-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h3>
+                                    Professional Information
+                                </h3>
+
+                                <p>
+                                    Employment details
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Employee ID
+                                </span>
+
+                                <strong id="infoEmployeeId">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Department
+                                </span>
+
+                                <strong id="infoDepartment">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Qualification
+                                </span>
+
+                                <strong id="infoQualification">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Experience
+                                </span>
+
+                                <strong id="infoExperience">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="information-item">
+
+                                <span>
+                                    Joining Date
+                                </span>
+
+                                <strong id="infoJoiningDate">
+                                    -
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUBJECTS
+            ================================================== -->
+
+            <div
+                class="teacher-tab-content"
+                id="subjects"
+            >
+
+                <div class="teacher-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Subjects Taught
+                            </h3>
+
+                            <p>
+                                Subjects currently assigned to this teacher
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="subject-profile-list"
+                        id="subjectList"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CLASSES
+            ================================================== -->
+
+            <div
+                class="teacher-tab-content"
+                id="classes"
+            >
+
+                <div class="teacher-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Assigned Classes
+                            </h3>
+
+                            <p>
+                                Classes taught by this teacher
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="class-profile-grid"
+                        id="classList"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENTS
+            ================================================== -->
+
+            <div
+                class="teacher-tab-content"
+                id="students"
+            >
+
+                <div class="teacher-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Students
+                            </h3>
+
+                            <p>
+                                Students belonging to the assigned classes
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="student-mini-list"
+                        id="studentList"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HOMEWORK
+            ================================================== -->
+
+            <div
+                class="teacher-tab-content"
+                id="homework"
+            >
+
+                <div class="teacher-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Homework Given
+                            </h3>
+
+                            <p>
+                                Homework assigned by this teacher
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="small-primary-button"
+                            id="addHomeworkButton"
+                        >
+                            + Add Homework
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="homework-list"
+                        id="homeworkList"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TIMETABLE
+            ================================================== -->
+
+            <div
+                class="teacher-tab-content"
+                id="timetable"
+            >
+
+                <div class="teacher-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Teaching Timetable
+                            </h3>
+
+                            <p>
+                                Weekly teaching schedule
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timetable-wrapper">
+
+                        <table class="teacher-timetable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Day
+                                    </th>
+
+                                    <th>
+                                        Period 1
+                                    </th>
+
+                                    <th>
+                                        Period 2
+                                    </th>
+
+                                    <th>
+                                        Period 3
+                                    </th>
+
+                                    <th>
+                                        Period 4
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="timetableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE CSS
+===================================================== -->
+
+<style>
+
+    .teacher-profile-page {
+
+        max-width: 1450px;
+
+        margin: auto;
+
+        padding: 25px 30px 45px;
+
+    }
+
+
+    .profile-back {
+
+        display: inline-block;
+
+        color: var(--primary);
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .teacher-profile-header {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 14px;
+
+        padding: 22px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+    }
+
+
+    .teacher-main-info {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 16px;
+
+    }
+
+
+    .large-teacher-avatar {
+
+        width: 72px;
+
+        height: 72px;
+
+        border-radius: 18px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 19px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .profile-eyebrow {
+
+        color: var(--primary);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.2px;
+
+    }
+
+
+    .teacher-profile-header h2 {
+
+        font-size: 25px;
+
+        margin-top: 4px;
+
+    }
+
+
+    .teacher-profile-header p {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .teacher-header-meta {
+
+        display: flex;
+
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        margin-top: 8px;
+
+    }
+
+
+    .teacher-header-meta span {
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+    }
+
+
+    .teacher-header-actions {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+    }
+
+
+    .teacher-profile-status {
+
+        padding: 7px 10px;
+
+        border-radius: 7px;
+
+        background: #ecfdf3;
+
+        color: #15803d;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+    }
+
+
+    .teacher-profile-status.inactive {
+
+        background: #fef2f2;
+
+        color: #dc2626;
+
+    }
+
+
+    .profile-action {
+
+        border: 1px solid var(--border);
+
+        background: white;
+
+        color: var(--text);
+
+        border-radius: 8px;
+
+        padding: 9px 13px;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .profile-action:hover {
+
+        border-color: var(--primary);
+
+        color: var(--primary);
+
+    }
+
+
+
+    /* =====================================================
+       TABS
+    ====================================================== */
+
+    .teacher-tabs {
+
+        margin-top: 15px;
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+        padding: 5px;
+
+        display: flex;
+
+        gap: 3px;
+
+        overflow-x: auto;
+
+    }
+
+
+    .teacher-tab {
+
+        border: 0;
+
+        background: transparent;
+
+        color: var(--text-secondary);
+
+        padding: 10px 15px;
+
+        border-radius: 8px;
+
+        white-space: nowrap;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+
+    .teacher-tab:hover {
+
+        color: var(--primary);
+
+    }
+
+
+    .teacher-tab.active {
+
+        background: var(--primary);
+
+        color: white;
+
+    }
+
+
+    .teacher-tab-content {
+
+        display: none;
+
+        margin-top: 15px;
+
+    }
+
+
+    .teacher-tab-content.active {
+
+        display: block;
+
+    }
+
+
+
+    /* =====================================================
+       CARDS
+    ====================================================== */
+
+    .profile-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 15px;
+
+    }
+
+
+    .teacher-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 13px;
+
+        padding: 20px;
+
+    }
+
+
+    .card-heading {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+        padding-bottom: 14px;
+
+        margin-bottom: 15px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .card-heading h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .card-heading p {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       INFORMATION
+    ====================================================== */
+
+    .information-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 18px;
+
+    }
+
+
+    .information-item span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .information-item strong {
+
+        font-size: 11px;
+
+        word-break: break-word;
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECT
+    ====================================================== */
+
+    .subject-profile-list {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 12px;
+
+    }
+
+
+    .subject-item {
+
+        border: 1px solid var(--border);
+
+        border-radius: 10px;
+
+        padding: 15px;
+
+        background: #fcfcfd;
+
+    }
+
+
+    .subject-icon {
+
+        width: 36px;
+
+        height: 36px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+        margin-bottom: 10px;
+
+    }
+
+
+    .subject-item strong {
+
+        display: block;
+
+        font-size: 11px;
+
+    }
+
+
+    .subject-item span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 3px;
+
+    }
+
+
+
+    /* =====================================================
+       CLASSES
+    ====================================================== */
+
+    .class-profile-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 12px;
+
+    }
+
+
+    .class-profile-item {
+
+        border: 1px solid var(--border);
+
+        border-radius: 10px;
+
+        padding: 17px;
+
+        text-align: center;
+
+        background: #fcfcfd;
+
+    }
+
+
+    .class-profile-item strong {
+
+        display: block;
+
+        color: var(--primary);
+
+        font-size: 20px;
+
+    }
+
+
+    .class-profile-item span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        margin-top: 4px;
+
+    }
+
+
+
+    /* =====================================================
+       STUDENTS
+    ====================================================== */
+
+    .student-mini-list {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 8px;
+
+    }
+
+
+    .student-mini-row {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        border: 1px solid #eef0f4;
+
+        border-radius: 9px;
+
+        padding: 10px;
+
+    }
+
+
+    .student-mini-avatar {
+
+        width: 35px;
+
+        height: 35px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .student-mini-row strong {
+
+        display: block;
+
+        font-size: 10px;
+
+    }
+
+
+    .student-mini-row span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 2px;
+
+    }
+
+
+
+    /* =====================================================
+       HOMEWORK
+    ====================================================== */
+
+    .small-primary-button {
+
+        border: 0;
+
+        background: var(--primary);
+
+        color: white;
+
+        border-radius: 7px;
+
+        padding: 8px 11px;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        white-space: nowrap;
+
+    }
+
+
+    .homework-list {
+
+        display: grid;
+
+        gap: 9px;
+
+    }
+
+
+    .homework-row {
+
+        display: grid;
+
+        grid-template-columns:
+            38px 1fr auto;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 11px;
+
+        border: 1px solid #eef0f4;
+
+        border-radius: 9px;
+
+    }
+
+
+    .homework-icon {
+
+        width: 35px;
+
+        height: 35px;
+
+        border-radius: 9px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        display: grid;
+
+        place-items: center;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+    }
+
+
+    .homework-row strong {
+
+        display: block;
+
+        font-size: 10px;
+
+    }
+
+
+    .homework-row span {
+
+        display: block;
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        margin-top: 3px;
+
+    }
+
+
+    .homework-date {
+
+        color: var(--text-secondary);
+
+        font-size: 8px;
+
+        white-space: nowrap;
+
+    }
+
+
+
+    /* =====================================================
+       TIMETABLE
+    ====================================================== */
+
+    .timetable-wrapper {
+
+        overflow-x: auto;
+
+    }
+
+
+    .teacher-timetable {
+
+        width: 100%;
+
+        min-width: 700px;
+
+        border-collapse: collapse;
+
+    }
+
+
+    .teacher-timetable th {
+
+        background: #fafbfc;
+
+        color: var(--text-secondary);
+
+        font-size: 9px;
+
+        text-align: left;
+
+        padding: 11px;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+
+    .teacher-timetable td {
+
+        padding: 12px 11px;
+
+        font-size: 9px;
+
+        border-bottom: 1px solid #eef0f4;
+
+    }
+
+
+    .timetable-class {
+
+        display: inline-block;
+
+        padding: 4px 7px;
+
+        background: var(--primary-light);
+
+        color: var(--primary);
+
+        border-radius: 5px;
+
+        font-size: 8px;
+
+        font-weight: 700;
+
+    }
+
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 950px) {
+
+        .profile-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .subject-profile-list {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .class-profile-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+        .teacher-profile-page {
+
+            padding: 20px 15px 35px;
+
+        }
+
+
+        .teacher-profile-header {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+        }
+
+
+        .teacher-header-actions {
+
+            width: 100%;
+
+        }
+
+
+        .teacher-header-actions .profile-action {
+
+            flex: 1;
+
+        }
+
+
+        .teacher-main-info {
+
+            align-items: flex-start;
+
+        }
+
+
+        .large-teacher-avatar {
+
+            width: 58px;
+
+            height: 58px;
+
+        }
+
+
+        .teacher-profile-header h2 {
+
+            font-size: 21px;
+
+        }
+
+
+        .information-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .subject-profile-list {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .class-profile-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        .student-mini-list {
+
+            grid-template-columns: 1fr;
+
+        }
+
+
+        .homework-row {
+
+            grid-template-columns:
+                38px 1fr;
+
+        }
+
+
+        .homework-date {
+
+            grid-column: 2;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =====================================================
+     GLOBAL JS
+===================================================== -->
+
+<script src="../app.js"></script>
+
+
+<!-- =====================================================
+     PAGE JS
+===================================================== -->
+
+<script>
+
+    /* =====================================================
+       AUTHENTICATION
+    ====================================================== */
+
+    const currentUser =
+        getCurrentUser();
+
+
+    if (
+        !currentUser ||
+        currentUser.role !== "ADMIN"
+    ) {
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+
+
+    /* =====================================================
+       GET TEACHER ID
+    ====================================================== */
+
+    const urlParams =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const teacherId =
+        urlParams.get("id");
+
+
+
+    /* =====================================================
+       DEFAULT TEACHERS
+    ====================================================== */
+
+    const defaultTeachers = [
+
+        {
+            id: 1,
+
+            name: "Sample Teacher One",
+
+            employeeId: "TCH-2026-001",
+
+            subject: "Mathematics",
+
+            classes: [
+                "10-A",
+                "10-B"
+            ],
+
+            phone: "0000000000",
+
+            email:
+                "teacher.one@example.com",
+
+            gender: "Unspecified",
+
+            dateOfBirth:
+                "",
+
+            qualification:
+                "M.Sc Mathematics",
+
+            experience:
+                "8 Years",
+
+            status: "active",
+
+            joiningDate:
+                "",
+
+            department:
+                "Mathematics"
+
+        },
+
+
+        {
+            id: 2,
+
+            name: "Sample Teacher Two",
+
+            employeeId: "TCH-2026-002",
+
+            subject: "Science",
+
+            classes: [
+                "10-A",
+                "9-A"
+            ],
+
+            phone: "0000000000",
+
+            email:
+                "teacher.two@example.com",
+
+            gender: "Unspecified",
+
+            dateOfBirth:
+                "",
+
+            qualification:
+                "M.Sc Physics",
+
+            experience:
+                "6 Years",
+
+            status: "active",
+
+            joiningDate:
+                "",
+
+            department:
+                "Science"
+
+        },
+
+
+        {
+            id: 3,
+
+            name: "Sample Teacher Three",
+
+            employeeId: "TCH-2026-003",
+
+            subject: "English",
+
+            classes: [
+                "10-B",
+                "9-B"
+            ],
+
+            phone: "0000000000",
+
+            email:
+                "teacher.three@example.com",
+
+            gender: "Unspecified",
+
+            dateOfBirth:
+                "",
+
+            qualification:
+                "M.A English",
+
+            experience:
+                "7 Years",
+
+            status: "active",
+
+            joiningDate:
+                "",
+
+            department:
+                "English"
+
+        },
+
+
+        {
+            id: 4,
+
+            name: "Sample Teacher Four",
+
+            employeeId: "TCH-2026-004",
+
+            subject: "Social Science",
+
+            classes: [
+                "10-A",
+                "9-A"
+            ],
+
+            phone: "0000000000",
+
+            email:
+                "teacher.four@example.com",
+
+            gender: "Unspecified",
+
+            dateOfBirth:
+                "",
+
+            qualification:
+                "M.A History",
+
+            experience:
+                "5 Years",
+
+            status: "active",
+
+            joiningDate:
+                "",
+
+            department:
+                "Social Science"
+
+        },
+
+
+        {
+            id: 5,
+
+            name: "Sample Teacher Five",
+
+            employeeId: "TCH-2026-005",
+
+            subject: "Computer Science",
+
+            classes: [
+                "10-A",
+                "10-B"
+            ],
+
+            phone: "0000000000",
+
+            email:
+                "teacher.five@example.com",
+
+            gender: "Unspecified",
+
+            dateOfBirth:
+                "",
+
+            qualification:
+                "M.Tech Computer Science",
+
+            experience:
+                "9 Years",
+
+            status: "active",
+
+            joiningDate:
+                "",
+
+            department:
+                "Computer Science"
+
+        }
+
+    ];
+
+
+
+    /* =====================================================
+       SAVED TEACHERS
+    ====================================================== */
+
+    const savedTeachers =
+        JSON.parse(
+            localStorage.getItem(
+                "schoolTeachers"
+            ) || "[]"
+        );
+
+
+    const allTeachers = [
+        ...defaultTeachers,
+        ...savedTeachers
+    ];
+
+
+
+    /* =====================================================
+       FIND TEACHER
+    ====================================================== */
+
+    const teacher =
+        allTeachers.find(
+            item =>
+                String(item.id) ===
+                String(teacherId)
+        );
+
+
+
+    /* =====================================================
+       NOT FOUND
+    ====================================================== */
+
+    if (!teacher) {
+
+        document.body.innerHTML = `
+
+            <div style="
+                min-height:100vh;
+                display:grid;
+                place-items:center;
+                background:var(--background);
+                padding:20px;
+            ">
+
+                <div style="
+                    background:white;
+                    border:1px solid var(--border);
+                    border-radius:14px;
+                    padding:35px;
+                    text-align:center;
+                    max-width:420px;
+                ">
+
+                    <h2>
+                        Teacher Not Found
+                    </h2>
+
+                    <p style="
+                        color:var(--text-secondary);
+                        margin:10px 0 20px;
+                    ">
+                        The teacher profile could not be found.
+                    </p>
+
+                    <a
+                        href="teachers.html"
+                        class="primary-button"
+                    >
+                        ← Back to Teachers
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+
+    /* =====================================================
+       HELPERS
+    ====================================================== */
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                word =>
+                    word.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+    function setText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(id);
+
+        if (element) {
+
+            element.textContent =
+                value || "-";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       DISPLAY TEACHER
+    ====================================================== */
+
+    if (teacher) {
+
+
+        /* Header */
+
+        setText(
+            "teacherAvatar",
+            getInitials(
+                teacher.name
+            )
+        );
+
+
+        setText(
+            "teacherName",
+            teacher.name
+        );
+
+
+        setText(
+            "teacherDesignation",
+            `${teacher.subject} Teacher`
+        );
+
+
+        setText(
+            "teacherEmployeeId",
+            `Employee ID: ${teacher.employeeId}`
+        );
+
+
+        setText(
+            "teacherDepartment",
+            `Department: ${teacher.department}`
+        );
+
+
+        /* Information */
+
+        setText(
+            "infoName",
+            teacher.name
+        );
+
+
+        setText(
+            "infoGender",
+            teacher.gender
+        );
+
+
+        setText(
+            "infoDob",
+            teacher.dateOfBirth
+        );
+
+
+        setText(
+            "infoPhone",
+            teacher.phone
+        );
+
+
+        setText(
+            "infoEmail",
+            teacher.email
+        );
+
+
+        setText(
+            "infoEmployeeId",
+            teacher.employeeId
+        );
+
+
+        setText(
+            "infoDepartment",
+            teacher.department
+        );
+
+
+        setText(
+            "infoQualification",
+            teacher.qualification
+        );
+
+
+        setText(
+            "infoExperience",
+            teacher.experience
+        );
+
+
+        setText(
+            "infoJoiningDate",
+            teacher.joiningDate
+        );
+
+
+
+        /* Status */
+
+        const status =
+            document.getElementById(
+                "teacherStatus"
+            );
+
+
+        if (
+            teacher.status ===
+            "inactive"
+        ) {
+
+            status.textContent =
+                "● Inactive";
+
+            status.className =
+                "teacher-profile-status inactive";
+
+        }
+
+
+
+        /* Subjects */
+
+        renderSubjects();
+
+
+        /* Classes */
+
+        renderClasses();
+
+
+        /* Students */
+
+        renderStudents();
+
+
+        /* Homework */
+
+        renderHomework();
+
+
+        /* Timetable */
+
+        renderTimetable();
+
+    }
+
+
+
+    /* =====================================================
+       SUBJECTS
+    ====================================================== */
+
+    function renderSubjects() {
+
+        const container =
+            document.getElementById(
+                "subjectList"
+            );
+
+
+        container.innerHTML = "";
+
+
+        const subject =
+            teacher.subject;
+
+
+        const subjects = [
+            subject
+        ];
+
+
+        subjects.forEach(
+            subjectName => {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "subject-item";
+
+
+                item.innerHTML = `
+
+                    <div class="subject-icon">
+
+                        ${subjectName
+                            .charAt(0)
+                            .toUpperCase()}
+
+                    </div>
+
+                    <strong>
+                        ${subjectName}
+                    </strong>
+
+                    <span>
+                        Primary Subject
+                    </span>
+
+                `;
+
+
+                container.appendChild(
+                    item
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       CLASSES
+    ====================================================== */
+
+    function renderClasses() {
+
+        const container =
+            document.getElementById(
+                "classList"
+            );
+
+
+        container.innerHTML = "";
+
+
+        teacher.classes.forEach(
+            className => {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "class-profile-item";
+
+
+                item.innerHTML = `
+
+                    <strong>
+                        ${className}
+                    </strong>
+
+                    <span>
+                        Assigned Class
+                    </span>
+
+                `;
+
+
+                container.appendChild(
+                    item
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       STUDENTS
+    ====================================================== */
+
+    function renderStudents() {
+
+        const container =
+            document.getElementById(
+                "studentList"
+            );
+
+
+        container.innerHTML = "";
+
+
+        const students =
+            JSON.parse(
+                localStorage.getItem(
+                    "schoolStudents"
+                ) || "[]"
+            );
+
+
+        /*
+         * Demo students.
+         */
+
+        const defaultStudents = [
+
+            {
+                id: 1,
+                name: "Sample Student One",
+                className: "10-A",
+                roll: "12"
+            },
+
+            {
+                id: 2,
+                name: "Sample Student Two",
+                className: "10-A",
+                roll: "13"
+            },
+
+            {
+                id: 3,
+                name: "Sample Student Three",
+                className: "10-A",
+                roll: "14"
+            },
+
+            {
+                id: 4,
+                name: "Sample Student Four",
+                className: "10-B",
+                roll: "08"
+            }
+
+        ];
+
+
+        const combinedStudents = [
+            ...defaultStudents,
+            ...students
+        ];
+
+
+        const assignedStudents =
+            combinedStudents.filter(
+                student =>
+                    teacher.classes.includes(
+                        student.className
+                    )
+            );
+
+
+        if (
+            assignedStudents.length === 0
+        ) {
+
+            container.innerHTML = `
+
+                <p style="
+                    color:var(--text-secondary);
+                    font-size:11px;
+                    padding:15px 0;
+                ">
+                    No students are currently assigned.
+                </p>
+
+            `;
+
+            return;
+
+        }
+
+
+        assignedStudents.forEach(
+            student => {
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "student-mini-row";
+
+
+                const initials =
+                    getInitials(
+                        student.name
+                    );
+
+
+                row.innerHTML = `
+
+                    <div class="student-mini-avatar">
+
+                        ${initials}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            ${student.name}
+                        </strong>
+
+                        <span>
+                            Class ${student.className}
+                            • Roll No. ${student.roll}
+                        </span>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       HOMEWORK
+    ====================================================== */
+
+    function renderHomework() {
+
+        const container =
+            document.getElementById(
+                "homeworkList"
+            );
+
+
+        const key =
+            `teacherHomework_${teacher.id}`;
+
+
+        const savedHomework =
+            JSON.parse(
+                localStorage.getItem(key)
+                || "[]"
+            );
+
+
+        const demoHomework = [
+
+            {
+                title:
+                    `${teacher.subject} - Chapter Assignment`,
+
+                description:
+                    "Complete the questions from today's lesson.",
+
+                className:
+                    teacher.classes[0],
+
+                dueDate:
+                    "30 Aug 2026"
+
+            },
+
+            {
+                title:
+                    `${teacher.subject} - Practice Work`,
+
+                description:
+                    "Complete the practice worksheet.",
+
+                className:
+                    teacher.classes[0],
+
+                dueDate:
+                    "02 Sep 2026"
+
+            }
+
+        ];
+
+
+        const homework = [
+            ...demoHomework,
+            ...savedHomework
+        ];
+
+
+        container.innerHTML = "";
+
+
+        homework.forEach(
+            item => {
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "homework-row";
+
+
+                row.innerHTML = `
+
+                    <div class="homework-icon">
+
+                        ${teacher.subject
+                            .charAt(0)
+                            .toUpperCase()}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            ${item.title}
+                        </strong>
+
+                        <span>
+                            ${item.description}
+                            • Class ${item.className}
+                        </span>
+
+                    </div>
+
+
+                    <div class="homework-date">
+
+                        Due:
+                        ${item.dueDate}
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       ADD HOMEWORK
+    ====================================================== */
+
+    document
+        .getElementById(
+            "addHomeworkButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                /*
+                 * Homework management page will
+                 * be created later.
+                 */
+
+                window.location.href =
+                    `homework.html?teacherId=${teacher.id}`;
+
+            }
+        );
+
+
+
+    /* =====================================================
+       TIMETABLE
+    ====================================================== */
+
+    function renderTimetable() {
+
+        const body =
+            document.getElementById(
+                "timetableBody"
+            );
+
+
+        const firstClass =
+            teacher.classes[0]
+            || "-";
+
+
+        const secondClass =
+            teacher.classes[1]
+            || firstClass;
+
+
+        body.innerHTML = `
+
+            <tr>
+
+                <td>
+                    <strong>Monday</strong>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${secondClass}
+                    </span>
+                </td>
+
+                <td>
+                    -
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    <strong>Tuesday</strong>
+                </td>
+
+                <td>
+                    -
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${secondClass}
+                    </span>
+                </td>
+
+                <td>
+                    -
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    <strong>Wednesday</strong>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${secondClass}
+                    </span>
+                </td>
+
+                <td>
+                    -
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${secondClass}
+                    </span>
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    <strong>Thursday</strong>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${secondClass}
+                    </span>
+                </td>
+
+                <td>
+                    -
+                </td>
+
+                <td>
+                    -
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    <strong>Friday</strong>
+                </td>
+
+                <td>
+                    -
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${secondClass}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="timetable-class">
+                        ${firstClass}
+                    </span>
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+
+
+    /* =====================================================
+       TABS
+    ====================================================== */
+
+    const tabs =
+        document.querySelectorAll(
+            ".teacher-tab"
+        );
+
+
+    const contents =
+        document.querySelectorAll(
+            ".teacher-tab-content"
+        );
+
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener(
+            "click",
+            function () {
+
+                const target =
+                    this.dataset.tab;
+
+
+                tabs.forEach(
+                    item =>
+                        item.classList.remove(
+                            "active"
+                        )
+                );
+
+
+                contents.forEach(
+                    content =>
+                        content.classList.remove(
+                            "active"
+                        )
+                );
+
+
+                this.classList.add(
+                    "active"
+                );
+
+
+                document
+                    .getElementById(target)
+                    .classList.add(
+                        "active"
+                    );
+
+            }
+        );
+
+    });
+
+
+
+    /* =====================================================
+       EDIT TEACHER
+    ====================================================== */
+
+    // document
+    //     .getElementById(
+    //         "editTeacherButton"
+    //     )
+    //     .addEventListener(
+    //         "click",
+    //         function () {
+
+    //             alert(
+    //                 `Edit Teacher: ${teacher.name}\n\nTeacher editing will be connected in the next step.`
+    //             );
+
+    //         }
+    //     );
+
+
+    document
+    .getElementById("editTeacherButton")
+    .addEventListener(
+        "click",
+        function () {
+
+            if (!teacher) {
+                return;
+            }
+
+            window.location.href =
+                `edit-teacher.html?id=${teacher.id}`;
+
+        }
+    );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    document
+        .getElementById(
+            "menuButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sidebar"
+                    )
+                    .classList.toggle(
+                        "open"
+                    );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            logoutUser
+        );
+
+</script>
+
+</body>
+
+</html>

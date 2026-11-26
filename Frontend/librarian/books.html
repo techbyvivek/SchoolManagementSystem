@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Books</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .librarian-page {
+            max-width: 1350px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .summary-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .summary-card {
+            padding: 17px;
+
+            background: white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+        }
+
+
+        .summary-top {
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+        }
+
+
+        .summary-label {
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .summary-number {
+            display: block;
+
+            margin-top: 7px;
+
+            font-size: 19px;
+
+            font-weight: 900;
+        }
+
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 9px;
+
+            background:
+                var(--primary-light);
+
+            color:
+                var(--primary);
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           MAIN CARD
+        ====================================================== */
+
+        .books-card {
+            padding: 20px;
+
+            background: white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 13px;
+        }
+
+
+        .card-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 16px;
+        }
+
+
+        .card-header h3 {
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .card-header p {
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+        }
+
+
+        .add-book-button {
+            padding: 10px 14px;
+
+            border:
+                1px solid var(--primary);
+
+            border-radius: 8px;
+
+            background:
+                var(--primary);
+
+            color: white;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+            white-space: nowrap;
+        }
+
+
+        .add-book-button:hover {
+            opacity: 0.9;
+        }
+
+
+        /* =====================================================
+           FILTERS
+        ====================================================== */
+
+        .filters {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap: 9px;
+
+            margin-bottom: 16px;
+        }
+
+
+        .filter-input,
+        .filter-select {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 10px 11px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+
+            color: var(--text);
+
+            font-size: 7px;
+        }
+
+
+        .filter-input:focus,
+        .filter-select:focus {
+            border-color:
+                var(--primary);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+
+        .books-table {
+            width: 100%;
+
+            min-width: 1000px;
+
+            border-collapse: collapse;
+        }
+
+
+        .books-table th {
+            padding: 11px 9px;
+
+            background: #f8fafc;
+
+            color: var(--text-secondary);
+
+            text-align: left;
+
+            font-size: 6px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .books-table td {
+            padding: 12px 9px;
+
+            border-bottom:
+                1px solid #eef0f4;
+
+            font-size: 7px;
+        }
+
+
+        .books-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+
+        .book-title {
+            display: block;
+
+            font-size: 8px;
+
+            font-weight: 800;
+        }
+
+
+        .book-isbn {
+            display: block;
+
+            margin-top: 3px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+        }
+
+
+        .category-badge {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            background:
+                var(--primary-light);
+
+            color:
+                var(--primary);
+
+            font-size: 6px;
+
+            font-weight: 800;
+        }
+
+
+        .copies {
+            font-weight: 800;
+        }
+
+
+        .available {
+            color: #15803d;
+
+            font-weight: 800;
+        }
+
+
+        .issued {
+            color: #c2410c;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-badge {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 6px;
+
+            font-weight: 800;
+        }
+
+
+        .status-available {
+            background: #f0fdf4;
+
+            color: #15803d;
+        }
+
+
+        .status-unavailable {
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ====================================================== */
+
+        .actions {
+            display: flex;
+
+            gap: 5px;
+        }
+
+
+        .action-button {
+            padding: 6px 8px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            background: white;
+
+            cursor: pointer;
+
+            font-size: 6px;
+
+            font-weight: 800;
+        }
+
+
+        .action-button.edit {
+            color: var(--primary);
+        }
+
+
+        .action-button.delete {
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+            padding: 45px 15px;
+
+            text-align: center;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+        }
+
+
+        .empty-icon {
+            margin-bottom: 8px;
+
+            font-size: 28px;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ====================================================== */
+
+        .message {
+            display: none;
+
+            padding: 10px 12px;
+
+            margin-bottom: 15px;
+
+            border-radius: 8px;
+
+            font-size: 7px;
+
+            font-weight: 700;
+        }
+
+
+        .message.show {
+            display: block;
+        }
+
+
+        .message.success {
+            background: #f0fdf4;
+
+            color: #15803d;
+        }
+
+
+        .message.error {
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .summary-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .filters {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .librarian-page {
+                padding:
+                    18px 14px 30px;
+            }
+
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+
+            .card-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .add-book-button {
+                width: 100%;
+
+                box-sizing: border-box;
+
+                text-align: center;
+            }
+
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Librarian Portal
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             NAVIGATION
+        ================================================== -->
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="books.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Books
+
+            </a>
+
+
+            <a
+                href="issue-return.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ↔
+                </span>
+
+                Issue / Return
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                USERS
+            </p>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Students
+
+            </a>
+
+
+            <a
+                href="teachers.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Teachers
+
+            </a>
+
+
+            <a
+                href="admins.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    AD
+                </span>
+
+                Admins
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="fines.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fines
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                Profile
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- =================================================
+             SIDEBAR BOTTOM
+        ================================================== -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+
+                <div class="student-avatar">
+                    LB
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong>
+                        Librarian
+                    </strong>
+
+                    <span>
+                        Library Staff
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Books
+                    </h1>
+
+                    <span>
+                        Manage your library collection
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+
+                    <div class="topbar-avatar">
+                        LB
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Librarian
+                        </strong>
+
+                        <span>
+                            Library Staff
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="librarian-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    Book Management
+                </h2>
+
+
+                <p>
+                    View, search and manage all books in the library.
+                </p>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                class="message"
+                id="message"
+            ></div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="summary-grid">
+
+
+                <!-- TOTAL -->
+
+                <div class="summary-card">
+
+
+                    <div class="summary-top">
+
+                        <div>
+
+                            <span class="summary-label">
+                                Total Books
+                            </span>
+
+
+                            <strong
+                                class="summary-number"
+                                id="totalBooks"
+                            >
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-icon">
+                            ▤
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- AVAILABLE -->
+
+                <div class="summary-card">
+
+
+                    <div class="summary-top">
+
+                        <div>
+
+                            <span class="summary-label">
+                                Available Copies
+                            </span>
+
+
+                            <strong
+                                class="summary-number"
+                                id="availableCopies"
+                            >
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="summary-icon"
+                            style="
+                                background:#f0fdf4;
+                                color:#15803d;
+                            "
+                        >
+                            ✓
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ISSUED -->
+
+                <div class="summary-card">
+
+
+                    <div class="summary-top">
+
+                        <div>
+
+                            <span class="summary-label">
+                                Issued Copies
+                            </span>
+
+
+                            <strong
+                                class="summary-number"
+                                id="issuedCopies"
+                            >
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="summary-icon"
+                            style="
+                                background:#fff7ed;
+                                color:#c2410c;
+                            "
+                        >
+                            ↗
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- CATEGORIES -->
+
+                <div class="summary-card">
+
+
+                    <div class="summary-top">
+
+                        <div>
+
+                            <span class="summary-label">
+                                Categories
+                            </span>
+
+
+                            <strong
+                                class="summary-number"
+                                id="totalCategories"
+                            >
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="summary-icon"
+                            style="
+                                background:#faf5ff;
+                                color:#7e22ce;
+                            "
+                        >
+                            #
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BOOK TABLE
+            ================================================== -->
+
+            <div class="books-card">
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <h3>
+                            All Books
+                        </h3>
+
+
+                        <p>
+                            Manage your complete library collection.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="add-book.html"
+                        class="add-book-button"
+                    >
+                        + Add New Book
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- FILTERS -->
+
+                <div class="filters">
+
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="filter-input"
+                        placeholder="Search by title, author or ISBN..."
+                    >
+
+
+                    <select
+                        id="categoryFilter"
+                        class="filter-select"
+                    >
+
+                        <option value="">
+                            All Categories
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="statusFilter"
+                        class="filter-select"
+                    >
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="unavailable">
+                            Unavailable
+                        </option>
+
+                    </select>
+
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+
+                    <table class="books-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Book
+                                </th>
+
+                                <th>
+                                    Author
+                                </th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Publisher
+                                </th>
+
+                                <th>
+                                    Total
+                                </th>
+
+                                <th>
+                                    Available
+                                </th>
+
+                                <th>
+                                    Issued
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="booksTableBody"
+                        >
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   LIBRARIAN → BOOK MANAGEMENT
+========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "LIBRARIAN"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STORAGE
+========================================================= */
+
+const BOOK_KEY =
+    "schoolBooks";
+
+
+let books =
+    readBooks();
+
+
+
+/* =========================================================
+   3. READ BOOKS
+========================================================= */
+
+function readBooks() {
+
+    const keys = [
+
+        "schoolBooks",
+
+        "books",
+
+        "libraryBooks",
+
+        "bookData"
+
+    ];
+
+
+    for (
+        const key of keys
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                !value
+            ) {
+
+                continue;
+
+            }
+
+
+            const data =
+                JSON.parse(
+                    value
+                );
+
+
+            if (
+                Array.isArray(
+                    data
+                )
+            ) {
+
+                return data;
+
+            }
+
+        }
+        catch (
+            error
+        ) {
+
+            console.warn(
+                "Could not read:",
+                key
+            );
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+
+/* =========================================================
+   4. ELEMENTS
+========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "searchInput"
+    );
+
+
+const categoryFilter =
+    document.getElementById(
+        "categoryFilter"
+    );
+
+
+const statusFilter =
+    document.getElementById(
+        "statusFilter"
+    );
+
+
+const booksTableBody =
+    document.getElementById(
+        "booksTableBody"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+
+/* =========================================================
+   5. BOOK ID
+========================================================= */
+
+function getBookId(
+    book
+) {
+
+    return (
+        book.bookId ||
+        book.id ||
+        book.isbn ||
+        `BOOK-${Date.now()}`
+    );
+
+}
+
+
+
+/* =========================================================
+   6. BOOK TITLE
+========================================================= */
+
+function getTitle(
+    book
+) {
+
+    return (
+        book.title ||
+        book.bookName ||
+        book.name ||
+        "Untitled Book"
+    );
+
+}
+
+
+
+/* =========================================================
+   7. AUTHOR
+========================================================= */
+
+function getAuthor(
+    book
+) {
+
+    return (
+        book.author ||
+        book.authorName ||
+        "Unknown"
+    );
+
+}
+
+
+
+/* =========================================================
+   8. CATEGORY
+========================================================= */
+
+function getCategory(
+    book
+) {
+
+    return (
+        book.category ||
+        book.bookCategory ||
+        "General"
+    );
+
+}
+
+
+
+/* =========================================================
+   9. PUBLISHER
+========================================================= */
+
+function getPublisher(
+    book
+) {
+
+    return (
+        book.publisher ||
+        book.publisherName ||
+        "—"
+    );
+
+}
+
+
+
+/* =========================================================
+   10. TOTAL COPIES
+========================================================= */
+
+function getTotalCopies(
+    book
+) {
+
+    const value =
+        Number(
+            book.totalCopies ??
+            book.quantity ??
+            book.copies ??
+            book.total ??
+            1
+        );
+
+
+    return Number.isFinite(
+        value
+    )
+        ? Math.max(
+            value,
+            0
+        )
+        : 1;
+
+}
+
+
+
+/* =========================================================
+   11. AVAILABLE COPIES
+========================================================= */
+
+function getAvailableCopies(
+    book
+) {
+
+    const value =
+        Number(
+            book.availableCopies ??
+            book.available ??
+            book.availableQuantity
+        );
+
+
+    if (
+        Number.isFinite(
+            value
+        )
+    ) {
+
+        return Math.max(
+            value,
+            0
+        );
+
+    }
+
+
+    return getTotalCopies(
+        book
+    );
+
+}
+
+
+
+/* =========================================================
+   12. ISSUED COPIES
+========================================================= */
+
+function getIssuedCopies(
+    book
+) {
+
+    const explicit =
+        Number(
+            book.issuedCopies ??
+            book.issued ??
+            book.borrowedCopies
+        );
+
+
+    if (
+        Number.isFinite(
+            explicit
+        )
+    ) {
+
+        return Math.max(
+            explicit,
+            0
+        );
+
+    }
+
+
+    return Math.max(
+        getTotalCopies(
+            book
+        ) -
+        getAvailableCopies(
+            book
+        ),
+        0
+    );
+
+}
+
+
+
+/* =========================================================
+   13. STATUS
+========================================================= */
+
+function getStatus(
+    book
+) {
+
+    const available =
+        getAvailableCopies(
+            book
+        );
+
+
+    return available > 0
+        ? "Available"
+        : "Unavailable";
+
+}
+
+
+
+/* =========================================================
+   14. CURRENCY / NUMBER
+========================================================= */
+
+function formatNumber(
+    value
+) {
+
+    return Number(
+        value || 0
+    ).toLocaleString(
+        "en-IN"
+    );
+
+}
+
+
+
+/* =========================================================
+   15. HTML ESCAPE
+========================================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+
+/* =========================================================
+   16. SUMMARY
+========================================================= */
+
+function updateSummary() {
+
+    let totalCopies = 0;
+
+    let available = 0;
+
+    let issued = 0;
+
+
+    books.forEach(
+        book => {
+
+            totalCopies +=
+                getTotalCopies(
+                    book
+                );
+
+
+            available +=
+                getAvailableCopies(
+                    book
+                );
+
+
+            issued +=
+                getIssuedCopies(
+                    book
+                );
+
+        }
+    );
+
+
+    const categories =
+        new Set(
+            books.map(
+                book =>
+                    getCategory(
+                        book
+                    )
+            )
+        );
+
+
+    document
+        .getElementById(
+            "totalBooks"
+        )
+        .textContent =
+        formatNumber(
+            totalCopies
+        );
+
+
+    document
+        .getElementById(
+            "availableCopies"
+        )
+        .textContent =
+        formatNumber(
+            available
+        );
+
+
+    document
+        .getElementById(
+            "issuedCopies"
+        )
+        .textContent =
+        formatNumber(
+            issued
+        );
+
+
+    document
+        .getElementById(
+            "totalCategories"
+        )
+        .textContent =
+        formatNumber(
+            categories.size
+        );
+
+}
+
+
+
+/* =========================================================
+   17. LOAD CATEGORIES
+========================================================= */
+
+function loadCategories() {
+
+    const current =
+        categoryFilter.value;
+
+
+    const categories =
+        [
+            ...new Set(
+                books.map(
+                    book =>
+                        getCategory(
+                            book
+                        )
+                )
+            )
+        ]
+        .filter(
+            Boolean
+        )
+        .sort();
+
+
+    categoryFilter.innerHTML = `
+
+        <option value="">
+            All Categories
+        </option>
+
+    `;
+
+
+    categories.forEach(
+        category => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                category;
+
+
+            option.textContent =
+                category;
+
+
+            categoryFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    categoryFilter.value =
+        current;
+
+}
+
+
+loadCategories();
+
+
+
+/* =========================================================
+   18. RENDER BOOKS
+========================================================= */
+
+function renderBooks() {
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    const category =
+        categoryFilter.value;
+
+
+    const status =
+        statusFilter.value;
+
+
+    const filtered =
+        books.filter(
+            book => {
+
+                const title =
+                    getTitle(
+                        book
+                    )
+                    .toLowerCase();
+
+
+                const author =
+                    getAuthor(
+                        book
+                    )
+                    .toLowerCase();
+
+
+                const isbn =
+                    String(
+                        book.isbn ||
+                        book.ISBN ||
+                        book.bookId ||
+                        ""
+                    )
+                    .toLowerCase();
+
+
+                const bookCategory =
+                    getCategory(
+                        book
+                    );
+
+
+                const bookStatus =
+                    getStatus(
+                        book
+                    )
+                    .toLowerCase();
+
+
+                const searchMatch =
+                    !search ||
+                    title.includes(
+                        search
+                    ) ||
+                    author.includes(
+                        search
+                    ) ||
+                    isbn.includes(
+                        search
+                    );
+
+
+                const categoryMatch =
+                    !category ||
+                    bookCategory ===
+                    category;
+
+
+                const statusMatch =
+                    !status ||
+                    bookStatus ===
+                    status;
+
+
+                return (
+                    searchMatch &&
+                    categoryMatch &&
+                    statusMatch
+                );
+
+            }
+        );
+
+
+    booksTableBody.innerHTML =
+        "";
+
+
+    if (
+        !filtered.length
+    ) {
+
+        booksTableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="9">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ▤
+                        </div>
+
+                        No books found.
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    filtered.forEach(
+        book => {
+
+            const total =
+                getTotalCopies(
+                    book
+                );
+
+
+            const available =
+                getAvailableCopies(
+                    book
+                );
+
+
+            const issued =
+                getIssuedCopies(
+                    book
+                );
+
+
+            const statusText =
+                getStatus(
+                    book
+                );
+
+
+            const statusClass =
+                statusText ===
+                "Available"
+                    ? "status-available"
+                    : "status-unavailable";
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <span class="book-title">
+
+                        ${escapeHtml(
+                            getTitle(
+                                book
+                            )
+                        )}
+
+                    </span>
+
+
+                    <span class="book-isbn">
+
+                        ISBN:
+                        ${escapeHtml(
+                            book.isbn ||
+                            book.ISBN ||
+                            book.bookId ||
+                            "—"
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        getAuthor(
+                            book
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="category-badge"
+                    >
+
+                        ${escapeHtml(
+                            getCategory(
+                                book
+                            )
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        getPublisher(
+                            book
+                        )
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <span class="copies">
+
+                        ${formatNumber(
+                            total
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span class="available">
+
+                        ${formatNumber(
+                            available
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span class="issued">
+
+                        ${formatNumber(
+                            issued
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="
+                            status-badge
+                            ${statusClass}
+                        "
+                    >
+
+                        ${statusText}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <div class="actions">
+
+
+                        <button
+                            type="button"
+                            class="action-button edit"
+                            onclick="editBook('${escapeJs(
+                                getBookId(
+                                    book
+                                )
+                            )}')"
+                        >
+
+                            Edit
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="action-button delete"
+                            onclick="deleteBook('${escapeJs(
+                                getBookId(
+                                    book
+                                )
+                            )}')"
+                        >
+
+                            Delete
+
+                        </button>
+
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            booksTableBody.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   19. ESCAPE JAVASCRIPT
+========================================================= */
+
+function escapeJs(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "\\",
+            "\\\\"
+        )
+        .replaceAll(
+            "'",
+            "\\'"
+        )
+        .replaceAll(
+            '"',
+            '\\"'
+        );
+
+}
+
+
+
+/* =========================================================
+   20. EDIT BOOK
+========================================================= */
+
+function editBook(
+    id
+) {
+
+    const book =
+        books.find(
+            item =>
+                String(
+                    getBookId(
+                        item
+                    )
+                ) ===
+                String(
+                    id
+                )
+        );
+
+
+    if (
+        !book
+    ) {
+
+        return;
+
+    }
+
+
+    /*
+     * We will create the actual
+     * edit form in add-book.html.
+     */
+
+    localStorage.setItem(
+        "editingBookId",
+        String(
+            id
+        )
+    );
+
+
+    window.location.href =
+        "add-book.html";
+
+}
+
+
+
+/* =========================================================
+   21. DELETE BOOK
+========================================================= */
+
+function deleteBook(
+    id
+) {
+
+    const index =
+        books.findIndex(
+            item =>
+                String(
+                    getBookId(
+                        item
+                    )
+                ) ===
+                String(
+                    id
+                )
+        );
+
+
+    if (
+        index === -1
+    ) {
+
+        return;
+
+    }
+
+
+    const book =
+        books[index];
+
+
+    const confirmed =
+        confirm(
+            `Delete "${getTitle(
+                book
+            )}" from the library?`
+        );
+
+
+    if (
+        !confirmed
+    ) {
+
+        return;
+
+    }
+
+
+    /*
+     * Don't allow deleting a book
+     * that currently has issued copies.
+     */
+
+    if (
+        getIssuedCopies(
+            book
+        ) > 0
+    ) {
+
+        showMessage(
+            "This book cannot be deleted because copies are currently issued.",
+            "error"
+        );
+
+
+        return;
+
+    }
+
+
+    books.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+        BOOK_KEY,
+        JSON.stringify(
+            books
+        )
+    );
+
+
+    updateSummary();
+
+    loadCategories();
+
+    renderBooks();
+
+
+    showMessage(
+        "Book deleted successfully.",
+        "success"
+    );
+
+}
+
+
+
+/* =========================================================
+   22. MESSAGE
+========================================================= */
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    message.className =
+        `message show ${type}`;
+
+
+    setTimeout(
+        () => {
+
+            message.className =
+                "message";
+
+        },
+        3000
+    );
+
+}
+
+
+
+/* =========================================================
+   23. FILTER EVENTS
+========================================================= */
+
+searchInput.addEventListener(
+    "input",
+    renderBooks
+);
+
+
+categoryFilter.addEventListener(
+    "change",
+    renderBooks
+);
+
+
+statusFilter.addEventListener(
+    "change",
+    renderBooks
+);
+
+
+
+/* =========================================================
+   24. LOGOUT
+========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   25. MOBILE MENU
+========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   26. INITIAL LOAD
+========================================================= */
+
+updateSummary();
+
+renderBooks();
+
+</script>
+
+
+</body>
+
+</html>

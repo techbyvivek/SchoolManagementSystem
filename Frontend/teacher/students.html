@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduSphere | My Students</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .teacher-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ====================================================== */
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .summary-card {
+            padding: 17px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .summary-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .summary-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .summary-number {
+            display: block;
+            margin-top: 7px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           MAIN CARD
+        ====================================================== */
+
+        .students-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+
+        /* =====================================================
+           CARD HEADER
+        ====================================================== */
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .card-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           FILTERS
+        ====================================================== */
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .search-box,
+        .filter-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 8px;
+        }
+
+        .search-box:focus,
+        .filter-select:focus {
+            border-color: var(--primary);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        .students-table th {
+            padding: 11px 10px;
+            text-align: left;
+            background: #f8fafc;
+            color: var(--text-secondary);
+            font-size: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            white-space: nowrap;
+        }
+
+        .students-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eef0f4;
+            font-size: 7px;
+            vertical-align: middle;
+        }
+
+        .students-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .students-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+
+        /* =====================================================
+           STUDENT
+        ====================================================== */
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .student-avatar {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .student-name {
+            display: block;
+            font-weight: 800;
+            font-size: 8px;
+        }
+
+        .student-email {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 6px;
+            font-weight: 800;
+        }
+
+        .status-active {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           ATTENDANCE
+        ====================================================== */
+
+        .attendance-value {
+            font-weight: 800;
+        }
+
+        .attendance-good {
+            color: #15803d;
+        }
+
+        .attendance-medium {
+            color: #b45309;
+        }
+
+        .attendance-low {
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           VIEW BUTTON
+        ====================================================== */
+
+        .view-button {
+            padding: 6px 9px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 6px;
+            font-weight: 800;
+        }
+
+        .view-button:hover {
+            border-color: var(--primary);
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+            padding: 35px 15px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .student-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, .35);
+            z-index: 1000;
+        }
+
+        .student-modal.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            background: white;
+            border-radius: 13px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .15);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eef0f4;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            font-size: 13px;
+        }
+
+        .close-modal {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 7px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .modal-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-avatar {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .modal-profile h4 {
+            font-size: 11px;
+        }
+
+        .modal-profile p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .modal-item {
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .modal-item span {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 6px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .modal-item strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 8px;
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1000px) {
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filters .search-box {
+                grid-column: 1 / -1;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .teacher-page {
+                padding: 18px 14px 30px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .filters .search-box {
+                grid-column: auto;
+            }
+
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+                <h2>EduSphere</h2>
+
+                <span>
+                    Teacher Portal
+                </span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="profile.html" class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                My Profile
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a href="students.html" class="nav-link active">
+
+                <span class="nav-icon">♙</span>
+
+                My Students
+
+            </a>
+
+
+            <a href="attendance.html" class="nav-link">
+
+                <span class="nav-icon">✓</span>
+
+                Attendance
+
+            </a>
+
+
+            <a href="homework.html" class="nav-link">
+
+                <span class="nav-icon">▱</span>
+
+                Homework
+
+            </a>
+
+
+            <a href="results.html" class="nav-link">
+
+                <span class="nav-icon">▥</span>
+
+                Results
+
+            </a>
+
+
+            <a href="timetable.html" class="nav-link">
+
+                <span class="nav-icon">◷</span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a href="library.html" class="nav-link">
+
+                <span class="nav-icon">▤</span>
+
+                My Library
+
+            </a>
+
+
+            <a href="salary.html" class="nav-link">
+
+                <span class="nav-icon">₹</span>
+
+                My Salary
+
+            </a>
+
+
+            <a href="notices.html" class="nav-link">
+
+                <span class="nav-icon">♢</span>
+
+                Notices
+
+            </a>
+
+
+            <a href="settings.html" class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="student-mini-profile">
+
+                <div class="student-avatar" id="sidebarAvatar">
+                    TC
+                </div>
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarTeacherName">
+                        Teacher
+                    </strong>
+
+                    <span>
+                        Teacher
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        My Students
+                    </h1>
+
+                    <span>
+                        View students assigned to you
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-profile">
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        TC
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarTeacherName">
+                            Teacher
+                        </strong>
+
+                        <span id="topbarTeacherSubject">
+                            Teacher
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="teacher-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    Students
+                </h2>
+
+                <p>
+                    View and monitor the students assigned to your classes.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ♙
+                    </div>
+
+                    <span class="summary-label">
+                        Total Students
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="totalStudents"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Active Students
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="activeStudents"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        🏫
+                    </div>
+
+                    <span class="summary-label">
+                        Classes
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="classCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Avg. Attendance
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="averageAttendance"
+                    >
+                        0%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENTS CARD
+            ================================================== -->
+
+            <div class="students-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Assigned Students
+                        </h3>
+
+                        <p>
+                            Student information is read-only.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FILTERS -->
+
+                <div class="filters">
+
+
+                    <input
+                        type="search"
+                        id="studentSearch"
+                        class="search-box"
+                        placeholder="Search by student name, ID or roll number..."
+                    >
+
+
+                    <select
+                        id="classFilter"
+                        class="filter-select"
+                    >
+
+                        <option value="">
+                            All Classes
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="sectionFilter"
+                        class="filter-select"
+                    >
+
+                        <option value="">
+                            All Sections
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table class="students-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Student
+                                </th>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Class
+                                </th>
+
+                                <th>
+                                    Roll No.
+                                </th>
+
+                                <th>
+                                    Attendance
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="studentsTableBody">
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    <div class="empty-state">
+                                        Loading students...
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     STUDENT DETAILS MODAL
+========================================================== -->
+
+<div
+    class="student-modal"
+    id="studentModal"
+>
+
+    <div class="modal-card">
+
+
+        <div class="modal-header">
+
+            <h3>
+                Student Details
+            </h3>
+
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-profile">
+
+
+            <div
+                class="modal-avatar"
+                id="modalAvatar"
+            >
+                ST
+            </div>
+
+
+            <div>
+
+                <h4 id="modalName">
+                    Student
+                </h4>
+
+                <p id="modalClass">
+                    —
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-grid">
+
+
+            <div class="modal-item">
+
+                <span>
+                    Student ID
+                </span>
+
+                <strong id="modalStudentId">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Roll Number
+                </span>
+
+                <strong id="modalRollNumber">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Email
+                </span>
+
+                <strong id="modalEmail">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Phone
+                </span>
+
+                <strong id="modalPhone">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Parent / Guardian
+                </span>
+
+                <strong id="modalGuardian">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Attendance
+                </span>
+
+                <strong id="modalAttendance">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Gender
+                </span>
+
+                <strong id="modalGender">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-item">
+
+                <span>
+                    Status
+                </span>
+
+                <strong id="modalStatus">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   TEACHER → MY STUDENTS
+   ========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+   ========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "TEACHER"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STORAGE
+   ========================================================= */
+
+function readArray(keys) {
+
+    for (
+        const key of keys
+    ) {
+
+        try {
+
+            const data =
+                localStorage.getItem(key);
+
+
+            if (
+                !data
+            ) {
+
+                continue;
+
+            }
+
+
+            const parsed =
+                JSON.parse(data);
+
+
+            if (
+                Array.isArray(parsed)
+            ) {
+
+                return parsed;
+
+            }
+
+        } catch (error) {
+
+            console.warn(
+                `Could not read ${key}`,
+                error
+            );
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+
+/* =========================================================
+   3. TEACHER
+   ========================================================= */
+
+const teachers =
+    readArray([
+        "schoolTeachers",
+        "teachers",
+        "teacherData"
+    ]);
+
+
+function getTeacherId() {
+
+    return (
+        currentUser.teacherId ||
+        currentUser.teacher_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        null
+    );
+
+}
+
+
+function findTeacher() {
+
+    const id =
+        getTeacherId();
+
+
+    if (
+        currentUser.teacher
+    ) {
+
+        return currentUser.teacher;
+
+    }
+
+
+    return (
+        teachers.find(
+            teacher => {
+
+                const teacherId =
+                    teacher.teacherId ||
+                    teacher.teacher_id ||
+                    teacher.id;
+
+
+                return (
+                    String(teacherId) ===
+                    String(id)
+                );
+
+            }
+        ) ||
+        null
+    );
+
+}
+
+
+const teacher =
+    findTeacher();
+
+
+
+/* =========================================================
+   4. TEACHER HEADER
+   ========================================================= */
+
+function getTeacherName() {
+
+    return (
+        teacher?.name ||
+        teacher?.fullName ||
+        `${teacher?.firstName || ""} ${teacher?.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Teacher"
+    );
+
+}
+
+
+function getInitials(name) {
+
+    return String(name)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("") ||
+        "TC";
+
+}
+
+
+function setText(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (
+        element
+    ) {
+
+        element.textContent =
+            value ?? "—";
+
+    }
+
+}
+
+
+const teacherName =
+    getTeacherName();
+
+
+const teacherInitials =
+    getInitials(
+        teacherName
+    );
+
+
+setText(
+    "sidebarTeacherName",
+    teacherName
+);
+
+
+setText(
+    "topbarTeacherName",
+    teacherName
+);
+
+
+setText(
+    "topbarTeacherSubject",
+    teacher?.subject ||
+    teacher?.department ||
+    "Teacher"
+);
+
+
+setText(
+    "sidebarAvatar",
+    teacherInitials
+);
+
+
+setText(
+    "topbarAvatar",
+    teacherInitials
+);
+
+
+
+/* =========================================================
+   5. STUDENT DATA
+   ========================================================= */
+
+const allStudents =
+    readArray([
+        "schoolStudents",
+        "students",
+        "studentData"
+    ]);
+
+
+
+
+/* =========================================================
+   6. CHECK STUDENT ASSIGNMENT
+   ========================================================= */
+
+function belongsToTeacher(
+    student
+) {
+
+    const id =
+        getTeacherId();
+
+
+    /*
+     * Possible teacher ID fields.
+     */
+
+    const studentTeacherId =
+        student.teacherId ??
+        student.teacher_id ??
+        student.classTeacherId ??
+        student.class_teacher_id;
+
+
+    if (
+        studentTeacherId !== undefined &&
+        studentTeacherId !== null &&
+        studentTeacherId !== ""
+    ) {
+
+        return (
+            String(
+                studentTeacherId
+            ) ===
+            String(id)
+        );
+
+    }
+
+
+    /*
+     * Some systems store the teacher
+     * as an object.
+     */
+
+    if (
+        student.teacher
+    ) {
+
+        const assignedId =
+            student.teacher.teacherId ||
+            student.teacher.teacher_id ||
+            student.teacher.id;
+
+
+        if (
+            assignedId
+        ) {
+
+            return (
+                String(assignedId) ===
+                String(id)
+            );
+
+        }
+
+    }
+
+
+    /*
+     * Check assigned teacher IDs.
+     */
+
+    const assignedTeachers =
+        student.assignedTeacherIds ||
+        student.assignedTeachers;
+
+
+    if (
+        Array.isArray(
+            assignedTeachers
+        )
+    ) {
+
+        return assignedTeachers.some(
+            teacherId =>
+                String(
+                    teacherId?.id ??
+                    teacherId?.teacherId ??
+                    teacherId
+                ) ===
+                String(id)
+        );
+
+    }
+
+
+    return false;
+
+}
+
+
+const assignedStudents =
+    allStudents.filter(
+        belongsToTeacher
+    );
+
+
+
+/* =========================================================
+   7. ATTENDANCE
+   ========================================================= */
+
+const attendanceRecords =
+    readArray([
+        "attendance",
+        "attendanceData",
+        "schoolAttendance"
+    ]);
+
+
+function getAttendancePercentage(
+    student
+) {
+
+    const studentId =
+        student.studentId ||
+        student.student_id ||
+        student.id;
+
+
+    const records =
+        attendanceRecords.filter(
+            record => {
+
+                const recordStudentId =
+                    record.studentId ||
+                    record.student_id ||
+                    record.student?.id;
+
+
+                return (
+                    String(
+                        recordStudentId
+                    ) ===
+                    String(
+                        studentId
+                    )
+                );
+
+            }
+        );
+
+
+    if (
+        !records.length
+    ) {
+
+        /*
+         * If the student record already
+         * contains attendance percentage,
+         * use it.
+         */
+
+        const existing =
+            student.attendancePercentage ??
+            student.attendance ??
+            student.attendancePercent;
+
+
+        if (
+            existing !== undefined &&
+            existing !== null &&
+            existing !== ""
+        ) {
+
+            return Number(
+                existing
+            );
+
+        }
+
+
+        return null;
+
+    }
+
+
+    let present =
+        0;
+
+
+    records.forEach(
+        record => {
+
+            const status =
+                String(
+                    record.status ||
+                    record.attendanceStatus ||
+                    ""
+                )
+                    .toLowerCase();
+
+
+            if (
+                status === "present" ||
+                status === "p" ||
+                status === "late" ||
+                status === "l"
+            ) {
+
+                present++;
+
+            }
+
+        }
+    );
+
+
+    return (
+        present /
+        records.length *
+        100
+    );
+
+}
+
+
+
+/* =========================================================
+   8. NORMALIZE STUDENT
+   ========================================================= */
+
+function normalizeStudent(
+    student
+) {
+
+    const firstName =
+        student.firstName ||
+        "";
+
+
+    const lastName =
+        student.lastName ||
+        "";
+
+
+    const name =
+        student.name ||
+        student.fullName ||
+        `${firstName} ${lastName}`.trim() ||
+        "Student";
+
+
+    const id =
+        student.studentId ||
+        student.student_id ||
+        student.id ||
+        "—";
+
+
+    const className =
+        student.className ||
+        student.class ||
+        student.standard ||
+        student.grade ||
+        "—";
+
+
+    const section =
+        student.section ||
+        "";
+
+
+    const rollNumber =
+        student.rollNumber ||
+        student.roll_no ||
+        student.roll ||
+        "—";
+
+
+    const email =
+        student.email ||
+        "—";
+
+
+    const phone =
+        student.phone ||
+        student.mobile ||
+        student.contact ||
+        "—";
+
+
+    const guardian =
+        student.parentName ||
+        student.guardianName ||
+        student.fatherName ||
+        student.motherName ||
+        "—";
+
+
+    const gender =
+        student.gender ||
+        "—";
+
+
+    const status =
+        student.status ||
+        "Active";
+
+
+    return {
+
+        original: student,
+
+        name,
+
+        id,
+
+        className,
+
+        section,
+
+        rollNumber,
+
+        email,
+
+        phone,
+
+        guardian,
+
+        gender,
+
+        status,
+
+        attendance:
+            getAttendancePercentage(
+                student
+            )
+
+    };
+
+}
+
+
+const normalizedStudents =
+    assignedStudents.map(
+        normalizeStudent
+    );
+
+
+
+/* =========================================================
+   9. SUMMARY
+   ========================================================= */
+
+function loadSummary() {
+
+    const total =
+        normalizedStudents.length;
+
+
+    const active =
+        normalizedStudents.filter(
+            student =>
+                String(
+                    student.status
+                ).toLowerCase() ===
+                "active"
+        ).length;
+
+
+    const classes =
+        new Set(
+            normalizedStudents.map(
+                student =>
+                    `${student.className}-${student.section}`
+            )
+        );
+
+
+    const attendanceValues =
+        normalizedStudents
+            .map(
+                student =>
+                    student.attendance
+            )
+            .filter(
+                value =>
+                    typeof value ===
+                    "number" &&
+                    !Number.isNaN(value)
+            );
+
+
+    const average =
+        attendanceValues.length
+            ? attendanceValues.reduce(
+                (
+                    total,
+                    value
+                ) =>
+                    total + value,
+                0
+            ) /
+            attendanceValues.length
+            : 0;
+
+
+    setText(
+        "totalStudents",
+        total
+    );
+
+
+    setText(
+        "activeStudents",
+        active
+    );
+
+
+    setText(
+        "classCount",
+        classes.size
+    );
+
+
+    setText(
+        "averageAttendance",
+        `${average.toFixed(1)}%`
+    );
+
+}
+
+
+loadSummary();
+
+
+
+/* =========================================================
+   10. FILTER OPTIONS
+   ========================================================= */
+
+function loadFilters() {
+
+    const classFilter =
+        document.getElementById(
+            "classFilter"
+        );
+
+
+    const sectionFilter =
+        document.getElementById(
+            "sectionFilter"
+        );
+
+
+    const classes =
+        [
+            ...new Set(
+                normalizedStudents.map(
+                    student =>
+                        student.className
+                )
+            )
+        ]
+        .filter(Boolean)
+        .sort();
+
+
+    const sections =
+        [
+            ...new Set(
+                normalizedStudents.map(
+                    student =>
+                        student.section
+                )
+            )
+        ]
+        .filter(Boolean)
+        .sort();
+
+
+    classes.forEach(
+        className => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                className;
+
+
+            option.textContent =
+                `Class ${className}`;
+
+
+            classFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    sections.forEach(
+        section => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                section;
+
+
+            option.textContent =
+                `Section ${section}`;
+
+
+            sectionFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+loadFilters();
+
+
+
+/* =========================================================
+   11. RENDER TABLE
+   ========================================================= */
+
+const tableBody =
+    document.getElementById(
+        "studentsTableBody"
+    );
+
+
+function escapeHtml(value) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+function attendanceClass(
+    percentage
+) {
+
+    if (
+        percentage === null
+    ) {
+
+        return "";
+
+    }
+
+
+    if (
+        percentage >= 75
+    ) {
+
+        return "attendance-good";
+
+    }
+
+
+    if (
+        percentage >= 60
+    ) {
+
+        return "attendance-medium";
+
+    }
+
+
+    return "attendance-low";
+
+}
+
+
+function renderStudents(
+    students
+) {
+
+    tableBody.innerHTML =
+        "";
+
+
+    if (
+        !students.length
+    ) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="7">
+
+                    <div class="empty-state">
+
+                        No students found
+                        matching your filters.
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    students.forEach(
+        (
+            student,
+            index
+        ) => {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            const avatar =
+                getInitials(
+                    student.name
+                );
+
+
+            const classText =
+                student.section
+                    ? `Class ${student.className}-${student.section}`
+                    : `Class ${student.className}`;
+
+
+            const attendance =
+                student.attendance === null
+                    ? "N/A"
+                    : `${student.attendance.toFixed(1)}%`;
+
+
+            const status =
+                String(
+                    student.status
+                ).toLowerCase();
+
+
+            const statusClass =
+                status === "active"
+                    ? "status-active"
+                    : "status-inactive";
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <div class="student-info">
+
+                        <div class="student-avatar">
+
+                            ${escapeHtml(
+                                avatar
+                            )}
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="student-name">
+
+                                ${escapeHtml(
+                                    student.name
+                                )}
+
+                            </span>
+
+
+                            <span class="student-email">
+
+                                ${escapeHtml(
+                                    student.email
+                                )}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        student.id
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        classText
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHtml(
+                        student.rollNumber
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="attendance-value
+                        ${attendanceClass(
+                            student.attendance
+                        )}"
+                    >
+
+                        ${escapeHtml(
+                            attendance
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="status-badge
+                        ${statusClass}"
+                    >
+
+                        ${escapeHtml(
+                            student.status
+                        )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <button
+                        type="button"
+                        class="view-button"
+                        data-index="${index}"
+                    >
+
+                        View
+
+                    </button>
+
+                </td>
+
+            `;
+
+
+            tableBody.appendChild(
+                row
+            );
+
+        }
+    );
+
+
+    document
+        .querySelectorAll(
+            ".view-button"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const index =
+                            Number(
+                                button.dataset.index
+                            );
+
+
+                        openStudentModal(
+                            students[index]
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+}
+
+
+renderStudents(
+    normalizedStudents
+);
+
+
+
+/* =========================================================
+   12. SEARCH / FILTER
+   ========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "studentSearch"
+    );
+
+
+const classFilter =
+    document.getElementById(
+        "classFilter"
+    );
+
+
+const sectionFilter =
+    document.getElementById(
+        "sectionFilter"
+    );
+
+
+function applyFilters() {
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    const selectedClass =
+        classFilter.value
+            .toLowerCase();
+
+
+    const selectedSection =
+        sectionFilter.value
+            .toLowerCase();
+
+
+    const filtered =
+        normalizedStudents.filter(
+            student => {
+
+                const matchesSearch =
+                    !search ||
+                    String(
+                        student.name
+                    )
+                        .toLowerCase()
+                        .includes(search) ||
+                    String(
+                        student.id
+                    )
+                        .toLowerCase()
+                        .includes(search) ||
+                    String(
+                        student.rollNumber
+                    )
+                        .toLowerCase()
+                        .includes(search);
+
+
+                const matchesClass =
+                    !selectedClass ||
+                    String(
+                        student.className
+                    )
+                        .toLowerCase() ===
+                    selectedClass;
+
+
+                const matchesSection =
+                    !selectedSection ||
+                    String(
+                        student.section
+                    )
+                        .toLowerCase() ===
+                    selectedSection;
+
+
+                return (
+                    matchesSearch &&
+                    matchesClass &&
+                    matchesSection
+                );
+
+            }
+        );
+
+
+    renderStudents(
+        filtered
+    );
+
+}
+
+
+searchInput.addEventListener(
+    "input",
+    applyFilters
+);
+
+
+classFilter.addEventListener(
+    "change",
+    applyFilters
+);
+
+
+sectionFilter.addEventListener(
+    "change",
+    applyFilters
+);
+
+
+
+/* =========================================================
+   13. STUDENT MODAL
+   ========================================================= */
+
+const modal =
+    document.getElementById(
+        "studentModal"
+    );
+
+
+function openStudentModal(
+    student
+) {
+
+    setText(
+        "modalAvatar",
+        getInitials(
+            student.name
+        )
+    );
+
+
+    setText(
+        "modalName",
+        student.name
+    );
+
+
+    setText(
+        "modalClass",
+        student.section
+            ? `Class ${student.className}-${student.section}`
+            : `Class ${student.className}`
+    );
+
+
+    setText(
+        "modalStudentId",
+        student.id
+    );
+
+
+    setText(
+        "modalRollNumber",
+        student.rollNumber
+    );
+
+
+    setText(
+        "modalEmail",
+        student.email
+    );
+
+
+    setText(
+        "modalPhone",
+        student.phone
+    );
+
+
+    setText(
+        "modalGuardian",
+        student.guardian
+    );
+
+
+    setText(
+        "modalAttendance",
+        student.attendance === null
+            ? "No records"
+            : `${student.attendance.toFixed(1)}%`
+    );
+
+
+    setText(
+        "modalGender",
+        student.gender
+    );
+
+
+    setText(
+        "modalStatus",
+        student.status
+    );
+
+
+    modal.classList.add(
+        "show"
+    );
+
+}
+
+
+function closeStudentModal() {
+
+    modal.classList.remove(
+        "show"
+    );
+
+}
+
+
+document
+    .getElementById(
+        "closeModal"
+    )
+    .addEventListener(
+        "click",
+        closeStudentModal
+    );
+
+
+modal.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target ===
+            modal
+        ) {
+
+            closeStudentModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeStudentModal();
+
+        }
+
+    }
+);
+
+
+
+/* =========================================================
+   14. LOGOUT
+   ========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   15. MOBILE MENU
+   ========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

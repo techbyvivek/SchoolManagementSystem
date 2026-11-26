@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduSphere | Teacher Dashboard</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+    <style>
+
+        /* =====================================================
+           TEACHER DASHBOARD
+        ====================================================== */
+
+        .teacher-page {
+            padding: 28px 30px 45px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           WELCOME CARD
+        ====================================================== */
+
+        .welcome-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .welcome-content h2 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .welcome-content p {
+            margin-top: 6px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+        .welcome-avatar {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ====================================================== */
+
+        .dashboard-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .summary-card {
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .summary-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 11px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .summary-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 7px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .summary-number {
+            display: block;
+            margin-top: 8px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .summary-description {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           GRID
+        ====================================================== */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 16px;
+        }
+
+        .dashboard-card {
+            padding: 19px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .view-link {
+            color: var(--primary);
+            font-size: 7px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           NOTICE
+        ====================================================== */
+
+        .notice-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .notice-row:last-child {
+            border-bottom: 0;
+        }
+
+        .notice-icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 11px;
+        }
+
+        .notice-row div:nth-child(2) {
+            min-width: 0;
+        }
+
+        .notice-row strong {
+            display: block;
+            overflow: hidden;
+            color: var(--text);
+            font-size: 8px;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .notice-row span {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+
+        /* =====================================================
+           CLASS LIST
+        ====================================================== */
+
+        .class-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .class-row:last-child {
+            border-bottom: 0;
+        }
+
+        .class-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .class-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .class-info strong {
+            display: block;
+            font-size: 8px;
+        }
+
+        .class-info span {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+        .class-time {
+            color: var(--text-secondary);
+            font-size: 6px;
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           QUICK ACTIONS
+        ====================================================== */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #eef0f4;
+            border-radius: 9px;
+            color: var(--text);
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .quick-action:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .quick-action-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 11px;
+        }
+
+        .quick-action strong {
+            display: block;
+            font-size: 8px;
+        }
+
+        .quick-action span {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+
+        /* =====================================================
+           ATTENDANCE
+        ====================================================== */
+
+        .attendance-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .attendance-circle {
+            width: 92px;
+            height: 92px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background:
+                conic-gradient(
+                    var(--primary) var(--attendance-angle),
+                    #edf1f5 0deg
+                );
+            position: relative;
+        }
+
+        .attendance-circle::before {
+            content: "";
+            position: absolute;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .attendance-circle span {
+            position: relative;
+            z-index: 1;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .attendance-details strong {
+            display: block;
+            font-size: 9px;
+        }
+
+        .attendance-details span {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           LIBRARY
+        ====================================================== */
+
+        .library-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #f8fafc;
+        }
+
+        .library-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .library-status strong {
+            display: block;
+            font-size: 9px;
+        }
+
+        .library-status span {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           SALARY
+        ====================================================== */
+
+        .salary-box {
+            padding: 14px;
+            border-radius: 9px;
+            background: #f8fafc;
+        }
+
+        .salary-label {
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .salary-amount {
+            margin-top: 5px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .salary-status {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+            padding: 25px 10px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1000px) {
+
+            .dashboard-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .teacher-page {
+                padding: 18px 14px 30px;
+            }
+
+            .dashboard-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+            .attendance-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Teacher Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Students
+
+            </a>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                My Library
+
+            </a>
+
+
+            <a
+                href="salary.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                My Salary
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    TC
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarTeacherName">
+                        Teacher
+                    </strong>
+
+                    <span>
+                        Teacher
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Teacher Dashboard
+                    </h1>
+
+                    <span>
+                        Manage your classes and academic activities
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        TC
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarTeacherName">
+                            Teacher
+                        </strong>
+
+                        <span id="topbarTeacherSubject">
+                            Teacher
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="teacher-page">
+
+
+            <!-- =================================================
+                 WELCOME
+            ================================================== -->
+
+            <div class="welcome-card">
+
+
+                <div class="welcome-content">
+
+                    <h2 id="welcomeTitle">
+                        Welcome back, Teacher 👋
+                    </h2>
+
+                    <p>
+                        Here is your teaching overview for today.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="welcome-avatar"
+                    id="welcomeAvatar"
+                >
+                    TC
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="dashboard-summary">
+
+
+                <!-- Students -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ♙
+                    </div>
+
+                    <span class="summary-label">
+                        My Students
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="studentCount"
+                    >
+                        0
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="studentDescription"
+                    >
+                        Assigned students
+                    </span>
+
+                </div>
+
+
+
+                <!-- Attendance -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        Today's Attendance
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="attendancePercentage"
+                    >
+                        0%
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="attendanceDescription"
+                    >
+                        No attendance records
+                    </span>
+
+                </div>
+
+
+
+                <!-- Homework -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ▱
+                    </div>
+
+                    <span class="summary-label">
+                        Homework
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="homeworkCount"
+                    >
+                        0
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="homeworkDescription"
+                    >
+                        Active assignments
+                    </span>
+
+                </div>
+
+
+
+                <!-- Classes -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        ◷
+                    </div>
+
+                    <span class="summary-label">
+                        Classes Today
+                    </span>
+
+                    <strong
+                        class="summary-number"
+                        id="classCount"
+                    >
+                        0
+                    </strong>
+
+                    <span
+                        class="summary-description"
+                        id="classDescription"
+                    >
+                        Scheduled classes
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DASHBOARD GRID
+            ================================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- =================================================
+                     LEFT
+                ================================================== -->
+
+                <div>
+
+
+                    <!-- Today's Classes -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Today's Classes
+                                </h3>
+
+                                <p id="todayDate">
+                                    Your scheduled classes
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="timetable.html"
+                                class="view-link"
+                            >
+                                Full Timetable
+                            </a>
+
+                        </div>
+
+
+                        <div id="todayClasses">
+
+                            <div class="empty-state">
+                                No classes scheduled for today.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Recent Notices -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Recent Notices
+                                </h3>
+
+                                <p>
+                                    Latest school announcements
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="notices.html"
+                                class="view-link"
+                            >
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div id="recentNotices">
+
+                            <div class="empty-state">
+                                No notices available.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Quick Actions -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Quick Actions
+                                </h3>
+
+                                <p>
+                                    Frequently used teacher tools
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+
+                            <a
+                                href="attendance.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    ✓
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Mark Attendance
+                                    </strong>
+
+                                    <span>
+                                        Record today's attendance
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="homework.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    ▱
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Add Homework
+                                    </strong>
+
+                                    <span>
+                                        Create an assignment
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="results.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    ▥
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Enter Results
+                                    </strong>
+
+                                    <span>
+                                        Update student marks
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="students.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    ♙
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        My Students
+                                    </strong>
+
+                                    <span>
+                                        View assigned students
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RIGHT
+                ================================================== -->
+
+                <div>
+
+
+                    <!-- Attendance -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Attendance Overview
+                                </h3>
+
+                                <p>
+                                    Today's class attendance
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="attendance.html"
+                                class="view-link"
+                            >
+                                Details
+                            </a>
+
+                        </div>
+
+
+                        <div class="attendance-box">
+
+
+                            <div
+                                class="attendance-circle"
+                                id="attendanceCircle"
+                                style="--attendance-angle:0deg;"
+                            >
+
+                                <span
+                                    id="attendanceCircleValue"
+                                >
+                                    0%
+                                </span>
+
+                            </div>
+
+
+                            <div class="attendance-details">
+
+                                <strong
+                                    id="attendanceSummaryTitle"
+                                >
+                                    No records
+                                </strong>
+
+                                <span
+                                    id="attendanceSummaryText"
+                                >
+                                    Today's attendance will appear here.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Library -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    My Library
+                                </h3>
+
+                                <p>
+                                    Your borrowed books
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="library.html"
+                                class="view-link"
+                            >
+                                View Library
+                            </a>
+
+                        </div>
+
+
+                        <div class="library-status">
+
+
+                            <div class="library-icon">
+                                ▤
+                            </div>
+
+
+                            <div>
+
+                                <strong
+                                    id="libraryStatus"
+                                >
+                                    No Books Issued
+                                </strong>
+
+                                <span
+                                    id="libraryDescription"
+                                >
+                                    You currently have no active books.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Salary -->
+
+                    <div
+                        class="dashboard-card"
+                        style="margin-top:16px;"
+                    >
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    My Salary
+                                </h3>
+
+                                <p>
+                                    Current salary status
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="salary.html"
+                                class="view-link"
+                            >
+                                View Salary
+                            </a>
+
+                        </div>
+
+
+                        <div class="salary-box">
+
+
+                            <div class="salary-label">
+                                Net Salary
+                            </div>
+
+
+                            <div
+                                class="salary-amount"
+                                id="salaryAmount"
+                            >
+                                ₹0
+                            </div>
+
+
+                            <div
+                                class="salary-status"
+                                id="salaryStatus"
+                            >
+                                No salary record available
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE TEACHER DASHBOARD
+   ========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+   ========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "TEACHER"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STORAGE
+   ========================================================= */
+
+function readStorage(
+    key,
+    fallback = null
+) {
+
+    try {
+
+        const value =
+            localStorage.getItem(
+                key
+            );
+
+
+        if (
+            value === null
+        ) {
+
+            return fallback;
+
+        }
+
+
+        return JSON.parse(
+            value
+        );
+
+    } catch (error) {
+
+        return fallback;
+
+    }
+
+}
+
+
+function getArray(
+    keys
+) {
+
+    for (
+        const key of keys
+    ) {
+
+        const data =
+            readStorage(
+                key,
+                null
+            );
+
+
+        if (
+            Array.isArray(data)
+        ) {
+
+            return data;
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+function setText(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (
+        element
+    ) {
+
+        element.textContent =
+            value ?? "—";
+
+    }
+
+}
+
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+
+/* =========================================================
+   3. FIND TEACHER
+   ========================================================= */
+
+function findTeacher() {
+
+    const teachers =
+        getArray([
+            "schoolTeachers",
+            "teachers",
+            "teacherData"
+        ]);
+
+
+    if (
+        currentUser.teacher
+    ) {
+
+        return currentUser.teacher;
+
+    }
+
+
+    const userTeacherId =
+        currentUser.teacherId ||
+        currentUser.teacher_id ||
+        currentUser.id ||
+        currentUser.userId;
+
+
+    if (
+        userTeacherId &&
+        teachers.length
+    ) {
+
+        const found =
+            teachers.find(
+                teacher => {
+
+                    const id =
+                        teacher.teacherId ||
+                        teacher.teacher_id ||
+                        teacher.id;
+
+
+                    return (
+                        String(id) ===
+                        String(userTeacherId)
+                    );
+
+                }
+            );
+
+
+        if (
+            found
+        ) {
+
+            return found;
+
+        }
+
+    }
+
+
+    if (
+        currentUser.email &&
+        teachers.length
+    ) {
+
+        const found =
+            teachers.find(
+                teacher => {
+
+                    return (
+                        String(
+                            teacher.email ||
+                            ""
+                        ).toLowerCase()
+                        ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (
+            found
+        ) {
+
+            return found;
+
+        }
+
+    }
+
+
+    return null;
+
+}
+
+
+const teacher =
+    findTeacher();
+
+
+
+/* =========================================================
+   4. TEACHER INFORMATION
+   ========================================================= */
+
+function teacherName() {
+
+    return (
+        teacher?.name ||
+        teacher?.fullName ||
+        `${teacher?.firstName || ""} ${teacher?.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Teacher"
+    );
+
+}
+
+
+function teacherId() {
+
+    return (
+        teacher?.teacherId ||
+        teacher?.teacher_id ||
+        teacher?.id ||
+        currentUser.teacherId ||
+        currentUser.teacher_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        null
+    );
+
+}
+
+
+function teacherSubject() {
+
+    return (
+        teacher?.subject ||
+        teacher?.subjectName ||
+        teacher?.department ||
+        "Teacher"
+    );
+
+}
+
+
+function initials(
+    name
+) {
+
+    return String(
+        name
+    )
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word.charAt(0)
+                    .toUpperCase()
+        )
+        .join("") ||
+        "TC";
+
+}
+
+
+
+/* =========================================================
+   5. HEADER
+   ========================================================= */
+
+function loadTeacherHeader() {
+
+    const name =
+        teacherName();
+
+
+    const avatar =
+        initials(name);
+
+
+    setText(
+        "sidebarTeacherName",
+        name
+    );
+
+
+    setText(
+        "topbarTeacherName",
+        name
+    );
+
+
+    setText(
+        "topbarTeacherSubject",
+        teacherSubject()
+    );
+
+
+    setText(
+        "welcomeTitle",
+        `Welcome back, ${name} 👋`
+    );
+
+
+    setText(
+        "sidebarAvatar",
+        avatar
+    );
+
+
+    setText(
+        "topbarAvatar",
+        avatar
+    );
+
+
+    setText(
+        "welcomeAvatar",
+        avatar
+    );
+
+}
+
+
+
+/* =========================================================
+   6. TEACHER MATCHING
+   ========================================================= */
+
+function belongsToTeacher(
+    record
+) {
+
+    const id =
+        teacherId();
+
+
+    const recordTeacherId =
+        record.teacherId ??
+        record.teacher_id ??
+        record.teacher?.teacherId ??
+        record.teacher?.id ??
+        record.userId ??
+        record.user_id;
+
+
+    if (
+        recordTeacherId !== undefined &&
+        recordTeacherId !== null &&
+        recordTeacherId !== ""
+    ) {
+
+        if (
+            !id
+        ) {
+
+            return false;
+
+        }
+
+
+        return (
+            String(recordTeacherId) ===
+            String(id)
+        );
+
+    }
+
+
+    const recordEmail =
+        String(
+            record.teacherEmail ||
+            record.email ||
+            record.teacher?.email ||
+            ""
+        )
+            .toLowerCase();
+
+
+    const email =
+        String(
+            teacher?.email ||
+            currentUser.email ||
+            ""
+        )
+            .toLowerCase();
+
+
+    if (
+        recordEmail &&
+        email
+    ) {
+
+        return (
+            recordEmail ===
+            email
+        );
+
+    }
+
+
+    return false;
+
+}
+
+
+
+/* =========================================================
+   7. STUDENTS
+   ========================================================= */
+
+function loadStudents() {
+
+    const students =
+        getArray([
+            "schoolStudents",
+            "students",
+            "studentData"
+        ]);
+
+
+    const myStudents =
+        students.filter(
+            student => {
+
+                const assignedTeacherId =
+                    student.teacherId ??
+                    student.teacher_id ??
+                    student.classTeacherId;
+
+
+                if (
+                    assignedTeacherId !== undefined &&
+                    assignedTeacherId !== null &&
+                    assignedTeacherId !== ""
+                ) {
+
+                    return (
+                        String(
+                            assignedTeacherId
+                        ) ===
+                        String(
+                            teacherId()
+                        )
+                    );
+
+                }
+
+
+                /*
+                 * Check teacher ID inside
+                 * assigned teacher object.
+                 */
+
+                if (
+                    student.teacher
+                ) {
+
+                    const id =
+                        student.teacher.id ||
+                        student.teacher.teacherId;
+
+
+                    return (
+                        String(id) ===
+                        String(teacherId())
+                    );
+
+                }
+
+
+                return false;
+
+            }
+        );
+
+
+    setText(
+        "studentCount",
+        myStudents.length
+    );
+
+
+    setText(
+        "studentDescription",
+        myStudents.length === 1
+            ? "1 assigned student"
+            : `${myStudents.length} assigned students`
+    );
+
+}
+
+
+
+/* =========================================================
+   8. TODAY ATTENDANCE
+   ========================================================= */
+
+function loadAttendance() {
+
+    const records =
+        getArray([
+            "attendance",
+            "attendanceData",
+            "schoolAttendance"
+        ]);
+
+
+    const today =
+        new Date();
+
+
+    const todayString =
+        today.toISOString()
+            .split("T")[0];
+
+
+    const mine =
+        records.filter(
+            belongsToTeacher
+        );
+
+
+    const todayRecords =
+        mine.filter(
+            record => {
+
+                const date =
+                    String(
+                        record.date ||
+                        record.attendanceDate ||
+                        ""
+                    );
+
+
+                return (
+                    date ===
+                    todayString
+                );
+
+            }
+        );
+
+
+    let present =
+        0;
+
+
+    let absent =
+        0;
+
+
+    let late =
+        0;
+
+
+    todayRecords.forEach(
+        record => {
+
+            const status =
+                String(
+                    record.status ||
+                    record.attendanceStatus ||
+                    ""
+                )
+                    .toLowerCase();
+
+
+            if (
+                status === "present" ||
+                status === "p"
+            ) {
+
+                present++;
+
+            }
+            else if (
+                status === "absent" ||
+                status === "a"
+            ) {
+
+                absent++;
+
+            }
+            else if (
+                status === "late" ||
+                status === "l"
+            ) {
+
+                late++;
+
+            }
+
+        }
+    );
+
+
+    const total =
+        present +
+        absent +
+        late;
+
+
+    const percentage =
+        total > 0
+            ? (
+                (present + late) /
+                total *
+                100
+            ).toFixed(1)
+            : "0";
+
+
+    setText(
+        "attendancePercentage",
+        `${percentage}%`
+    );
+
+
+    setText(
+        "attendanceCircleValue",
+        `${percentage}%`
+    );
+
+
+    const circle =
+        document.getElementById(
+            "attendanceCircle"
+        );
+
+
+    if (
+        circle
+    ) {
+
+        circle.style.setProperty(
+            "--attendance-angle",
+            `${Number(percentage) * 3.6}deg`
+        );
+
+    }
+
+
+    if (
+        !total
+    ) {
+
+        setText(
+            "attendanceDescription",
+            "No records today"
+        );
+
+
+        setText(
+            "attendanceSummaryTitle",
+            "No records today"
+        );
+
+
+        setText(
+            "attendanceSummaryText",
+            "Today's attendance will appear here."
+        );
+
+
+        return;
+
+    }
+
+
+    setText(
+        "attendanceDescription",
+        `${present} present • ${absent} absent`
+    );
+
+
+    setText(
+        "attendanceSummaryTitle",
+        `${percentage}% attended`
+    );
+
+
+    setText(
+        "attendanceSummaryText",
+        `${present} present • ${absent} absent • ${late} late`
+    );
+
+}
+
+
+
+/* =========================================================
+   9. HOMEWORK
+   ========================================================= */
+
+function loadHomework() {
+
+    const homework =
+        getArray([
+            "homework",
+            "homeworks",
+            "homeworkData",
+            "schoolHomework"
+        ]);
+
+
+    const mine =
+        homework.filter(
+            belongsToTeacher
+        );
+
+
+    const active =
+        mine.filter(
+            item => {
+
+                const status =
+                    String(
+                        item.status ||
+                        ""
+                    )
+                        .toLowerCase();
+
+
+                return ![
+                    "completed",
+                    "closed",
+                    "cancelled"
+                ].includes(
+                    status
+                );
+
+            }
+        );
+
+
+    setText(
+        "homeworkCount",
+        active.length
+    );
+
+
+    setText(
+        "homeworkDescription",
+        active.length === 1
+            ? "1 active assignment"
+            : `${active.length} active assignments`
+    );
+
+}
+
+
+
+/* =========================================================
+   10. TIMETABLE / TODAY'S CLASSES
+   ========================================================= */
+
+function loadClasses() {
+
+    const timetable =
+        getArray([
+            "timetable",
+            "timeTable",
+            "timetableData",
+            "schoolTimetable"
+        ]);
+
+
+    const list =
+        document.getElementById(
+            "todayClasses"
+        );
+
+
+    if (
+        !list
+    ) {
+
+        return;
+
+    }
+
+
+    const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+
+    const today =
+        days[
+            new Date().getDay()
+        ];
+
+
+    setText(
+        "todayDate",
+        new Date().toLocaleDateString(
+            "en-IN",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "short"
+            }
+        )
+    );
+
+
+    const classes =
+        timetable.filter(
+            item => {
+
+                const itemDay =
+                    String(
+                        item.day ||
+                        item.dayName ||
+                        ""
+                    );
+
+
+                const itemTeacherId =
+                    item.teacherId ??
+                    item.teacher_id ??
+                    item.teacher?.id ??
+                    item.teacher?.teacherId;
+
+
+                return (
+                    itemDay.toLowerCase() ===
+                    today.toLowerCase()
+                    &&
+                    itemTeacherId !==
+                    undefined
+                    &&
+                    String(
+                        itemTeacherId
+                    ) ===
+                    String(
+                        teacherId()
+                    )
+                );
+
+            }
+        );
+
+
+    setText(
+        "classCount",
+        classes.length
+    );
+
+
+    setText(
+        "classDescription",
+        classes.length === 1
+            ? "1 scheduled class"
+            : `${classes.length} scheduled classes`
+    );
+
+
+    list.innerHTML = "";
+
+
+    if (
+        !classes.length
+    ) {
+
+        list.innerHTML = `
+            <div class="empty-state">
+                No classes scheduled for today.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    classes
+        .slice(
+            0,
+            6
+        )
+        .forEach(
+            item => {
+
+                const subject =
+                    item.subject ||
+                    item.subjectName ||
+                    "Subject";
+
+
+                const className =
+                    item.className ||
+                    item.class ||
+                    item.standard ||
+                    "Class";
+
+
+                const section =
+                    item.section ||
+                    "";
+
+
+                const time =
+                    item.time ||
+                    item.startTime ||
+                    "-";
+
+
+                const room =
+                    item.room ||
+                    item.roomNo ||
+                    item.classroom ||
+                    "-";
+
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "class-row";
+
+
+                row.innerHTML = `
+
+                    <div class="class-icon">
+
+                        ${escapeHtml(
+                            String(className)
+                                .charAt(0)
+                                .toUpperCase()
+                        )}
+
+                    </div>
+
+
+                    <div class="class-info">
+
+                        <strong>
+                            ${escapeHtml(subject)}
+                        </strong>
+
+                        <span>
+                            ${escapeHtml(
+                                `Class ${className}${section ? "-" + section : ""} • Room ${room}`
+                            )}
+                        </span>
+
+                    </div>
+
+
+                    <span class="class-time">
+
+                        ${escapeHtml(
+                            String(time)
+                        )}
+
+                    </span>
+
+                `;
+
+
+                list.appendChild(
+                    row
+                );
+
+            }
+        );
+
+}
+
+
+
+/* =========================================================
+   11. NOTICES
+   ========================================================= */
+
+function loadNotices() {
+
+    const notices =
+        getArray([
+            "notices",
+            "noticeData",
+            "schoolNotices"
+        ]);
+
+
+    const list =
+        document.getElementById(
+            "recentNotices"
+        );
+
+
+    if (
+        !list
+    ) {
+
+        return;
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    const recent =
+        notices
+            .slice()
+            .sort(
+                (a, b) => {
+
+                    const dateA =
+                        new Date(
+                            a.createdAt ||
+                            a.createdDate ||
+                            a.date ||
+                            0
+                        );
+
+
+                    const dateB =
+                        new Date(
+                            b.createdAt ||
+                            b.createdDate ||
+                            b.date ||
+                            0
+                        );
+
+
+                    return (
+                        dateB -
+                        dateA
+                    );
+
+                }
+            )
+            .slice(
+                0,
+                4
+            );
+
+
+    if (
+        !recent.length
+    ) {
+
+        list.innerHTML = `
+            <div class="empty-state">
+                No notices available.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    recent.forEach(
+        notice => {
+
+            const title =
+                notice.title ||
+                notice.noticeTitle ||
+                notice.subject ||
+                notice.heading ||
+                "School Notice";
+
+
+            const date =
+                notice.date ||
+                notice.noticeDate ||
+                notice.publishedDate ||
+                notice.createdAt ||
+                "";
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "notice-row";
+
+
+            row.innerHTML = `
+
+                <div class="notice-icon">
+                    ♢
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        ${escapeHtml(title)}
+                    </strong>
+
+                    <span>
+                        ${escapeHtml(
+                            String(date)
+                        )}
+                    </span>
+
+                </div>
+
+            `;
+
+
+            list.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   12. LIBRARY
+   ========================================================= */
+
+function loadLibrary() {
+
+    const records =
+        getArray([
+            "schoolLibraryRecords",
+            "libraryRecords",
+            "libraryData",
+            "bookIssues",
+            "libraryTransactions"
+        ]);
+
+
+    const mine =
+        records.filter(
+            belongsToTeacher
+        );
+
+
+    const active =
+        mine.filter(
+            record => {
+
+                const status =
+                    String(
+                        record.status ||
+                        record.transactionStatus ||
+                        ""
+                    )
+                        .toLowerCase();
+
+
+                return (
+                    status !== "returned" &&
+                    status !== "return"
+                );
+
+            }
+        );
+
+
+    const count =
+        active.length;
+
+
+    setText(
+        "libraryStatus",
+        count > 0
+            ? `${count} Book${
+                count === 1
+                    ? ""
+                    : "s"
+            } Issued`
+            : "No Books Issued"
+    );
+
+
+    setText(
+        "libraryDescription",
+        count > 0
+            ? "Currently issued to you."
+            : "You currently have no active books."
+    );
+
+}
+
+
+
+/* =========================================================
+   13. SALARY
+   ========================================================= */
+
+function loadSalary() {
+
+    const salaries =
+        getArray([
+            "teacherSalaries",
+            "salaryData",
+            "schoolSalaries",
+            "payroll"
+        ]);
+
+
+    /*
+     * IMPORTANT:
+     *
+     * Teacher can ONLY see salary records
+     * belonging to their own teacher ID.
+     */
+
+    const mine =
+        salaries.filter(
+            belongsToTeacher
+        );
+
+
+    if (
+        !mine.length
+    ) {
+
+        setText(
+            "salaryAmount",
+            "₹0"
+        );
+
+
+        setText(
+            "salaryStatus",
+            "No salary record available"
+        );
+
+
+        return;
+
+    }
+
+
+    /*
+     * Get latest salary record.
+     */
+
+    const latest =
+        mine
+            .slice()
+            .sort(
+                (a, b) => {
+
+                    const dateA =
+                        new Date(
+                            a.month ||
+                            a.salaryMonth ||
+                            a.date ||
+                            0
+                        );
+
+
+                    const dateB =
+                        new Date(
+                            b.month ||
+                            b.salaryMonth ||
+                            b.date ||
+                            0
+                        );
+
+
+                    return (
+                        dateB -
+                        dateA
+                    );
+
+                }
+            )[0];
+
+
+    const netSalary =
+        Number(
+            latest.netSalary ??
+            latest.netAmount ??
+            latest.salary ??
+            latest.amount ??
+            0
+        );
+
+
+    const status =
+        latest.status ||
+        latest.paymentStatus ||
+        "Not specified";
+
+
+    setText(
+        "salaryAmount",
+        `₹${netSalary.toLocaleString(
+            "en-IN"
+        )}`
+    );
+
+
+    setText(
+        "salaryStatus",
+        `Latest salary • ${status}`
+    );
+
+}
+
+
+
+/* =========================================================
+   14. REFRESH DASHBOARD
+   ========================================================= */
+
+function refreshDashboard() {
+
+    loadTeacherHeader();
+
+    loadStudents();
+
+    loadAttendance();
+
+    loadHomework();
+
+    loadClasses();
+
+    loadNotices();
+
+    loadLibrary();
+
+    loadSalary();
+
+}
+
+
+
+/* =========================================================
+   15. LOGOUT
+   ========================================================= */
+
+const logoutButton =
+    document.getElementById(
+        "logoutButton"
+    );
+
+
+if (
+    logoutButton
+) {
+
+    logoutButton.addEventListener(
+        "click",
+        logoutUser
+    );
+
+}
+
+
+
+/* =========================================================
+   16. MOBILE MENU
+   ========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   17. INITIALIZE
+   ========================================================= */
+
+refreshDashboard();
+
+
+/*
+ * Refresh when page becomes visible.
+ */
+
+document.addEventListener(
+    "visibilitychange",
+    function () {
+
+        if (
+            document.visibilityState ===
+            "visible"
+        ) {
+
+            refreshDashboard();
+
+        }
+
+    }
+);
+
+
+/*
+ * Refresh when another page changes
+ * localStorage.
+ */
+
+window.addEventListener(
+    "storage",
+    function () {
+
+        refreshDashboard();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

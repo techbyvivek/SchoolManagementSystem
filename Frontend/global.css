@@ -1,0 +1,1219 @@
+/* =========================================================
+   EDUSPHERE SCHOOL MANAGEMENT SYSTEM
+   GLOBAL CSS
+   ========================================================= */
+
+
+/* =========================================================
+   1. THEME VARIABLES
+   Change these values to change the whole website theme.
+   ========================================================= */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+
+    --background: #f5f7fb;
+    --surface: #ffffff;
+
+    --text: #172033;
+    --text-secondary: #667085;
+    --text-light: #98a2b3;
+
+    --border: #e4e7ec;
+
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --danger: #dc2626;
+
+    --sidebar: #111827;
+    --sidebar-hover: #1f2937;
+
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+
+    --shadow-small:
+        0 2px 8px rgba(16, 24, 40, 0.05);
+
+    --shadow-medium:
+        0 8px 30px rgba(16, 24, 40, 0.08);
+
+    --transition:
+        0.2s ease;
+}
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+button,
+input,
+select,
+textarea {
+
+    font: inherit;
+}
+
+
+button {
+
+    cursor: pointer;
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+}
+
+
+/* =========================================================
+   3. LOGIN PAGE
+   ========================================================= */
+
+.login-page {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(400px, 0.85fr);
+
+}
+
+
+/* =========================================================
+   4. LOGIN INTRODUCTION
+   ========================================================= */
+
+.login-intro {
+
+    min-height: 100vh;
+
+    padding:
+        50px
+        clamp(40px, 7vw, 110px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #172554 0%,
+            #1e40af 55%,
+            #2563eb 100%
+        );
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Decorative background */
+
+.login-intro::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    top: -180px;
+    right: -150px;
+}
+
+
+.login-intro::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    bottom: -130px;
+    left: -100px;
+}
+
+
+/* =========================================================
+   5. BRAND
+   ========================================================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.brand-logo {
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 12px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: white;
+
+    color: var(--primary);
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+
+.brand h2 {
+
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+
+.brand p {
+
+    font-size: 11px;
+
+    color: rgba(255,255,255,0.65);
+
+    margin-top: 1px;
+}
+
+
+/* =========================================================
+   6. INTRO CONTENT
+   ========================================================= */
+
+.intro-content {
+
+    max-width: 650px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.intro-label {
+
+    display: inline-block;
+
+    font-size: 11px;
+
+    letter-spacing: 1.8px;
+
+    font-weight: 800;
+
+    color: rgba(255,255,255,0.65);
+
+    margin-bottom: 20px;
+}
+
+
+.intro-content h1 {
+
+    font-size:
+        clamp(42px, 5vw, 72px);
+
+    line-height: 1.03;
+
+    letter-spacing: -3px;
+
+    font-weight: 800;
+
+    margin-bottom: 24px;
+}
+
+
+.intro-content h1 span {
+
+    display: block;
+
+    color: rgba(255,255,255,0.58);
+}
+
+
+.intro-content p {
+
+    max-width: 570px;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    color: rgba(255,255,255,0.76);
+}
+
+
+/* =========================================================
+   7. INTRO FOOTER
+   ========================================================= */
+
+.intro-footer {
+
+    display: flex;
+
+    gap: 12px;
+
+    font-size: 12px;
+
+    color: rgba(255,255,255,0.55);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   8. LOGIN SECTION
+   ========================================================= */
+
+.login-section {
+
+    background: var(--surface);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 50px;
+}
+
+
+.login-card {
+
+    width: 100%;
+
+    max-width: 450px;
+}
+
+
+/* =========================================================
+   9. LOGIN HEADING
+   ========================================================= */
+
+.small-label {
+
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: var(--primary);
+
+    margin-bottom: 10px;
+}
+
+
+.login-heading h1 {
+
+    font-size: 36px;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.1;
+
+    margin-bottom: 8px;
+}
+
+
+.login-heading p {
+
+    font-size: 14px;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   10. FORM
+   ========================================================= */
+
+#loginForm {
+
+    margin-top: 32px;
+}
+
+
+.form-group {
+
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+
+.label-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+.label-row label {
+
+    margin-bottom: 8px;
+}
+
+
+.show-password {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    padding: 4px;
+
+    margin-bottom: 8px;
+}
+
+
+.show-password:hover {
+
+    color: var(--primary-dark);
+}
+
+
+input {
+
+    width: 100%;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+
+    background: #fcfcfd;
+
+    color: var(--text);
+
+    padding: 14px 15px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+
+input::placeholder {
+
+    color: var(--text-light);
+}
+
+
+input:focus {
+
+    border-color: var(--primary);
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.10);
+}
+
+
+/* =========================================================
+   11. LOGIN ERROR
+   ========================================================= */
+
+.login-error {
+
+    min-height: 20px;
+
+    color: var(--danger);
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   12. LOGIN BUTTON
+   ========================================================= */
+
+.login-button {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: var(--radius-medium);
+
+    padding: 14px 16px;
+
+    background: var(--primary);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    transition: var(--transition);
+}
+
+
+.login-button:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 18px
+        rgba(37, 99, 235, 0.20);
+}
+
+
+.login-button:active {
+
+    transform: translateY(0);
+}
+
+
+.button-arrow {
+
+    font-size: 19px;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   13. DEMO LOGIN
+   ========================================================= */
+
+.demo-login {
+
+    margin-top: 26px;
+
+    padding: 15px;
+
+    border: 1px dashed #cfd5df;
+
+    border-radius: var(--radius-medium);
+
+    background: #fafbfc;
+}
+
+
+.demo-title {
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    font-weight: 800;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 12px;
+}
+
+
+.demo-info {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+
+.demo-info span {
+
+    display: block;
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+    margin-bottom: 3px;
+}
+
+
+.demo-info strong {
+
+    font-size: 13px;
+
+    color: var(--text);
+}
+
+
+.login-note {
+
+    margin-top: 16px;
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   14. MOBILE BRAND
+   ========================================================= */
+
+.mobile-brand {
+
+    display: none;
+}
+
+
+/* =========================================================
+   15. RESPONSIVE DESIGN
+   ========================================================= */
+
+
+/* Tablet */
+
+@media (max-width: 950px) {
+
+    .login-page {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .login-intro {
+
+        display: none;
+    }
+
+
+    .login-section {
+
+        min-height: 100vh;
+
+        padding: 35px 24px;
+    }
+
+
+    .mobile-brand {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 11px;
+
+        margin-bottom: 45px;
+    }
+
+
+    .mobile-brand .brand-logo {
+
+        background: var(--primary);
+
+        color: white;
+    }
+
+
+    .mobile-brand h2 {
+
+        font-size: 17px;
+    }
+
+
+    .mobile-brand p {
+
+        font-size: 11px;
+
+        color: var(--text-secondary);
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .login-section {
+
+        padding: 25px 18px;
+    }
+
+
+    .login-card {
+
+        max-width: 100%;
+    }
+
+
+    .mobile-brand {
+
+        margin-bottom: 35px;
+    }
+
+
+    .login-heading h1 {
+
+        font-size: 30px;
+    }
+
+
+    .login-heading p {
+
+        font-size: 13px;
+    }
+
+
+    .demo-info {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    input {
+
+        padding: 13px;
+
+        font-size: 14px;
+    }
+
+
+    .login-button {
+
+        padding: 14px;
+    }
+}
+
+
+/* =========================================================
+   16. ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid
+        rgba(37, 99, 235, 0.25);
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   17. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        scroll-behavior: auto !important;
+
+        transition: none !important;
+    }
+}
+
+
+    /*Done after all generated if we want we can used it in global css*/
+    /* =========================================================
+   18. ADMIN LAYOUT
+   ========================================================= */
+
+.admin-layout {
+    min-height: 100vh;
+    display: flex;
+    background: var(--background);
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+}
+
+
+.sidebar-logo {
+    height: 82px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+
+.sidebar-logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.sidebar-logo h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+}
+
+
+.sidebar-logo span {
+    display: block;
+    color: rgba(255,255,255,0.5);
+    font-size: 9px;
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   SIDEBAR NAVIGATION
+   ========================================================= */
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px 12px;
+    overflow-y: auto;
+}
+
+
+.nav-title {
+    padding: 0 12px;
+    margin: 8px 0 10px;
+    color: rgba(255,255,255,0.38);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+
+.nav-section {
+    margin-top: 25px;
+}
+
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    color: rgba(255,255,255,0.65);
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+
+.nav-link:hover {
+    background: var(--sidebar-hover);
+    color: white;
+}
+
+
+.nav-link.active {
+    background: var(--primary);
+    color: white;
+}
+
+
+.nav-icon {
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+   ========================================================= */
+
+.sidebar-bottom {
+    padding: 14px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+
+.admin-mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+.admin-mini-info {
+    min-width: 0;
+}
+
+
+.admin-mini-info strong {
+    display: block;
+    color: white;
+    font-size: 11px;
+}
+
+
+.admin-mini-info span {
+    display: block;
+    color: rgba(255,255,255,0.45);
+    font-size: 9px;
+}
+
+
+.logout-button {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    padding: 9px;
+    font-size: 11px;
+    text-align: left;
+    transition: var(--transition);
+}
+
+
+.logout-button:hover {
+    background: var(--sidebar-hover);
+    color: white;
+}
+
+
+/* =========================================================
+   ADMIN MAIN
+   ========================================================= */
+
+.admin-main {
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    margin-left: 250px;
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    height: 82px;
+    padding: 0 30px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.topbar-left h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+
+.topbar-left span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.topbar-icon {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 8px;
+}
+
+
+.topbar-icon:hover {
+    background: var(--background);
+}
+
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 8px;
+}
+
+
+.topbar-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+.topbar-profile-info strong {
+    display: block;
+    font-size: 11px;
+}
+
+
+.topbar-profile-info span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   MENU BUTTON
+   ========================================================= */
+
+.menu-button {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+
+.primary-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   ADMIN RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .topbar-profile-info {
+        display: none;
+    }
+
+    .topbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .topbar-left h1 {
+        font-size: 17px;
+    }
+
+    .topbar-right {
+        gap: 5px;
+    }
+
+}

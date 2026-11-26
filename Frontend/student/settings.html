@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Settings</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           STUDENT SETTINGS
+        ====================================================== */
+
+        .student-page {
+
+            padding: 28px 30px 45px;
+
+            max-width: 1050px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ====================================================== */
+
+        .page-heading {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .page-heading h2 {
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+        }
+
+
+        .page-heading p {
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 8px;
+
+        }
+
+
+
+        /* =====================================================
+           SETTINGS CARD
+        ====================================================== */
+
+        .settings-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+            padding: 22px;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .settings-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding-bottom: 18px;
+
+            border-bottom: 1px solid #eef0f4;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .settings-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 10px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            font-size: 15px;
+
+        }
+
+
+        .settings-header h3 {
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+        }
+
+
+        .settings-header p {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .password-form {
+
+            max-width: 560px;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+        }
+
+
+        .password-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .password-wrapper input {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 11px 45px 11px 12px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            color: var(--text);
+
+            background: white;
+
+            font-size: 8px;
+
+        }
+
+
+        .password-wrapper input:focus {
+
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 2px
+                rgba(0, 0, 0, 0.03);
+
+        }
+
+
+        .password-wrapper input.error {
+
+            border-color: #dc2626;
+
+        }
+
+
+        .password-wrapper input.success {
+
+            border-color: #16a34a;
+
+        }
+
+
+        .toggle-password {
+
+            position: absolute;
+
+            right: 10px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: 0;
+
+            background: transparent;
+
+            color: var(--text-secondary);
+
+            cursor: pointer;
+
+            font-size: 7px;
+
+            font-weight: 800;
+
+            padding: 5px;
+
+        }
+
+
+        .toggle-password:hover {
+
+            color: var(--primary);
+
+        }
+
+
+        .field-help {
+
+            margin-top: 5px;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+        }
+
+
+
+        /* =====================================================
+           PASSWORD RULES
+        ====================================================== */
+
+        .password-rules {
+
+            padding: 13px;
+
+            margin-bottom: 18px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+        }
+
+
+        .password-rules strong {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 8px;
+
+        }
+
+
+        .password-rules ul {
+
+            margin: 0;
+
+            padding-left: 18px;
+
+        }
+
+
+        .password-rules li {
+
+            margin: 4px 0;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+        }
+
+
+        .password-rules li.valid {
+
+            color: #15803d;
+
+        }
+
+
+
+        /* =====================================================
+           BUTTON
+        ====================================================== */
+
+        .change-password-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 10px 16px;
+
+            border: 0;
+
+            border-radius: 8px;
+
+            background: var(--primary);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+        }
+
+
+        .change-password-button:hover {
+
+            opacity: .92;
+
+        }
+
+
+        .change-password-button:disabled {
+
+            opacity: .55;
+
+            cursor: not-allowed;
+
+        }
+
+
+
+        /* =====================================================
+           MESSAGE
+        ====================================================== */
+
+        .form-message {
+
+            display: none;
+
+            padding: 11px 12px;
+
+            margin-bottom: 16px;
+
+            border-radius: 8px;
+
+            font-size: 7px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .form-message.show {
+
+            display: block;
+
+        }
+
+
+        .form-message.error {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            border: 1px solid #fecaca;
+
+        }
+
+
+        .form-message.success {
+
+            background: #f0fdf4;
+
+            color: #15803d;
+
+            border: 1px solid #bbf7d0;
+
+        }
+
+
+
+        /* =====================================================
+           SECURITY INFORMATION
+        ====================================================== */
+
+        .security-info {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 11px;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+        }
+
+
+        .security-info-icon {
+
+            font-size: 12px;
+
+        }
+
+
+        .security-info strong {
+
+            display: block;
+
+            font-size: 8px;
+
+        }
+
+
+        .security-info p {
+
+            margin-top: 4px;
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        /* =====================================================
+           READ ONLY INFORMATION
+        ====================================================== */
+
+        .readonly-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+            padding: 20px;
+
+        }
+
+
+        .readonly-card h3 {
+
+            font-size: 11px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .readonly-card > p {
+
+            color: var(--text-secondary);
+
+            font-size: 7px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .readonly-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+        }
+
+
+        .readonly-item {
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+        }
+
+
+        .readonly-item span {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 6px;
+
+            text-transform: uppercase;
+
+            font-weight: 800;
+
+        }
+
+
+        .readonly-item strong {
+
+            display: block;
+
+            margin-top: 5px;
+
+            font-size: 8px;
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 800px) {
+
+            .readonly-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .student-page {
+
+                padding: 18px 14px 30px;
+
+            }
+
+
+            .readonly-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .topbar-profile-info {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Student Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                ACADEMICS
+            </p>
+
+
+            <a
+                href="attendance.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Attendance
+
+            </a>
+
+
+            <a
+                href="results.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Results
+
+            </a>
+
+
+            <a
+                href="homework.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▱
+                </span>
+
+                Homework
+
+            </a>
+
+
+            <a
+                href="timetable.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                Timetable
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                SERVICES
+            </p>
+
+
+            <a
+                href="fees.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fees
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="library.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Library
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div
+                    class="student-avatar"
+                    id="sidebarAvatar"
+                >
+                    ST
+                </div>
+
+
+                <div class="student-mini-info">
+
+                    <strong id="sidebarStudentName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <span>
+                        Manage your account security
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+
+                    <div
+                        class="topbar-avatar"
+                        id="topbarAvatar"
+                    >
+                        ST
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong id="topbarStudentName">
+                            Student
+                        </strong>
+
+                        <span id="topbarStudentClass">
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="student-page">
+
+
+            <div class="page-heading">
+
+                <h2>
+                    Account Settings
+                </h2>
+
+                <p>
+                    Update your password to keep your account secure.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CHANGE PASSWORD
+            ================================================== -->
+
+            <div class="settings-card">
+
+
+                <div class="settings-header">
+
+
+                    <div class="settings-icon">
+                        🔐
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Change Password
+                        </h3>
+
+                        <p>
+                            You can change only your account password.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <form
+                    id="changePasswordForm"
+                    class="password-form"
+                    autocomplete="off"
+                >
+
+
+                    <!-- Current Password -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="currentPassword"
+                        >
+                            Current Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="currentPassword"
+                                placeholder="Enter current password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="currentPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- New Password -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="newPassword"
+                        >
+                            New Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="newPassword"
+                                placeholder="Enter new password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="newPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+
+                        <p class="field-help">
+                            Use a strong password that you do not use elsewhere.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="confirmPassword"
+                        >
+                            Confirm New Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm new password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Password Rules -->
+
+                    <div class="password-rules">
+
+                        <strong>
+                            Password requirements
+                        </strong>
+
+
+                        <ul>
+
+                            <li id="ruleLength">
+                                At least 8 characters
+                            </li>
+
+                            <li id="ruleUpper">
+                                At least one uppercase letter
+                            </li>
+
+                            <li id="ruleLower">
+                                At least one lowercase letter
+                            </li>
+
+                            <li id="ruleNumber">
+                                At least one number
+                            </li>
+
+                            <li id="ruleSpecial">
+                                At least one special character
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+
+                    <!-- Message -->
+
+                    <div
+                        id="formMessage"
+                        class="form-message"
+                        aria-live="polite"
+                    ></div>
+
+
+
+                    <!-- Button -->
+
+                    <button
+                        type="submit"
+                        class="change-password-button"
+                        id="changePasswordButton"
+                    >
+
+                        🔒
+
+                        <span>
+                            Change Password
+                        </span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SECURITY
+            ================================================== -->
+
+            <div class="settings-card">
+
+
+                <div class="security-info">
+
+
+                    <div class="security-info-icon">
+                        🛡️
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Account Security
+                        </strong>
+
+
+                        <p>
+                            Your school information is controlled by
+                            the administration. Students cannot change
+                            their name, student ID, roll number,
+                            class, section or other academic records.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 READ ONLY INFORMATION
+            ================================================== -->
+
+            <div class="readonly-card">
+
+
+                <h3>
+                    School Information
+                </h3>
+
+
+                <p>
+                    These details are managed by the school administrator
+                    and cannot be changed from Student Settings.
+                </p>
+
+
+                <div class="readonly-grid">
+
+
+                    <div class="readonly-item">
+
+                        <span>
+                            Student Name
+                        </span>
+
+                        <strong id="readonlyName">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="readonly-item">
+
+                        <span>
+                            Student ID
+                        </span>
+
+                        <strong id="readonlyId">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="readonly-item">
+
+                        <span>
+                            Class / Section
+                        </span>
+
+                        <strong id="readonlyClass">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   STUDENT SETTINGS
+   ========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+   ========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "STUDENT"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. STUDENT
+   ========================================================= */
+
+function getStudents() {
+
+    try {
+
+        const data =
+            localStorage.getItem(
+                "schoolStudents"
+            );
+
+
+        if (!data) {
+            return [];
+        }
+
+
+        const parsed =
+            JSON.parse(
+                data
+            );
+
+
+        return Array.isArray(parsed)
+            ? parsed
+            : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+function findStudent() {
+
+    const students =
+        getStudents();
+
+
+    const id =
+        currentUser.studentId ||
+        currentUser.student_id ||
+        currentUser.id ||
+        currentUser.userId;
+
+
+    if (id) {
+
+        const found =
+            students.find(
+                student => {
+
+                    const studentId =
+                        student.studentId ||
+                        student.student_id ||
+                        student.id;
+
+
+                    return (
+                        String(studentId) ===
+                        String(id)
+                    );
+
+                }
+            );
+
+
+        if (found) {
+            return found;
+        }
+
+    }
+
+
+    if (
+        currentUser.email
+    ) {
+
+        const found =
+            students.find(
+                student => {
+
+                    return (
+                        String(
+                            student.email ||
+                            ""
+                        ).toLowerCase()
+                        ===
+                        String(
+                            currentUser.email
+                        ).toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (found) {
+            return found;
+        }
+
+    }
+
+
+    return (
+        currentUser.student ||
+        null
+    );
+
+}
+
+
+const student =
+    findStudent();
+
+
+
+/* =========================================================
+   3. STUDENT DETAILS
+   ========================================================= */
+
+function getStudentName() {
+
+    return (
+        student?.name ||
+        student?.fullName ||
+        `${student?.firstName || ""} ${student?.lastName || ""}`.trim() ||
+        currentUser.name ||
+        "Student"
+    );
+
+}
+
+
+function getStudentId() {
+
+    return (
+        student?.studentId ||
+        student?.student_id ||
+        student?.id ||
+        currentUser.studentId ||
+        currentUser.student_id ||
+        currentUser.id ||
+        currentUser.userId ||
+        "—"
+    );
+
+}
+
+
+function getStudentClass() {
+
+    const className =
+        student?.className ||
+        student?.class ||
+        student?.standard ||
+        student?.grade ||
+        "";
+
+
+    const section =
+        student?.section ||
+        "";
+
+
+    if (
+        className &&
+        section
+    ) {
+
+        return `Class ${className}-${section}`;
+
+    }
+
+
+    if (
+        className
+    ) {
+
+        return `Class ${className}`;
+
+    }
+
+
+    return "—";
+
+}
+
+
+function getInitials(
+    name
+) {
+
+    return String(
+        name
+    )
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(
+            word =>
+                word.charAt(0)
+                    .toUpperCase()
+        )
+        .join("") ||
+        "ST";
+
+}
+
+
+
+/* =========================================================
+   4. LOAD STUDENT INFORMATION
+   ========================================================= */
+
+function loadStudentInformation() {
+
+    const name =
+        getStudentName();
+
+
+    const id =
+        getStudentId();
+
+
+    const className =
+        getStudentClass();
+
+
+    const avatar =
+        getInitials(
+            name
+        );
+
+
+    document.getElementById(
+        "sidebarStudentName"
+    ).textContent =
+        name;
+
+
+    document.getElementById(
+        "topbarStudentName"
+    ).textContent =
+        name;
+
+
+    document.getElementById(
+        "topbarStudentClass"
+    ).textContent =
+        className;
+
+
+    document.getElementById(
+        "sidebarAvatar"
+    ).textContent =
+        avatar;
+
+
+    document.getElementById(
+        "topbarAvatar"
+    ).textContent =
+        avatar;
+
+
+    document.getElementById(
+        "readonlyName"
+    ).textContent =
+        name;
+
+
+    document.getElementById(
+        "readonlyId"
+    ).textContent =
+        id;
+
+
+    document.getElementById(
+        "readonlyClass"
+    ).textContent =
+        className;
+
+}
+
+
+loadStudentInformation();
+
+
+
+/* =========================================================
+   5. PASSWORD STORAGE
+   =========================================================
+
+   IMPORTANT:
+
+   This is frontend development authentication.
+
+   Later:
+
+   Student
+      ↓
+   Spring Boot
+      ↓
+   Spring Security
+      ↓
+   Password Encoder
+      ↓
+   MySQL
+
+   We will NOT store plain passwords in the
+   production version.
+   ========================================================= */
+
+
+/*
+ * Get current password.
+ *
+ * The demo password can come from:
+ *
+ * 1. currentUser.password
+ * 2. localStorage student account
+ * 3. fallback demo password
+ */
+
+function getCurrentPassword() {
+
+    if (
+        currentUser.password
+    ) {
+
+        return currentUser.password;
+
+    }
+
+
+    if (
+        student?.password
+    ) {
+
+        return student.password;
+
+    }
+
+
+    const storedPassword =
+        localStorage.getItem(
+            "studentPassword"
+        );
+
+
+    if (
+        storedPassword
+    ) {
+
+        return storedPassword;
+
+    }
+
+
+    return "";
+
+}
+
+
+
+/* =========================================================
+   6. PASSWORD RULES
+   ========================================================= */
+
+const newPassword =
+    document.getElementById(
+        "newPassword"
+    );
+
+
+function updatePasswordRules() {
+
+    const password =
+        newPassword.value;
+
+
+    const rules = {
+
+        ruleLength:
+            password.length >= 8,
+
+        ruleUpper:
+            /[A-Z]/.test(password),
+
+        ruleLower:
+            /[a-z]/.test(password),
+
+        ruleNumber:
+            /[0-9]/.test(password),
+
+        ruleSpecial:
+            /[^A-Za-z0-9]/.test(password)
+
+    };
+
+
+    Object.entries(
+        rules
+    ).forEach(
+        ([id, valid]) => {
+
+            const element =
+                document.getElementById(
+                    id
+                );
+
+
+            element.classList.toggle(
+                "valid",
+                valid
+            );
+
+        }
+    );
+
+}
+
+
+newPassword.addEventListener(
+    "input",
+    updatePasswordRules
+);
+
+
+
+/* =========================================================
+   7. PASSWORD VALIDATION
+   ========================================================= */
+
+function isStrongPassword(
+    password
+) {
+
+    return (
+        password.length >= 8 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[^A-Za-z0-9]/.test(password)
+    );
+
+}
+
+
+
+/* =========================================================
+   8. MESSAGE
+   ========================================================= */
+
+const formMessage =
+    document.getElementById(
+        "formMessage"
+    );
+
+
+function showMessage(
+    message,
+    type
+) {
+
+    formMessage.textContent =
+        message;
+
+
+    formMessage.className =
+        `form-message show ${type}`;
+
+}
+
+
+
+/* =========================================================
+   9. SHOW / HIDE PASSWORD
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        ".toggle-password"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const targetId =
+                        button.dataset.target;
+
+
+                    const input =
+                        document.getElementById(
+                            targetId
+                        );
+
+
+                    if (
+                        input.type ===
+                        "password"
+                    ) {
+
+                        input.type =
+                            "text";
+
+                        button.textContent =
+                            "Hide";
+
+                    } else {
+
+                        input.type =
+                            "password";
+
+                        button.textContent =
+                            "Show";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+
+/* =========================================================
+   10. CHANGE PASSWORD
+   ========================================================= */
+
+const changePasswordForm =
+    document.getElementById(
+        "changePasswordForm"
+    );
+
+
+changePasswordForm.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+
+        const currentPassword =
+            document.getElementById(
+                "currentPassword"
+            ).value;
+
+
+        const newPasswordValue =
+            document.getElementById(
+                "newPassword"
+            ).value;
+
+
+        const confirmPassword =
+            document.getElementById(
+                "confirmPassword"
+            ).value;
+
+
+        const currentPasswordInput =
+            document.getElementById(
+                "currentPassword"
+            );
+
+
+        const newPasswordInput =
+            document.getElementById(
+                "newPassword"
+            );
+
+
+        const confirmPasswordInput =
+            document.getElementById(
+                "confirmPassword"
+            );
+
+
+        /*
+         * Reset styles.
+         */
+
+        [
+            currentPasswordInput,
+            newPasswordInput,
+            confirmPasswordInput
+        ]
+            .forEach(
+                input => {
+
+                    input.classList.remove(
+                        "error",
+                        "success"
+                    );
+
+                }
+            );
+
+
+        formMessage.className =
+            "form-message";
+
+
+        formMessage.textContent =
+            "";
+
+
+        /*
+         * Empty fields.
+         */
+
+        if (
+            !currentPassword ||
+            !newPasswordValue ||
+            !confirmPassword
+        ) {
+
+            showMessage(
+                "Please fill in all password fields.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * Current password.
+         */
+
+        const savedPassword =
+            getCurrentPassword();
+
+
+        if (
+            currentPassword !==
+            savedPassword
+        ) {
+
+            currentPasswordInput
+                .classList
+                .add(
+                    "error"
+                );
+
+
+            showMessage(
+                "Current password is incorrect.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * New password must be different.
+         */
+
+        if (
+            currentPassword ===
+            newPasswordValue
+        ) {
+
+            newPasswordInput
+                .classList
+                .add(
+                    "error"
+                );
+
+
+            showMessage(
+                "New password must be different from the current password.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * Strong password.
+         */
+
+        if (
+            !isStrongPassword(
+                newPasswordValue
+            )
+        ) {
+
+            newPasswordInput
+                .classList
+                .add(
+                    "error"
+                );
+
+
+            showMessage(
+                "Please meet all password requirements.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * Confirm password.
+         */
+
+        if (
+            newPasswordValue !==
+            confirmPassword
+        ) {
+
+            confirmPasswordInput
+                .classList
+                .add(
+                    "error"
+                );
+
+
+            showMessage(
+                "New password and confirm password do not match.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * Everything valid.
+         */
+
+        newPasswordInput
+            .classList
+            .add(
+                "success"
+            );
+
+
+        confirmPasswordInput
+            .classList
+            .add(
+                "success"
+            );
+
+
+        /*
+         * DEVELOPMENT ONLY
+         *
+         * Store the changed password locally.
+         */
+
+        localStorage.setItem(
+            "studentPassword",
+            newPasswordValue
+        );
+
+
+        /*
+         * Update session user.
+         */
+
+        try {
+
+            const updatedUser = {
+                ...currentUser,
+                password:
+                    newPasswordValue
+            };
+
+
+            sessionStorage.setItem(
+                "schoolUser",
+                JSON.stringify(
+                    updatedUser
+                )
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Session update failed:",
+                error
+            );
+
+        }
+
+
+        showMessage(
+            "Password changed successfully. Please sign in again with your new password.",
+            "success"
+        );
+
+
+        /*
+         * Clear form.
+         */
+
+        changePasswordForm.reset();
+
+
+        updatePasswordRules();
+
+
+        /*
+         * Logout after a short delay.
+         *
+         * This is safer because the student
+         * must authenticate again.
+         */
+
+        setTimeout(
+            function () {
+
+                sessionStorage.removeItem(
+                    "schoolUser"
+                );
+
+
+                window.location.href =
+                    "../index.html";
+
+            },
+            1800
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   11. LOGOUT
+   ========================================================= */
+
+const logoutButton =
+    document.getElementById(
+        "logoutButton"
+    );
+
+
+if (
+    logoutButton
+) {
+
+    logoutButton.addEventListener(
+        "click",
+        logoutUser
+    );
+
+}
+
+
+
+/* =========================================================
+   12. MOBILE MENU
+   ========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

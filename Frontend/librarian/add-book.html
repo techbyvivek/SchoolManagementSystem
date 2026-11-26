@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSphere | Add Book</title>
+
+    <link
+        rel="stylesheet"
+        href="../global.css"
+    >
+
+    <style>
+
+        .librarian-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 28px 30px 45px;
+        }
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+        .page-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 8px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .form-header {
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .form-header h3 {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .form-header p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 7px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 2px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 10px 11px;
+
+            border: 1px solid var(--border);
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+            color: var(--text);
+
+            font-size: 8px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-light);
+            font-size: 6px;
+        }
+
+        .availability-box {
+            grid-column: 1 / -1;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 10px;
+
+            margin-top: 4px;
+            padding: 15px;
+
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        .availability-item span {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 6px;
+        }
+
+        .availability-item strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+
+            margin-top: 20px;
+            padding-top: 16px;
+
+            border-top: 1px solid #eef0f4;
+        }
+
+        .btn {
+            padding: 10px 15px;
+
+            border-radius: 8px;
+
+            font-size: 7px;
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+        }
+
+        .message {
+            display: none;
+
+            padding: 10px 12px;
+            margin-bottom: 15px;
+
+            border-radius: 8px;
+
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        @media (max-width: 700px) {
+
+            .librarian-page {
+                padding: 18px 14px 30px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .availability-box {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .topbar-profile-info {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-mark">
+                ES
+            </div>
+
+            <div>
+
+                <h2>
+                    EduSphere
+                </h2>
+
+                <span>
+                    Librarian Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="books.html"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Books
+
+            </a>
+
+
+            <a
+                href="issue-return.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ↔
+                </span>
+
+                Issue / Return
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                USERS
+            </p>
+
+
+            <a
+                href="students.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Students
+
+            </a>
+
+
+            <a
+                href="teachers.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Teachers
+
+            </a>
+
+
+            <a
+                href="admins.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    AD
+                </span>
+
+                Admins
+
+            </a>
+
+
+            <p class="nav-title nav-section">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="fines.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Fines
+
+            </a>
+
+
+            <a
+                href="notices.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♢
+                </span>
+
+                Notices
+
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                Profile
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="student-mini-profile">
+
+                <div class="student-avatar">
+                    LB
+                </div>
+
+                <div class="student-mini-info">
+
+                    <strong>
+                        Librarian
+                    </strong>
+
+                    <span>
+                        Library Staff
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                ↪ &nbsp; Sign Out
+
+            </button>
+
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1 id="topbarTitle">
+                        Add New Book
+                    </h1>
+
+                    <span>
+                        Add or update a library book
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        LB
+                    </div>
+
+
+                    <div class="topbar-profile-info">
+
+                        <strong>
+                            Librarian
+                        </strong>
+
+                        <span>
+                            Library Staff
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <section class="librarian-page">
+
+
+            <div class="page-heading">
+
+                <h2 id="pageTitle">
+                    Add New Book
+                </h2>
+
+
+                <p>
+                    Enter the details of the book below.
+                </p>
+
+            </div>
+
+
+
+            <div
+                class="message"
+                id="message"
+            ></div>
+
+
+
+            <!-- =================================================
+                 FORM
+            ================================================== -->
+
+            <div class="form-card">
+
+
+                <div class="form-header">
+
+                    <h3>
+                        Book Information
+                    </h3>
+
+                    <p>
+                        Fields marked with
+                        <span class="required">*</span>
+                        are required.
+                    </p>
+
+                </div>
+
+
+
+                <form
+                    id="bookForm"
+                >
+
+
+                    <div class="form-grid">
+
+
+                        <!-- BOOK ID -->
+
+                        <div class="form-group">
+
+                            <label for="bookId">
+
+                                Book ID
+                                <span class="required">*</span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="bookId"
+                                placeholder="Example: BK-1001"
+                                required
+                            >
+
+
+                            <span class="help-text">
+                                Use a unique ID for every book.
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- ISBN -->
+
+                        <div class="form-group">
+
+                            <label for="isbn">
+                                ISBN
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="isbn"
+                                placeholder="Enter ISBN"
+                            >
+
+                        </div>
+
+
+
+                        <!-- TITLE -->
+
+                        <div class="form-group full">
+
+                            <label for="title">
+
+                                Book Title
+                                <span class="required">*</span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="title"
+                                placeholder="Enter book title"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- AUTHOR -->
+
+                        <div class="form-group">
+
+                            <label for="author">
+
+                                Author
+                                <span class="required">*</span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="author"
+                                placeholder="Enter author name"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="form-group">
+
+                            <label for="category">
+
+                                Category
+                                <span class="required">*</span>
+
+                            </label>
+
+
+                            <select
+                                id="category"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                                <option value="Programming">
+                                    Programming
+                                </option>
+
+                                <option value="Computer Science">
+                                    Computer Science
+                                </option>
+
+                                <option value="Engineering">
+                                    Engineering
+                                </option>
+
+                                <option value="Mathematics">
+                                    Mathematics
+                                </option>
+
+                                <option value="Science">
+                                    Science
+                                </option>
+
+                                <option value="Literature">
+                                    Literature
+                                </option>
+
+                                <option value="History">
+                                    History
+                                </option>
+
+                                <option value="Commerce">
+                                    Commerce
+                                </option>
+
+                                <option value="Management">
+                                    Management
+                                </option>
+
+                                <option value="Competitive Exams">
+                                    Competitive Exams
+                                </option>
+
+                                <option value="General">
+                                    General
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- PUBLISHER -->
+
+                        <div class="form-group">
+
+                            <label for="publisher">
+                                Publisher
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="publisher"
+                                placeholder="Enter publisher"
+                            >
+
+                        </div>
+
+
+
+                        <!-- YEAR -->
+
+                        <div class="form-group">
+
+                            <label for="publicationYear">
+                                Publication Year
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="publicationYear"
+                                min="1000"
+                                max="2100"
+                                placeholder="Example: 2025"
+                            >
+
+                        </div>
+
+
+
+                        <!-- TOTAL COPIES -->
+
+                        <div class="form-group">
+
+                            <label for="totalCopies">
+
+                                Total Copies
+                                <span class="required">*</span>
+
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="totalCopies"
+                                min="1"
+                                value="1"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- AVAILABLE COPIES -->
+
+                        <div class="form-group">
+
+                            <label for="availableCopies">
+
+                                Available Copies
+                                <span class="required">*</span>
+
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="availableCopies"
+                                min="0"
+                                value="1"
+                                required
+                            >
+
+
+                            <span class="help-text">
+                                Available copies cannot exceed total copies.
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- LOCATION -->
+
+                        <div class="form-group">
+
+                            <label for="shelf">
+                                Shelf / Location
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="shelf"
+                                placeholder="Example: A-12"
+                            >
+
+                        </div>
+
+
+
+                        <!-- LANGUAGE -->
+
+                        <div class="form-group">
+
+                            <label for="language">
+                                Language
+                            </label>
+
+
+                            <select
+                                id="language"
+                            >
+
+                                <option value="">
+                                    Select Language
+                                </option>
+
+                                <option value="English">
+                                    English
+                                </option>
+
+                                <option value="Hindi">
+                                    Hindi
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full">
+
+                            <label for="description">
+                                Description
+                            </label>
+
+
+                            <textarea
+                                id="description"
+                                placeholder="Enter a short description of the book..."
+                            ></textarea>
+
+                        </div>
+
+
+
+                        <!-- LIVE SUMMARY -->
+
+                        <div class="availability-box">
+
+
+                            <div class="availability-item">
+
+                                <span>
+                                    Total Copies
+                                </span>
+
+
+                                <strong
+                                    id="summaryTotal"
+                                >
+                                    1
+                                </strong>
+
+                            </div>
+
+
+                            <div class="availability-item">
+
+                                <span>
+                                    Available
+                                </span>
+
+
+                                <strong
+                                    id="summaryAvailable"
+                                >
+                                    1
+                                </strong>
+
+                            </div>
+
+
+                            <div class="availability-item">
+
+                                <span>
+                                    Issued
+                                </span>
+
+
+                                <strong
+                                    id="summaryIssued"
+                                >
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="form-actions">
+
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            id="cancelButton"
+                        >
+                            Cancel
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="saveButton"
+                        >
+                            Add Book
+                        </button>
+
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script src="../app.js"></script>
+
+
+<script>
+
+/* =========================================================
+   EDUSPHERE
+   LIBRARIAN → ADD / EDIT BOOK
+========================================================= */
+
+
+/* =========================================================
+   1. AUTHENTICATION
+========================================================= */
+
+const currentUser =
+    getCurrentUser();
+
+
+if (
+    !currentUser ||
+    String(
+        currentUser.role || ""
+    ).toUpperCase() !== "LIBRARIAN"
+) {
+
+    window.location.href =
+        "../index.html";
+
+}
+
+
+
+/* =========================================================
+   2. ELEMENTS
+========================================================= */
+
+const bookForm =
+    document.getElementById(
+        "bookForm"
+    );
+
+
+const bookIdInput =
+    document.getElementById(
+        "bookId"
+    );
+
+
+const isbnInput =
+    document.getElementById(
+        "isbn"
+    );
+
+
+const titleInput =
+    document.getElementById(
+        "title"
+    );
+
+
+const authorInput =
+    document.getElementById(
+        "author"
+    );
+
+
+const categoryInput =
+    document.getElementById(
+        "category"
+    );
+
+
+const publisherInput =
+    document.getElementById(
+        "publisher"
+    );
+
+
+const publicationYearInput =
+    document.getElementById(
+        "publicationYear"
+    );
+
+
+const totalCopiesInput =
+    document.getElementById(
+        "totalCopies"
+    );
+
+
+const availableCopiesInput =
+    document.getElementById(
+        "availableCopies"
+    );
+
+
+const shelfInput =
+    document.getElementById(
+        "shelf"
+    );
+
+
+const languageInput =
+    document.getElementById(
+        "language"
+    );
+
+
+const descriptionInput =
+    document.getElementById(
+        "description"
+    );
+
+
+const saveButton =
+    document.getElementById(
+        "saveButton"
+    );
+
+
+const cancelButton =
+    document.getElementById(
+        "cancelButton"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const pageTitle =
+    document.getElementById(
+        "pageTitle"
+    );
+
+
+const topbarTitle =
+    document.getElementById(
+        "topbarTitle"
+    );
+
+
+/* =========================================================
+   3. STORAGE
+========================================================= */
+
+const BOOK_KEY =
+    "schoolBooks";
+
+
+let books =
+    readBooks();
+
+
+/* =========================================================
+   4. EDIT MODE
+========================================================= */
+
+const editingBookId =
+    localStorage.getItem(
+        "editingBookId"
+    );
+
+
+let editingBook =
+    null;
+
+
+if (
+    editingBookId
+) {
+
+    editingBook =
+        books.find(
+            book =>
+                String(
+                    book.bookId ||
+                    book.id ||
+                    book.isbn
+                ) ===
+                String(
+                    editingBookId
+                )
+        );
+
+}
+
+
+
+/* =========================================================
+   5. UPDATE PAGE MODE
+========================================================= */
+
+if (
+    editingBook
+) {
+
+    pageTitle.textContent =
+        "Edit Book";
+
+
+    topbarTitle.textContent =
+        "Edit Book";
+
+
+    saveButton.textContent =
+        "Update Book";
+
+
+    loadBookIntoForm(
+        editingBook
+    );
+
+}
+
+
+
+/* =========================================================
+   6. READ BOOKS
+========================================================= */
+
+function readBooks() {
+
+    const keys = [
+
+        "schoolBooks",
+
+        "books",
+
+        "libraryBooks",
+
+        "bookData"
+
+    ];
+
+
+    for (
+        const key of keys
+    ) {
+
+        try {
+
+            const value =
+                localStorage.getItem(
+                    key
+                );
+
+
+            if (
+                !value
+            ) {
+
+                continue;
+
+            }
+
+
+            const data =
+                JSON.parse(
+                    value
+                );
+
+
+            if (
+                Array.isArray(
+                    data
+                )
+            ) {
+
+                return data;
+
+            }
+
+        }
+        catch (
+            error
+        ) {
+
+            console.warn(
+                "Could not read:",
+                key
+            );
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+
+/* =========================================================
+   7. LOAD BOOK
+========================================================= */
+
+function loadBookIntoForm(
+    book
+) {
+
+    bookIdInput.value =
+        book.bookId ||
+        book.id ||
+        "";
+
+
+    isbnInput.value =
+        book.isbn ||
+        book.ISBN ||
+        "";
+
+
+    titleInput.value =
+        book.title ||
+        book.bookName ||
+        book.name ||
+        "";
+
+
+    authorInput.value =
+        book.author ||
+        book.authorName ||
+        "";
+
+
+    categoryInput.value =
+        book.category ||
+        book.bookCategory ||
+        "";
+
+
+    publisherInput.value =
+        book.publisher ||
+        book.publisherName ||
+        "";
+
+
+    publicationYearInput.value =
+        book.publicationYear ||
+        book.year ||
+        "";
+
+
+    totalCopiesInput.value =
+        book.totalCopies ??
+        book.quantity ??
+        book.copies ??
+        1;
+
+
+    availableCopiesInput.value =
+        book.availableCopies ??
+        book.available ??
+        book.availableQuantity ??
+        1;
+
+
+    shelfInput.value =
+        book.shelf ||
+        book.location ||
+        book.shelfLocation ||
+        "";
+
+
+    languageInput.value =
+        book.language ||
+        "";
+
+
+    descriptionInput.value =
+        book.description ||
+        "";
+
+
+    updateSummary();
+
+}
+
+
+
+/* =========================================================
+   8. LIVE SUMMARY
+========================================================= */
+
+function updateSummary() {
+
+    const total =
+        Math.max(
+            Number(
+                totalCopiesInput.value
+            ) || 0,
+            0
+        );
+
+
+    const available =
+        Math.max(
+            Number(
+                availableCopiesInput.value
+            ) || 0,
+            0
+        );
+
+
+    const issued =
+        Math.max(
+            total -
+            available,
+            0
+        );
+
+
+    document
+        .getElementById(
+            "summaryTotal"
+        )
+        .textContent =
+        total;
+
+
+    document
+        .getElementById(
+            "summaryAvailable"
+        )
+        .textContent =
+        available;
+
+
+    document
+        .getElementById(
+            "summaryIssued"
+        )
+        .textContent =
+        issued;
+
+}
+
+
+totalCopiesInput.addEventListener(
+    "input",
+    updateSummary
+);
+
+
+availableCopiesInput.addEventListener(
+    "input",
+    updateSummary
+);
+
+
+
+/* =========================================================
+   9. MESSAGE
+========================================================= */
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    message.className =
+        `message show ${type}`;
+
+
+    setTimeout(
+        () => {
+
+            message.className =
+                "message";
+
+        },
+        3500
+    );
+
+}
+
+
+
+/* =========================================================
+   10. FORM SUBMIT
+========================================================= */
+
+bookForm.addEventListener(
+    "submit",
+    function (
+        event
+    ) {
+
+        event.preventDefault();
+
+
+        const bookId =
+            bookIdInput.value
+                .trim();
+
+
+        const title =
+            titleInput.value
+                .trim();
+
+
+        const author =
+            authorInput.value
+                .trim();
+
+
+        const category =
+            categoryInput.value;
+
+
+        const totalCopies =
+            Number(
+                totalCopiesInput.value
+            );
+
+
+        const availableCopies =
+            Number(
+                availableCopiesInput.value
+            );
+
+
+        /* ---------------------------------------------
+           VALIDATION
+        ---------------------------------------------- */
+
+        if (
+            !bookId ||
+            !title ||
+            !author ||
+            !category
+        ) {
+
+            showMessage(
+                "Please fill all required fields.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isInteger(
+                totalCopies
+            ) ||
+            totalCopies < 1
+        ) {
+
+            showMessage(
+                "Total copies must be at least 1.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isInteger(
+                availableCopies
+            ) ||
+            availableCopies < 0
+        ) {
+
+            showMessage(
+                "Available copies cannot be negative.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+        if (
+            availableCopies >
+            totalCopies
+        ) {
+
+            showMessage(
+                "Available copies cannot be greater than total copies.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           DUPLICATE BOOK ID
+        ---------------------------------------------- */
+
+        const duplicate =
+            books.some(
+                book => {
+
+                    const existingId =
+                        book.bookId ||
+                        book.id ||
+                        book.isbn;
+
+
+                    return (
+                        String(
+                            existingId
+                        ).toLowerCase() ===
+                        String(
+                            bookId
+                        ).toLowerCase()
+                        &&
+                        String(
+                            existingId
+                        ).toLowerCase() !==
+                        String(
+                            editingBookId ||
+                            ""
+                        ).toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (
+            duplicate
+        ) {
+
+            showMessage(
+                "A book with this Book ID already exists.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           BOOK OBJECT
+        ---------------------------------------------- */
+
+        const bookData = {
+
+            bookId:
+                bookId,
+
+            isbn:
+                isbnInput.value.trim(),
+
+            title:
+                title,
+
+            author:
+                author,
+
+            category:
+                category,
+
+            publisher:
+                publisherInput.value.trim(),
+
+            publicationYear:
+                publicationYearInput.value
+                    ? Number(
+                        publicationYearInput.value
+                    )
+                    : "",
+
+            totalCopies:
+                totalCopies,
+
+            availableCopies:
+                availableCopies,
+
+            issuedCopies:
+                totalCopies -
+                availableCopies,
+
+            shelf:
+                shelfInput.value.trim(),
+
+            language:
+                languageInput.value,
+
+            description:
+                descriptionInput.value.trim(),
+
+            status:
+                availableCopies > 0
+                    ? "Available"
+                    : "Unavailable",
+
+            updatedAt:
+                new Date().toISOString()
+
+        };
+
+
+
+        /* ---------------------------------------------
+           UPDATE
+        ---------------------------------------------- */
+
+        if (
+            editingBook
+        ) {
+
+            const index =
+                books.findIndex(
+                    book =>
+                        String(
+                            book.bookId ||
+                            book.id ||
+                            book.isbn
+                        ) ===
+                        String(
+                            editingBookId
+                        )
+                );
+
+
+            if (
+                index === -1
+            ) {
+
+                showMessage(
+                    "Book could not be found.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            /*
+             * Preserve existing issue-related
+             * information if available.
+             */
+
+            bookData.createdAt =
+                editingBook.createdAt ||
+                new Date().toISOString();
+
+
+            books[index] =
+                {
+                    ...editingBook,
+                    ...bookData
+                };
+
+
+            localStorage.setItem(
+                BOOK_KEY,
+                JSON.stringify(
+                    books
+                )
+            );
+
+
+            localStorage.removeItem(
+                "editingBookId"
+            );
+
+
+            showMessage(
+                "Book updated successfully.",
+                "success"
+            );
+
+
+            setTimeout(
+                () => {
+
+                    window.location.href =
+                        "books.html";
+
+                },
+                700
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* ---------------------------------------------
+           ADD NEW BOOK
+        ---------------------------------------------- */
+
+        bookData.createdAt =
+            new Date().toISOString();
+
+
+        books.push(
+            bookData
+        );
+
+
+        localStorage.setItem(
+            BOOK_KEY,
+            JSON.stringify(
+                books
+            )
+        );
+
+
+        showMessage(
+            "Book added successfully.",
+            "success"
+        );
+
+
+        setTimeout(
+            () => {
+
+                window.location.href =
+                    "books.html";
+
+            },
+            700
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   11. CANCEL
+========================================================= */
+
+cancelButton.addEventListener(
+    "click",
+    function () {
+
+        localStorage.removeItem(
+            "editingBookId"
+        );
+
+
+        window.location.href =
+            "books.html";
+
+    }
+);
+
+
+
+/* =========================================================
+   12. LOGOUT
+========================================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+        "click",
+        logoutUser
+    );
+
+
+
+/* =========================================================
+   13. MOBILE MENU
+========================================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+
+if (
+    menuButton &&
+    sidebar
+) {
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   14. INITIAL
+========================================================= */
+
+updateSummary();
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+.git
+.github
+.vscode
+**/target
+**/node_modules
+**/application-local.properties
+**/.env
+**/.env.*
+Backend/backend
+database.sql

@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduSphere | Student Profile</title>
+
+    <link rel="stylesheet" href="../global.css">
+
+</head>
+
+
+<body>
+
+    <div class="admin-layout">
+
+
+        <!-- ==================================================
+         SIDEBAR
+    =================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+
+                <div class="sidebar-logo-mark">
+                    ES
+                </div>
+
+                <div>
+
+                    <h2>EduSphere</h2>
+
+                    <span>
+                        School Management
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-title">
+                    MAIN MENU
+                </p>
+
+
+                <a href="dashboard.html" class="nav-link">
+
+                    <span class="nav-icon">⌂</span>
+
+                    Dashboard
+
+                </a>
+
+
+                <a href="students.html" class="nav-link active">
+
+                    <span class="nav-icon">♙</span>
+
+                    Students
+
+                </a>
+
+
+                <a href="teachers.html" class="nav-link">
+
+                    <span class="nav-icon">♙</span>
+
+                    Teachers
+
+                </a>
+
+
+                <a href="classes.html" class="nav-link">
+
+                    <span class="nav-icon">▦</span>
+
+                    Classes
+
+                </a>
+
+
+                <a href="subjects.html" class="nav-link">
+
+                    <span class="nav-icon">▤</span>
+
+                    Subjects
+
+                </a>
+
+
+                <p class="nav-title nav-section">
+                    ACADEMICS
+                </p>
+
+
+                <a href="attendance.html" class="nav-link">
+
+                    <span class="nav-icon">✓</span>
+
+                    Attendance
+
+                </a>
+
+
+                <a href="results.html" class="nav-link">
+
+                    <span class="nav-icon">▥</span>
+
+                    Results
+
+                </a>
+
+
+                <a href="homework.html" class="nav-link">
+
+                    <span class="nav-icon">▱</span>
+
+                    Homework
+
+                </a>
+
+
+                <a href="timetable.html" class="nav-link">
+
+                    <span class="nav-icon">◷</span>
+
+                    Timetable
+
+                </a>
+
+
+                <p class="nav-title nav-section">
+                    ADMINISTRATION
+                </p>
+
+
+                <a href="fees.html" class="nav-link">
+
+                    <span class="nav-icon">₹</span>
+
+                    Fees
+
+                </a>
+
+
+                <a href="notices.html" class="nav-link">
+
+                    <span class="nav-icon">♢</span>
+
+                    Notices
+
+                </a>
+
+
+                <a href="settings.html" class="nav-link">
+
+                    <span class="nav-icon">⚙</span>
+
+                    Settings
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-mini-profile">
+
+                    <div class="admin-avatar">
+                        AD
+                    </div>
+
+                    <div class="admin-mini-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button" class="logout-button" id="logoutButton">
+
+                    ↪ &nbsp; Sign Out
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- ==================================================
+         MAIN CONTENT
+    =================================================== -->
+
+        <main class="admin-main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button" class="menu-button" id="menuButton">
+                        ☰
+                    </button>
+
+
+                    <div>
+
+                        <h1>
+                            Student Profile
+                        </h1>
+
+                        <span>
+                            Student Management
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button type="button" class="topbar-icon">
+                        ⌕
+                    </button>
+
+
+                    <button type="button" class="topbar-icon">
+                        ♢
+                    </button>
+
+
+                    <div class="topbar-profile">
+
+                        <div class="topbar-avatar">
+                            AD
+                        </div>
+
+                        <div class="topbar-profile-info">
+
+                            <strong>
+                                Admin
+                            </strong>
+
+                            <span>
+                                Administrator
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- ==================================================
+             PROFILE PAGE
+        =================================================== -->
+
+            <section class="profile-page">
+
+
+                <!-- BACK -->
+
+                <a href="students.html" class="profile-back">
+                    ← Back to Students
+                </a>
+
+
+
+                <!-- ==================================================
+                 STUDENT HEADER
+            =================================================== -->
+
+                <div class="profile-header-card">
+
+                    <div class="profile-main-info">
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            --
+                        </div>
+
+
+                        <div>
+
+                            <span class="profile-label">
+                                STUDENT PROFILE
+                            </span>
+
+                            <h2 id="studentName">
+                                Loading...
+                            </h2>
+
+                            <p id="studentClass">
+                                Loading...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-header-actions">
+
+                        <span id="studentStatus" class="student-status active">
+                            Active
+                        </span>
+
+
+                        <button type="button" class="profile-action" id="editStudentButton">
+                            Edit Student
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TABS
+            =================================================== -->
+
+                <div class="profile-tabs">
+
+                    <button type="button" class="profile-tab active" data-tab="information">
+                        Information
+                    </button>
+
+
+                    <button type="button" class="profile-tab" data-tab="performance">
+                        Performance
+                    </button>
+
+
+                    <button type="button" class="profile-tab" data-tab="results">
+                        Results
+                    </button>
+
+
+                    <button type="button" class="profile-tab" data-tab="attendance">
+                        Attendance
+                    </button>
+
+
+                    <button type="button" class="profile-tab" data-tab="homework">
+                        Homework
+                    </button>
+
+
+                    <button type="button" class="profile-tab" data-tab="teachers">
+                        Teachers
+                    </button>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TAB: INFORMATION
+            =================================================== -->
+
+                <div class="profile-tab-content active" id="information">
+
+                    <div class="profile-grid">
+
+
+                        <!-- Personal -->
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Personal Information
+                                    </h3>
+
+                                    <p>
+                                        Basic student details
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="info-grid">
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Full Name
+                                    </span>
+
+                                    <strong id="infoName">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Date of Birth
+                                    </span>
+
+                                    <strong id="infoDob">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Gender
+                                    </span>
+
+                                    <strong id="infoGender">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Blood Group
+                                    </span>
+
+                                    <strong id="infoBlood">
+                                        -
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Academic -->
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Academic Information
+                                    </h3>
+
+                                    <p>
+                                        Current academic details
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="info-grid">
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Admission Number
+                                    </span>
+
+                                    <strong id="infoAdmission">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Class
+                                    </span>
+
+                                    <strong id="infoClass">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Roll Number
+                                    </span>
+
+                                    <strong id="infoRoll">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Academic Year
+                                    </span>
+
+                                    <strong>
+                                        2026 - 2027
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Parent -->
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Parent / Guardian
+                                    </h3>
+
+                                    <p>
+                                        Contact information
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="info-grid">
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Name
+                                    </span>
+
+                                    <strong id="infoParent">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Relationship
+                                    </span>
+
+                                    <strong id="infoRelationship">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Phone
+                                    </span>
+
+                                    <strong id="infoPhone">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span>
+                                        Email
+                                    </span>
+
+                                    <strong id="infoEmail">
+                                        -
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Address -->
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Address
+                                    </h3>
+
+                                    <p>
+                                        Residential information
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="address-info">
+
+                                <strong id="infoAddress">
+                                    -
+                                </strong>
+
+                                <span id="infoLocation">
+                                    -
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TAB: PERFORMANCE
+            =================================================== -->
+
+                <div class="profile-tab-content" id="performance">
+
+                    <div class="profile-grid">
+
+
+                        <div class="profile-card performance-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Academic Performance
+                                    </h3>
+
+                                    <p>
+                                        Overall academic progress
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="performance-score">
+
+                                <strong id="performanceScore">
+                                    -
+                                </strong>
+
+                                <span>
+                                    Overall Score
+                                </span>
+
+                            </div>
+
+
+                            <div class="performance-bars">
+
+
+                                <div class="performance-subject">
+
+                                    <div>
+
+                                        <span>
+                                            Mathematics
+                                        </span>
+
+                                        <strong>
+                                            91%
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress">
+
+                                        <span style="width:91%">
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="performance-subject">
+
+                                    <div>
+
+                                        <span>
+                                            Science
+                                        </span>
+
+                                        <strong>
+                                            89%
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress">
+
+                                        <span style="width:89%">
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="performance-subject">
+
+                                    <div>
+
+                                        <span>
+                                            English
+                                        </span>
+
+                                        <strong>
+                                            86%
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress">
+
+                                        <span style="width:86%">
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="performance-subject">
+
+                                    <div>
+
+                                        <span>
+                                            Social Science
+                                        </span>
+
+                                        <strong>
+                                            88%
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress">
+
+                                        <span style="width:88%">
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Performance Summary
+                                    </h3>
+
+                                    <p>
+                                        Key academic indicators
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="summary-list">
+
+
+                                <div>
+
+                                    <span>
+                                        Class Rank
+                                    </span>
+
+                                    <strong>
+                                        #4
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Average Score
+                                    </span>
+
+                                    <strong id="averageScore">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Attendance
+                                    </span>
+
+                                    <strong id="performanceAttendance">
+                                        -
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Assignments Completed
+                                    </span>
+
+                                    <strong>
+                                        92%
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TAB: RESULTS
+            =================================================== -->
+
+                <div class="profile-tab-content" id="results">
+
+                    <div class="profile-card">
+
+                        <div class="profile-card-header">
+
+                            <div>
+
+                                <h3>
+                                    Examination Results
+                                </h3>
+
+                                <p>
+                                    Student examination performance
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-table-container">
+
+                            <table class="result-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Subject
+                                        </th>
+
+                                        <th>
+                                            Unit Test
+                                        </th>
+
+                                        <th>
+                                            Mid Term
+                                        </th>
+
+                                        <th>
+                                            Final Exam
+                                        </th>
+
+                                        <th>
+                                            Overall
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>
+                                            Mathematics
+                                        </td>
+
+                                        <td>
+                                            18/20
+                                        </td>
+
+                                        <td>
+                                            44/50
+                                        </td>
+
+                                        <td>
+                                            89/100
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                88.5%
+                                            </strong>
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <td>
+                                            Science
+                                        </td>
+
+                                        <td>
+                                            17/20
+                                        </td>
+
+                                        <td>
+                                            43/50
+                                        </td>
+
+                                        <td>
+                                            87/100
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                87.5%
+                                            </strong>
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <td>
+                                            English
+                                        </td>
+
+                                        <td>
+                                            18/20
+                                        </td>
+
+                                        <td>
+                                            42/50
+                                        </td>
+
+                                        <td>
+                                            86/100
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                86%
+                                            </strong>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TAB: ATTENDANCE
+            =================================================== -->
+
+                <div class="profile-tab-content" id="attendance">
+
+                    <div class="profile-grid">
+
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        Attendance
+                                    </h3>
+
+                                    <p>
+                                        Current academic year
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="attendance-big">
+
+                                <strong id="attendanceScore">
+                                    -
+                                </strong>
+
+                                <span>
+                                    Overall Attendance
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+
+                                <h3>
+                                    Attendance Summary
+                                </h3>
+
+                            </div>
+
+
+                            <div class="summary-list">
+
+                                <div>
+
+                                    <span>
+                                        Present
+                                    </span>
+
+                                    <strong>
+                                        168 days
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Absent
+                                    </span>
+
+                                    <strong>
+                                        7 days
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Late
+                                    </span>
+
+                                    <strong>
+                                        3 days
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TAB: HOMEWORK
+            =================================================== -->
+
+                <div class="profile-tab-content" id="homework">
+
+                    <div class="profile-card">
+
+                        <div class="profile-card-header">
+
+                            <div>
+
+                                <h3>
+                                    Homework
+                                </h3>
+
+                                <p>
+                                    Assigned homework
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="homework-profile-list">
+
+
+                            <div class="homework-profile-row">
+
+                                <div class="homework-profile-icon">
+                                    M
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Mathematics
+                                    </strong>
+
+                                    <span>
+                                        Exercise 5.2
+                                    </span>
+
+                                </div>
+
+                                <span class="homework-due">
+                                    Due: 28 Aug
+                                </span>
+
+                            </div>
+
+
+                            <div class="homework-profile-row">
+
+                                <div class="homework-profile-icon science">
+                                    S
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Science
+                                    </strong>
+
+                                    <span>
+                                        Human Digestive System
+                                    </span>
+
+                                </div>
+
+                                <span class="homework-due">
+                                    Due: 29 Aug
+                                </span>
+
+                            </div>
+
+
+                            <div class="homework-profile-row">
+
+                                <div class="homework-profile-icon english">
+                                    E
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        English
+                                    </strong>
+
+                                    <span>
+                                        Essay Writing
+                                    </span>
+
+                                </div>
+
+                                <span class="homework-due">
+                                    Due: 30 Aug
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                 TAB: TEACHERS
+            =================================================== -->
+
+                <div class="profile-tab-content" id="teachers">
+
+                    <div class="profile-grid">
+
+
+                        <div class="profile-card teacher-profile-card">
+
+                            <div class="teacher-profile-avatar">
+                                AK
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Sample Teacher One
+                                </strong>
+
+                                <span>
+                                    Mathematics Teacher
+                                </span>
+
+                                <small>
+                                    Class Teacher
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-card teacher-profile-card">
+
+                            <div class="teacher-profile-avatar purple">
+                                RS
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Sample Teacher Two
+                                </strong>
+
+                                <span>
+                                    Science Teacher
+                                </span>
+
+                                <small>
+                                    Science Department
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-card teacher-profile-card">
+
+                            <div class="teacher-profile-avatar orange">
+                                MV
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Sample Teacher Three
+                                </strong>
+
+                                <span>
+                                    English Teacher
+                                </span>
+
+                                <small>
+                                    English Department
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     PAGE-SPECIFIC CSS
+===================================================== -->
+
+    <style>
+        .profile-page {
+
+            max-width: 1450px;
+
+            margin: auto;
+
+            padding: 25px 30px 40px;
+
+        }
+
+
+        /* Back */
+
+        .profile-back {
+
+            display: inline-block;
+
+            color: var(--primary);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* Header */
+
+        .profile-header-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            padding: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+        }
+
+
+        .profile-main-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+
+        .profile-avatar {
+
+            width: 70px;
+
+            height: 70px;
+
+            border-radius: 18px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .profile-label {
+
+            color: var(--primary);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.2px;
+
+        }
+
+
+        .profile-header-card h2 {
+
+            font-size: 25px;
+
+            margin-top: 3px;
+
+        }
+
+
+        .profile-header-card p {
+
+            color: var(--text-secondary);
+
+            font-size: 11px;
+
+            margin-top: 3px;
+
+        }
+
+
+        .profile-header-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .profile-action {
+
+            border: 1px solid var(--border);
+
+            background: white;
+
+            color: var(--text);
+
+            border-radius: 8px;
+
+            padding: 9px 13px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        .profile-action:hover {
+
+            border-color: var(--primary);
+
+            color: var(--primary);
+
+        }
+
+
+        /* Tabs */
+
+        .profile-tabs {
+
+            margin-top: 15px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            padding: 5px;
+
+            display: flex;
+
+            gap: 3px;
+
+            overflow-x: auto;
+
+        }
+
+
+        .profile-tab {
+
+            border: 0;
+
+            background: transparent;
+
+            color: var(--text-secondary);
+
+            padding: 10px 15px;
+
+            border-radius: 8px;
+
+            white-space: nowrap;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        .profile-tab:hover {
+
+            color: var(--primary);
+
+        }
+
+
+        .profile-tab.active {
+
+            background: var(--primary);
+
+            color: white;
+
+        }
+
+
+        /* Content */
+
+        .profile-tab-content {
+
+            display: none;
+
+            margin-top: 15px;
+
+        }
+
+
+        .profile-tab-content.active {
+
+            display: block;
+
+        }
+
+
+        .profile-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+        }
+
+
+        .profile-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+            padding: 20px;
+
+        }
+
+
+        .profile-card-header {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            padding-bottom: 14px;
+
+            margin-bottom: 14px;
+
+            border-bottom: 1px solid #eef0f4;
+
+        }
+
+
+        .profile-card-header h3 {
+
+            font-size: 14px;
+
+        }
+
+
+        .profile-card-header p {
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* Information */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 17px;
+
+        }
+
+
+        .info-item span {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .info-item strong {
+
+            font-size: 12px;
+
+            word-break: break-word;
+
+        }
+
+
+        .address-info strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .address-info span {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 11px;
+
+            margin-top: 5px;
+
+        }
+
+
+        /* Performance */
+
+        .performance-score {
+
+            text-align: center;
+
+            padding: 10px 0 20px;
+
+        }
+
+
+        .performance-score strong {
+
+            display: block;
+
+            color: var(--primary);
+
+            font-size: 40px;
+
+            letter-spacing: -2px;
+
+        }
+
+
+        .performance-score span {
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+        }
+
+
+        .performance-bars {
+
+            display: grid;
+
+            gap: 15px;
+
+        }
+
+
+        .performance-subject>div:first-child {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 6px;
+
+            font-size: 10px;
+
+        }
+
+
+        .progress {
+
+            height: 7px;
+
+            border-radius: 10px;
+
+            background: #e9eef5;
+
+            overflow: hidden;
+
+        }
+
+
+        .progress span {
+
+            display: block;
+
+            height: 100%;
+
+            background: var(--primary);
+
+            border-radius: inherit;
+
+        }
+
+
+        .summary-list {
+
+            display: grid;
+
+            gap: 14px;
+
+        }
+
+
+        .summary-list>div {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding-bottom: 11px;
+
+            border-bottom: 1px solid #eef0f4;
+
+        }
+
+
+        .summary-list>div:last-child {
+
+            border-bottom: 0;
+
+            padding-bottom: 0;
+
+        }
+
+
+        .summary-list span {
+
+            color: var(--text-secondary);
+
+            font-size: 11px;
+
+        }
+
+
+        .summary-list strong {
+
+            font-size: 12px;
+
+        }
+
+
+        /* Results */
+
+        .result-table-container {
+
+            overflow-x: auto;
+
+        }
+
+
+        .result-table {
+
+            width: 100%;
+
+            min-width: 650px;
+
+            border-collapse: collapse;
+
+        }
+
+
+        .result-table th {
+
+            background: #fafbfc;
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+            text-align: left;
+
+            padding: 11px;
+
+            border-bottom: 1px solid var(--border);
+
+        }
+
+
+        .result-table td {
+
+            padding: 13px 11px;
+
+            border-bottom: 1px solid #eef0f4;
+
+            font-size: 11px;
+
+        }
+
+
+        .result-table td strong {
+
+            color: var(--primary);
+
+        }
+
+
+        /* Attendance */
+
+        .attendance-big {
+
+            text-align: center;
+
+            padding: 20px;
+
+        }
+
+
+        .attendance-big strong {
+
+            display: block;
+
+            color: var(--success);
+
+            font-size: 42px;
+
+        }
+
+
+        .attendance-big span {
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+        }
+
+
+        /* Homework */
+
+        .homework-profile-list {
+
+            display: grid;
+
+        }
+
+
+        .homework-profile-row {
+
+            display: grid;
+
+            grid-template-columns: 36px 1fr auto;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eef0f4;
+
+        }
+
+
+        .homework-profile-row:last-child {
+
+            border-bottom: 0;
+
+        }
+
+
+        .homework-profile-icon {
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 9px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+        }
+
+
+        .homework-profile-icon.science {
+
+            background: #f0fdf4;
+
+            color: #16a34a;
+
+        }
+
+
+        .homework-profile-icon.english {
+
+            background: #f5f3ff;
+
+            color: #7c3aed;
+
+        }
+
+
+        .homework-profile-row strong {
+
+            display: block;
+
+            font-size: 11px;
+
+        }
+
+
+        .homework-profile-row div:nth-child(2) span {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 9px;
+
+            margin-top: 2px;
+
+        }
+
+
+        .homework-due {
+
+            color: var(--text-secondary);
+
+            font-size: 9px;
+
+        }
+
+
+        /* Teachers */
+
+        .teacher-profile-card {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .teacher-profile-avatar {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .teacher-profile-avatar.purple {
+
+            background: #f5f3ff;
+
+            color: #7c3aed;
+
+        }
+
+
+        .teacher-profile-avatar.orange {
+
+            background: #fff7ed;
+
+            color: #ea580c;
+
+        }
+
+
+        .teacher-profile-card strong {
+
+            display: block;
+
+            font-size: 12px;
+
+        }
+
+
+        .teacher-profile-card span {
+
+            display: block;
+
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+            margin-top: 2px;
+
+        }
+
+
+        .teacher-profile-card small {
+
+            display: block;
+
+            color: var(--primary);
+
+            font-size: 9px;
+
+            margin-top: 4px;
+
+        }
+
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+
+            .profile-page {
+
+                padding: 22px 20px 35px;
+
+            }
+
+
+            .profile-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .profile-page {
+
+                padding: 18px 15px 30px;
+
+            }
+
+
+            .profile-header-card {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+
+            .profile-header-actions {
+
+                width: 100%;
+
+            }
+
+
+            .profile-action {
+
+                flex: 1;
+
+            }
+
+
+            .profile-header-card h2 {
+
+                font-size: 21px;
+
+            }
+
+
+            .profile-avatar {
+
+                width: 58px;
+
+                height: 58px;
+
+            }
+
+
+            .info-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .profile-card {
+
+                padding: 16px;
+
+            }
+
+
+            .homework-profile-row {
+
+                grid-template-columns: 36px 1fr;
+
+            }
+
+
+            .homework-due {
+
+                grid-column: 2;
+
+            }
+
+        }
+    </style>
+
+
+
+    <!-- =====================================================
+     GLOBAL JS
+===================================================== -->
+
+    <script src="../app.js"></script>
+
+
+    <!-- =====================================================
+     PAGE JS
+===================================================== -->
+
+    <script>
+
+        /* ==================================================
+           AUTHENTICATION
+        ================================================== */
+
+        const currentUser =
+            getCurrentUser();
+
+
+        if (
+            !currentUser ||
+            currentUser.role !== "ADMIN"
+        ) {
+
+            window.location.href =
+                "../index.html";
+
+        }
+
+
+        /* ==================================================
+           GET STUDENT ID FROM URL
+        ================================================== */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const studentId =
+            urlParams.get("id");
+
+
+        /* ==================================================
+           DEFAULT STUDENTS
+        ================================================== */
+
+        const defaultStudents = [
+
+            {
+                id: 1,
+                name: "Sample Student One",
+                admission: "ADM-2026-001",
+                className: "10-A",
+                roll: "12",
+                attendance: "94%",
+                performance: "88.8%",
+                status: "active",
+                parent: "Sample Parent One",
+                dateOfBirth: "",
+                gender: "Unspecified",
+                bloodGroup: "",
+                relationship: "Parent",
+                phone: "0000000000",
+                email: "parent.one@example.com",
+                address: "Example Address One",
+                city: "Example City",
+                state: "Example State",
+                pincode: "000000"
+            },
+
+
+            {
+                id: 2,
+                name: "Sample Student Two",
+                admission: "ADM-2026-002",
+                className: "10-A",
+                roll: "13",
+                attendance: "91%",
+                performance: "84.2%",
+                status: "active",
+                parent: "Sample Parent Two",
+                dateOfBirth: "",
+                gender: "Unspecified",
+                bloodGroup: "",
+                relationship: "Parent",
+                phone: "0000000000",
+                email: "parent.two@example.com",
+                address: "Example Address Two",
+                city: "Example City",
+                state: "Example State",
+                pincode: "000000"
+            },
+
+
+            {
+                id: 3,
+                name: "Sample Student Three",
+                admission: "ADM-2026-003",
+                className: "10-A",
+                roll: "14",
+                attendance: "97%",
+                performance: "92.4%",
+                status: "active",
+                parent: "Sample Parent Three",
+                dateOfBirth: "",
+                gender: "Unspecified",
+                bloodGroup: "",
+                relationship: "Parent",
+                phone: "0000000000",
+                email: "parent.three@example.com",
+                address: "Example Address Three",
+                city: "Example City",
+                state: "Example State",
+                pincode: "000000"
+            },
+
+
+            {
+                id: 4,
+                name: "Sample Student Four",
+                admission: "ADM-2026-004",
+                className: "10-B",
+                roll: "08",
+                attendance: "89%",
+                performance: "79.6%",
+                status: "active",
+                parent: "Sample Parent Four",
+                dateOfBirth: "",
+                gender: "Unspecified",
+                bloodGroup: "",
+                relationship: "Parent",
+                phone: "0000000000",
+                email: "parent.four@example.com",
+                address: "Example Address Four",
+                city: "Example City",
+                state: "Example State",
+                pincode: "000000"
+            }
+
+        ];
+
+
+        /* ==================================================
+           GET SAVED STUDENTS
+        ================================================== */
+
+        const savedStudents =
+            JSON.parse(
+                localStorage.getItem(
+                    "schoolStudents"
+                ) || "[]"
+            );
+
+
+        /* ==================================================
+           COMBINE STUDENTS
+        ================================================== */
+
+        const allStudents = [
+            ...defaultStudents,
+            ...savedStudents
+        ];
+
+
+        /* ==================================================
+           FIND STUDENT
+        ================================================== */
+
+        const student =
+            allStudents.find(
+                item =>
+                    String(item.id) ===
+                    String(studentId)
+            );
+
+
+        /* ==================================================
+           HANDLE INVALID STUDENT
+        ================================================== */
+
+        if (!student) {
+
+            document.body.innerHTML = `
+
+            <div style="
+                min-height:100vh;
+                display:grid;
+                place-items:center;
+                padding:20px;
+                background:var(--background);
+                font-family:Arial,sans-serif;
+            ">
+
+                <div style="
+                    background:white;
+                    border:1px solid var(--border);
+                    border-radius:14px;
+                    padding:35px;
+                    text-align:center;
+                    max-width:420px;
+                ">
+
+                    <h2>
+                        Student Not Found
+                    </h2>
+
+                    <p style="
+                        color:var(--text-secondary);
+                        margin:10px 0 20px;
+                    ">
+                        The student profile you are trying
+                        to access does not exist.
+                    </p>
+
+                    <a
+                        href="students.html"
+                        class="primary-button"
+                    >
+                        ← Back to Students
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+        }
+
+
+        /* ==================================================
+           INITIALS
+        ================================================== */
+
+        function getInitials(name) {
+
+            return name
+                .split(" ")
+                .map(word => word.charAt(0))
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+
+        }
+
+
+        /* ==================================================
+           SET TEXT HELPER
+        ================================================== */
+
+        function setText(
+            elementId,
+            value
+        ) {
+
+            const element =
+                document.getElementById(elementId);
+
+            if (element) {
+
+                element.textContent =
+                    value || "-";
+
+            }
+
+        }
+
+
+        /* ==================================================
+           DISPLAY STUDENT
+        ================================================== */
+
+        if (student) {
+
+            const initials =
+                getInitials(student.name);
+
+
+            setText(
+                "profileAvatar",
+                initials
+            );
+
+
+            setText(
+                "studentName",
+                student.name
+            );
+
+
+            setText(
+                "studentClass",
+                `Class ${student.className} • Roll No. ${student.roll}`
+            );
+
+
+            setText(
+                "infoName",
+                student.name
+            );
+
+
+            setText(
+                "infoDob",
+                student.dateOfBirth
+            );
+
+
+            setText(
+                "infoGender",
+                student.gender
+            );
+
+
+            setText(
+                "infoBlood",
+                student.bloodGroup
+            );
+
+
+            setText(
+                "infoAdmission",
+                student.admission
+            );
+
+
+            setText(
+                "infoClass",
+                student.className
+            );
+
+
+            setText(
+                "infoRoll",
+                student.roll
+            );
+
+
+            setText(
+                "infoParent",
+                student.parent
+            );
+
+
+            setText(
+                "infoRelationship",
+                student.relationship
+            );
+
+
+            setText(
+                "infoPhone",
+                student.phone
+            );
+
+
+            setText(
+                "infoEmail",
+                student.email
+            );
+
+
+            setText(
+                "infoAddress",
+                student.address
+            );
+
+
+            setText(
+                "infoLocation",
+                `${student.city}, ${student.state} - ${student.pincode}`
+            );
+
+
+            setText(
+                "performanceScore",
+                student.performance
+            );
+
+
+            setText(
+                "averageScore",
+                student.performance
+            );
+
+
+            setText(
+                "performanceAttendance",
+                student.attendance
+            );
+
+
+            setText(
+                "attendanceScore",
+                student.attendance
+            );
+
+
+            const statusElement =
+                document.getElementById(
+                    "studentStatus"
+                );
+
+
+            if (student.status === "inactive") {
+
+                statusElement.textContent =
+                    "Inactive";
+
+                statusElement.className =
+                    "student-status inactive";
+
+            }
+
+        }
+
+
+        /* ==================================================
+           TABS
+        ================================================== */
+
+        const profileTabs =
+            document.querySelectorAll(
+                ".profile-tab"
+            );
+
+
+        const tabContents =
+            document.querySelectorAll(
+                ".profile-tab-content"
+            );
+
+
+        profileTabs.forEach(tab => {
+
+            tab.addEventListener(
+                "click",
+                function () {
+
+                    const target =
+                        this.dataset.tab;
+
+
+                    profileTabs.forEach(item => {
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+                    });
+
+
+                    tabContents.forEach(content => {
+
+                        content.classList.remove(
+                            "active"
+                        );
+
+                    });
+
+
+                    this.classList.add(
+                        "active"
+                    );
+
+
+                    document
+                        .getElementById(target)
+                        .classList.add("active");
+
+                }
+            );
+
+        });
+
+
+        /* ==================================================
+           LOGOUT
+        ================================================== */
+
+        document
+            .getElementById("logoutButton")
+            .addEventListener(
+                "click",
+                logoutUser
+            );
+
+
+        /* ==================================================
+           MOBILE MENU
+        ================================================== */
+
+        document
+            .getElementById("menuButton")
+            .addEventListener(
+                "click",
+                function () {
+
+                    document
+                        .getElementById("sidebar")
+                        .classList.toggle("open");
+
+                }
+            );
+
+
+        /* ==================================================
+           EDIT BUTTON
+        ================================================== */
+
+        // document
+        //     .getElementById("editStudentButton")
+        //     .addEventListener(
+        //         "click",
+        //         function () {
+
+        //             if (!student) {
+
+        //                 return;
+
+        //             }
+
+
+        //             alert(
+        //                  `Edit Student: ${student.name}\n\nStudent editing will be connected to the backend later.`
+        //              );
+        //         }
+        //     );
+
+        document
+            .getElementById("editStudentButton")
+            .addEventListener("click", function () {
+
+                if (!student) {
+                    alert("Student not found.");
+                    return;
+                }
+
+                window.location.href =
+                    "edit-student.html?id=" +
+                    encodeURIComponent(student.id);
+
+            });
+
+
+    </script>
+
+</body>
+
+</html>
